@@ -125,17 +125,53 @@ def extract_metadata(first_pages_text: str, full_text: str, sections: dict, paye
         re.IGNORECASE
     )
 
-    return {
+    metadata = {
         "policy_number": policy_number.group(1) if policy_number else "UNKNOWN",
         "effective_date": effective_date_str,
         "retrieved_date": str(date.today()),
         "document_sha256": sha256,
         "pdf_path": pdf_path,
-        "payer_name": template["payer_name"],
+        "payer_name": template.get("payer_name", payer),
         "line_of_business": lob,
         "predecessor_policy_number": predecessor.group(1) if predecessor else None,
         "related_policies": []
     }
+
+    # Dynamic fallback: the regex above assumes a payer phrases its header as
+    # "Policy Number: X" / "Effective Date: X" — true for every payer seen so far, but not
+    # guaranteed for one we haven't. Rather than silently shipping "UNKNOWN" or today's date
+    # for a payer with different header wording, ask the LLM once, only when the regex missed.
+    if metadata["policy_number"] == "UNKNOWN" or not effective_date_match:
+        metadata = _metadata_llm_fallback(first_pages_text, metadata)
+
+    return metadata
+
+
+METADATA_FALLBACK_SYSTEM = """You are reading the header of a health-insurance drug coverage
+policy document. Find the policy number and the effective date, however this payer labels them
+(e.g. "Policy Number", "Clinical Policy Bulletin Number", "Coverage Policy Number", "CPB Number").
+
+Return ONLY valid JSON:
+{"policy_number": string | null, "effective_date": string | null}
+"effective_date" must be YYYY-MM-DD, or null if genuinely not stated. Use null rather than
+guessing — do not invent a value that isn't in the text."""
+
+
+def _metadata_llm_fallback(first_pages_text: str, metadata: dict) -> dict:
+    """Fills in policy_number / effective_date via LLM only for whichever of the two the
+    deterministic regex missed; never overwrites a value the regex already found."""
+    try:
+        found = llm_json(METADATA_FALLBACK_SYSTEM, first_pages_text[:4000])
+    except Exception as e:
+        print(f"        WARNING: metadata LLM fallback failed: {e}")
+        return metadata
+    if not isinstance(found, dict):
+        return metadata
+    if metadata["policy_number"] == "UNKNOWN" and found.get("policy_number"):
+        metadata["policy_number"] = found["policy_number"]
+    if metadata["effective_date"] == str(date.today()) and found.get("effective_date"):
+        metadata["effective_date"] = found["effective_date"]
+    return metadata
 
 
 # ── LLM helper ────────────────────────────────────────────────────────────────
@@ -234,9 +270,13 @@ INDICATIONS = {
 }
 
 DRUG_INFO = {
-    "orencia":     {"drug_name": "Orencia",     "generic_name": "abatacept",           "manufacturer": "Bristol Myers Squibb"},
-    "cimzia":      {"drug_name": "Cimzia",       "generic_name": "certolizumab pegol",  "manufacturer": "UCB"},
-    "simponi_aria":{"drug_name": "Simponi Aria", "generic_name": "golimumab",           "manufacturer": "Janssen"},
+    # "route" here is an optional shortcut used only by extract_generic.py (skips an LLM call
+    # for drugs already known). The legacy build_record() below still hardcodes "iv_infusion"
+    # directly at output time, unaffected by this key, so extract_uhc.py/extract_cigna.py behave
+    # exactly as before.
+    "orencia":     {"drug_name": "Orencia",     "generic_name": "abatacept",           "manufacturer": "Bristol Myers Squibb", "route": "iv_infusion"},
+    "cimzia":      {"drug_name": "Cimzia",       "generic_name": "certolizumab pegol",  "manufacturer": "UCB",                  "route": "subcutaneous_injection"},
+    "simponi_aria":{"drug_name": "Simponi Aria", "generic_name": "golimumab",           "manufacturer": "Janssen",              "route": "iv_infusion"},
 }
 
 

@@ -1,0 +1,17 @@
+Humana lists indications as top-level section headings, each with a table of "Criteria #1",
+"Criteria #2", "Criteria #3" rows ("Does the member meet all of the following criteria?").
+There is only one tier — use tier "medically_necessary" for everything.
+
+Criteria #3 (step therapy) is usually split into "For Part D requests:" and "For Part B
+requests:" with DIFFERENT required drug lists for each — extract these as two separate
+step_therapy-style criteria (or one criterion with both lists in parameters, noted by benefit
+type), do not merge them into one list.
+
+A note often says step therapy does NOT apply if the request is a continuation of therapy
+within the past 365 days — treat this as the continuation/renewal criteria set: it replaces
+the step-therapy requirement with a "currently on drug within 365 days" requirement instead.
+
+Humana's "Approval Duration" row (Initial / Renewal) rarely states a specific duration —
+it often just says "approved in plan year durations or as deemed appropriate through clinical
+review." When no specific number of months is given, set auth_duration_months to null rather
+than guessing 12.

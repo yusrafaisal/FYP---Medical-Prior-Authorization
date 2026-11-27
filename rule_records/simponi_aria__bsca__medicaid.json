@@ -1,0 +1,893 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "simponi_aria__bsca__medicaid",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "UNKNOWN",
+    "effective_date": "2026-02-01",
+    "retrieved_date": "2026-11-25",
+    "document_sha256": "1b1d774f5cb82130a0d41e546922181e4da7597e90cfde2028fba9f4212868d3",
+    "pdf_path": "drug-payer_policies/Blue-Shield/simponia-aria_blueshield.pdf",
+    "payer_name": "Blue Shield of California",
+    "line_of_business": "medicaid",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "Simponi Aria",
+    "generic_name": "golimumab",
+    "manufacturer": "Janssen",
+    "route": "iv_infusion",
+    "hcpcs_codes": [
+      {
+        "code": "J1602",
+        "description": "Injection, golimumab, 1 mg, for intravenous use"
+      }
+    ],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "bsca",
+    "payer_name": "Blue Shield of California",
+    "line_of_business": "medicaid",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "medical",
+    "applies_to_this_request": true,
+    "routing_notes": null,
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": null
+  },
+  "indications": [
+    {
+      "indication_id": "as",
+      "indication_name": "Ankylosing Spondylitis",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {
+          "code": "M45.0-M45.9",
+          "description": "Ankylosing spondylitis"
+        }
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "AS initial criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "rheumatologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Ankylosing Spondylitis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "NSAID trial criteria",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "as.mn.init.nsaid_trial_inadequate_response",
+                    "criterion_type": "step_therapy",
+                    "description": "Inadequate response with a trial of any two-prescription strength NSAIDs",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": null,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": false
+                    },
+                    "chart_fact_key": "inadequate_response_nsaid",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Ankylosing Spondylitis",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "as.mn.init.nsaid_trial_intolerable_gi",
+                    "criterion_type": "step_therapy",
+                    "description": "Intolerable GI adverse events after a trial of a prescription strength NSAID in combination with a PPI",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": null,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": false
+                    },
+                    "chart_fact_key": "intolerable_gi_nsaid",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Ankylosing Spondylitis",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "as.mn.init.nsaid_contraindication",
+                    "criterion_type": "step_therapy",
+                    "description": "Unable to take NSAIDs due to history of GI bleed",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": null,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": true
+                    },
+                    "chart_fact_key": "unable_to_take_nsaids",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Ankylosing Spondylitis",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors",
+                    "JAK inhibitors"
+                  ],
+                  "same_indication_scope": false
+                },
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Ankylosing Spondylitis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.init.infliximab_trial",
+                "criterion_type": "step_therapy",
+                "description": "Patient has had an inadequate response or intolerable side effect with preferred infliximab (Avsola, Inflectra, or Renflexis), or contraindication to all infliximab products",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "inadequate_response_infliximab",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Ankylosing Spondylitis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.init.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Ankylosing Spondylitis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "AS continuation criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.continuation.positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_clinical_response",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.continuation.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors",
+                    "JAK inhibitors"
+                  ],
+                  "same_indication_scope": false
+                },
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "as.mn.continuation.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Ankylosing Spondylitis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "pjia",
+      "indication_name": "Polyarticular Juvenile Idiopathic Arthritis",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {
+          "code": "M08.00-M08.40",
+          "description": "Polyarticular juvenile idiopathic arthritis"
+        }
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Meets medical necessity if all the following are met",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "rheumatologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [
+                  "Consultation note from rheumatologist"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.init.step_therapy_dmard",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response or intolerance to a disease modifying anti-rheumatic drug (DMARD) or documented medical reason why methotrexate cannot be used",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "prior_dmard_trial",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [
+                  "Documented intolerance to methotrexate"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors"
+                  ],
+                  "same_indication_scope": false
+                },
+                "chart_fact_key": "concurrent_immunomodulators",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [
+                  "List of current medications"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.init.step_therapy_anti_tnfs_jak",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response or intolerable side effect with at least two of the following: anti-TNFs, or JAK inhibitors",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "prior_tnf_jak_trial",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [
+                  "Trial of anti-TNF or JAK inhibitors"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 80 mg/m2 given intravenously at weeks 0 and 4, and every 8 weeks thereafter",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "fda_labeled_dosing",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [
+                  "Dosing schedule"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.continuation.positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_clinical_response",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [
+                  "Clinical notes showing response to therapy"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.continuation.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors"
+                  ],
+                  "same_indication_scope": false
+                },
+                "chart_fact_key": "concurrent_immunomodulators",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [
+                  "Medication list"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "pjia.mn.continuation.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 80 mg/m2 given intravenously at weeks 0 and 4, and every 8 weeks thereafter",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "fda_labeled_dosing",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [
+                  "Dosing schedule"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "psa",
+      "indication_name": "Psoriatic Arthritis",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {
+          "code": "L40.50-L40.59",
+          "description": "Arthropathic psoriasis, unspecified"
+        }
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Psoriatic Arthritis initial criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "rheumatologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.init.step_therapy_dmards",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response, intolerance, or contraindication to one or more disease modifying anti-rheumatic drugs (DMARDs), or has a medical reason why methotrexate, sulfasalazine, and leflunomide cannot be used",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "prior_dmard_trial",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.init.combination_exclusion_targeted_immunomodulators",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors",
+                    "JAK inhibitors"
+                  ],
+                  "same_indication_scope": false
+                },
+                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.init.step_therapy_infliximab",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response or intolerable side effect with preferred infliximab (Avsola, Inflectra or Renflexis) or contraindication to all infliximab products",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "prior_infliximab_trial",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.init.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Psoriatic Arthritis continuation criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.continuation.positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_clinical_response",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.continuation.combination_exclusion_targeted_immunomodulators",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors",
+                    "JAK inhibitors"
+                  ],
+                  "same_indication_scope": false
+                },
+                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "psa.mn.continuation.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "ra",
+      "indication_name": "Rheumatoid Arthritis",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {
+          "code": "M05.00-M05.9",
+          "description": "Rheumatoid arthritis with rheumatoid factor"
+        },
+        {
+          "code": "M06.00-M06.9",
+          "description": "Other rheumatoid arthritis"
+        }
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "medical necessity criteria for initial therapy",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "rheumatologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis (RA)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.init.step_therapy_methotrexate",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response, intolerable side effect, or contraindication to methotrexate",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "step_therapy_methotrexate",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis (RA)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors",
+                    "JAK inhibitors"
+                  ],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis (RA)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.init.step_therapy_infliximab",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response or intolerable side effect with preferred infliximab (Avsola, Inflectra or Renflexis) or contraindication to all infliximab products",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "step_therapy_infliximab",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis (RA)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.init.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationAdministration",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Covered Doses",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "medical necessity criteria for reauthorization",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.continuation.positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_clinical_response",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.continuation.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": [
+                    "anti-TNFs",
+                    "interleukin inhibitors",
+                    "JAK inhibitors"
+                  ],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Reauthorization",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ra.mn.continuation.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationAdministration",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Covered Doses",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Auto-extracted by generic pipeline v1 from simponia-aria_blueshield.pdf. Requires human review before activation.",
+    "golden_cases_added": 0
+  }
+}

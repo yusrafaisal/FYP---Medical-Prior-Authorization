@@ -1,0 +1,34 @@
+{
+  "payer_id": "aetna",
+  "payer_name": "Aetna",
+  "version": "1.0",
+  "section_map": {
+    "keep": {
+      "Prescriber Specialties": ["I. Prescriber Specialties", "Prescriber Specialties"],
+      "Criteria for Initial Approval": ["II. Criteria for Initial Approval", "Criteria for Initial Approval"],
+      "Continuation of Therapy": ["III. Continuation of Therapy", "Continuation of Therapy"],
+      "Header": ["Policy Number", "Effective Date", "Clinical Policy Bulletin"]
+    },
+    "skip": [
+      "Background",
+      "Dosage and Administration",
+      "References",
+      "Policy History",
+      "Related Policies"
+    ]
+  },
+  "tier_detection": {
+    "pattern": ["single_tier"],
+    "style": "single_tier",
+    "notes": "No proven / medically-necessary split like UHC. One set of approval criteria per indication, plus a separately located continuation-of-therapy standard."
+  },
+  "indication_detection": {
+    "style": "lettered_list_with_separate_continuation_section",
+    "criteria_numbering": "Indications are grouped and lettered A through G under 'II. Criteria for Initial Approval'",
+    "phase_keywords": {
+      "initial": ["Criteria for Initial Approval"],
+      "continuation": ["Continuation of Therapy"]
+    },
+    "notes": "Initial-approval criteria for an indication live under section II, matched by their letter (A, B, C...). The continuation standard for that same indication is NOT under the same letter -- it is in a separate section III near the end of the document, matched by indication NAME, not by letter position. Segmentation must treat 'verbatim_text' (from section II) and 'continuation_text_elsewhere' (the matching block in section III) as two parts of the same indication. Some indications offer an ANY-of-two qualification path (e.g., clinical diagnosis route OR a biomarker route such as positive RF/anti-CCP testing), where each path is itself an ALL-of group -- preserve this as a nested ANY(ALL, ALL) structure, not a flat list. Prescriber specialty requirements in section I are mapped per indication group and should be attached to the relevant indication(s), not treated as a single global criterion."
+  }
+}

@@ -1,0 +1,24 @@
+Aetna lists indications as a lettered list (A. Rheumatoid arthritis, B. Polyarticular juvenile
+idiopathic arthritis, ...) under "II. Criteria for Initial Approval". Only one tier — use
+tier "medically_necessary" for everything.
+
+IMPORTANT: "III. Continuation of Therapy" is a SEPARATE section near the end of the document,
+also lettered by indication (A. Rheumatoid arthritis, B. ..., C. ...) — this is the
+continuation/renewal criteria for the SAME indications listed earlier under initial approval.
+Match continuation letters to initial letters by indication name, not by letter position (the
+lettering sequence can differ between the two sections, e.g. initial section has 7 letters
+A-G but continuation only covers a subset).
+
+Prescriber specialty requirements are given ONCE in a separate "I. Prescriber Specialties"
+section near the top, mapped by indication group (e.g. "Rheumatoid arthritis, polyarticular
+juvenile idiopathic arthritis, ankylosing spondylitis, or non-radiographic axial
+spondyloarthritis: rheumatologist") rather than repeated under each indication — apply the
+matching specialty to each indication it lists.
+
+Aetna frequently gives TWO alternative paths to qualify for a criterion (e.g. "1. previously
+received a biologic... OR 2. ...both (a) biomarker testing AND (b) a methotrexate trial") —
+these are ANY-of-two top-level paths, each of which may itself be an ALL group; preserve this
+nesting (ANY containing ALL containing nested ANY/ALL) exactly, do not flatten it.
+
+A final paragraph "Aetna considers all other indications as experimental, investigational, or
+unproven" is the exclusions statement — extract it as a blanket exclusion, not a per-drug list.

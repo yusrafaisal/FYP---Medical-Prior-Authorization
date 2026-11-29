@@ -1,0 +1,807 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "tezspire__uhc__commercial",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "2026D0110K",
+    "effective_date": "2026-02-01",
+    "retrieved_date": "2026-11-29",
+    "document_sha256": "08e080d46513594958642d88c7149be86154809b89e3aae1c3b4543abdb0254e",
+    "pdf_path": "drug-payer_policies/UHC/tezspire_uhc.pdf",
+    "payer_name": "UnitedHealthcare",
+    "line_of_business": "commercial",
+    "predecessor_policy_number": "2025D0110J",
+    "related_policies": [
+      "Provider Administered Drugs – Site of Care",
+      "Community Plan Policy – Tezspire® (Tezepelumab-Ekko)"
+    ]
+  },
+  "service": {
+    "drug_name": "Tezspire",
+    "generic_name": "tezepelumab-ekko",
+    "manufacturer": "Amgen",
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [
+      {
+        "code": "J2356",
+        "description": "Injection, tezepelumab-ekko, 1 mg"
+      }
+    ],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "uhc",
+    "payer_name": "UnitedHealthcare",
+    "line_of_business": "commercial",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "medical",
+    "applies_to_this_request": true,
+    "routing_notes": "Policy covers only the provider-administered vial/pre-filled syringe form of Tezspire under the medical benefit. The self-administered pre-filled pen is obtained under the pharmacy benefit unless the member is enrolled in a UnitedHealthcare of California plan with a delegated provider group conducting the PA review, in which case the self-administered pen may also be obtained under the medical benefit.",
+    "site_of_care_policy_link": "Provider Administered Drugs – Site of Care (UnitedHealthcare Commercial Policy)",
+    "medicare_advantage_precedence": "May also be applied to Medicare Advantage plans in the absence of an applicable NCD/LCD/LCA. CMS has no National Coverage Determination for Tezspire and no LCDs/LCAs exist at this time."
+  },
+  "indications": [
+    {
+      "indication_id": "severe_asthma",
+      "indication_name": "Severe Asthma",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {
+          "code": "J45.5",
+          "description": "Severe persistent asthma (uncomplicated, with acute exacerbation, or with status asthmaticus)"
+        },
+        {
+          "code": "J82.83",
+          "description": "Eosinophilic asthma"
+        }
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "proven",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Patient meets ALL initial criteria (Proven)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of severe asthma",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_severe_asthma",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.init.maintenance_use",
+                "criterion_type": "attestation",
+                "description": "Will be used as add-on maintenance therapy",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "used_as_addon_maintenance",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dosing is in accordance with the United States Food and Drug Administration approved labeling",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Initial)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "proven",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Continuation of therapy criteria (Proven)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Documentation of positive clinical response",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_clinical_response",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.cont.ics_combo",
+                "criterion_type": "currently_on_drug",
+                "description": "Used in combination with an inhaled corticosteroid (ICS)-containing maintenance medication",
+                "criticality": "critical",
+                "parameters": {"current_medication": "inhaled corticosteroid (ICS)-containing maintenance medication"},
+                "chart_fact_key": "ongoing_ics_maintenance",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Tezspire in combination with any of the following for treatment of the same indication: Anti-interleukin 5 therapy [Cinqair (reslizumab), Fasenra (benralizumab), Nucala (mepolizumab)], Anti-IgE therapy [Xolair (omalizumab)], Anti-interleukin 4 therapy [Dupixent (dupilumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.prv.cont.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dosing is in accordance with the United States Food and Drug Administration approved labeling",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Proven, Continuation)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Patient meets ALL initial criteria (Medically Necessary)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of severe asthma",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_severe_asthma",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Classification of asthma as uncontrolled or inadequately controlled",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.poor_symptom_control",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Poor symptom control (e.g., ACQ score consistently greater than 1.5 or ACT score consistently less than 20)",
+                    "criticality": "critical",
+                    "parameters": {"acq_threshold": "> 1.5", "act_threshold": "< 20"},
+                    "chart_fact_key": "poor_symptom_control",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.corticosteroid_bursts",
+                    "criterion_type": "diagnosis",
+                    "description": "Two or more bursts of systemic corticosteroids for at least 3 days each in the previous 12 months",
+                    "criticality": "critical",
+                    "parameters": {"min_count": 2, "min_duration_days": 3, "lookback_months": 12},
+                    "chart_fact_key": "corticosteroid_bursts_history",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.emergency_treatment",
+                    "criterion_type": "diagnosis",
+                    "description": "Asthma-related emergency treatment (e.g., emergency room visit, hospital admission, or unscheduled physician's office visit for nebulizer or other urgent treatment)",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "asthma_emergency_treatment",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.airflow_limitation",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Airflow limitation (e.g., after appropriate bronchodilator withhold FEV1 less than 80% predicted in the face of reduced FEV1/FVC defined as less than the lower limit of normal)",
+                    "criticality": "critical",
+                    "parameters": {"fev1_threshold": "< 80% predicted", "fev1_fvc_threshold": "< lower limit of normal"},
+                    "chart_fact_key": "airflow_limitation_fev1",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.ocs_dependent",
+                    "criterion_type": "currently_on_drug",
+                    "description": "Patient is currently dependent on maintenance therapy with oral corticosteroids for the treatment of asthma",
+                    "criticality": "critical",
+                    "parameters": {"current_medication": "oral corticosteroids"},
+                    "chart_fact_key": "ocs_maintenance_dependent",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Used in combination with one of the following",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.ics_laba_combo",
+                    "criterion_type": "step_therapy",
+                    "description": "One maximally-dosed (appropriately adjusted for age) combination inhaled corticosteroid (ICS)/long-acting beta2 agonist (LABA) product (e.g., Advair/AirDuo Respiclick, Symbicort, Breo Ellipta)",
+                    "criticality": "critical",
+                    "parameters": {"min_trial_days": null, "at_max_dose_required": true, "contraindication_excuses_trial": false},
+                    "chart_fact_key": "ics_laba_combo_max_dose",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ALL",
+                    "label": "Combination therapy including both of the following",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "severe_asthma.mn.init.ics_product_max",
+                        "criterion_type": "step_therapy",
+                        "description": "One maximally-dosed (appropriately adjusted for age) ICS product (e.g., ciclesonide/Alvesco, mometasone furoate/Asmanex, beclomethasone dipropionate/QVAR)",
+                        "criticality": "critical",
+                        "parameters": {"min_trial_days": null, "at_max_dose_required": true, "contraindication_excuses_trial": false},
+                        "chart_fact_key": "ics_product_max_dose",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "severe_asthma.mn.init.additional_controller",
+                        "criterion_type": "step_therapy",
+                        "description": "One additional asthma controller medication (e.g., LABA – olodaterol/Striverdi or indacaterol/Arcapta, leukotriene receptor antagonist – montelukast/Singulair, theophylline)",
+                        "criticality": "critical",
+                        "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": false},
+                        "chart_fact_key": "additional_asthma_controller",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Tezspire in combination with any of the following for treatment of the same indication: Anti-interleukin 5 therapy [Cinqair (reslizumab), Fasenra (benralizumab), Nucala (mepolizumab)], Anti-IgE therapy [Xolair (omalizumab)], Anti-interleukin 4 therapy [Dupixent (dupilumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Tezspire dosing is in accordance with the United States Food and Drug Administration approved labeling",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Tezspire is prescribed by a pulmonologist or allergist/immunologist",
+                "criticality": "critical",
+                "parameters": {"accepted_specialties": ["pulmonologist", "allergist", "immunologist"]},
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Initial)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization/Continuation of Care Criteria (Medically Necessary)",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Documentation of a positive clinical response as demonstrated by at least one of the following",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.cont.reduced_exacerbations",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Reduction in the frequency of exacerbations",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "reduced_exacerbation_frequency",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.cont.decreased_rescue_meds",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Decreased utilization of rescue medications",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "decreased_rescue_medication_use",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.cont.increased_fev1",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Increase in percent predicted FEV1 from pretreatment baseline",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "increased_fev1_from_baseline",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.cont.reduced_symptoms",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Reduction in severity or frequency of asthma-related symptoms (e.g., wheezing, shortness of breath, coughing, etc.)",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "reduced_asthma_symptoms",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.cont.ics_combo",
+                "criterion_type": "currently_on_drug",
+                "description": "Used in combination with an ICS-containing maintenance medication",
+                "criticality": "critical",
+                "parameters": {"current_medication": "ICS-containing maintenance medication"},
+                "chart_fact_key": "ongoing_ics_maintenance",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Tezspire in combination with any of the following for treatment of the same indication: Anti-interleukin 5 therapy [Cinqair (reslizumab), Fasenra (benralizumab), Nucala (mepolizumab)], Anti-IgE therapy [Xolair (omalizumab)], Anti-interleukin 4 therapy [Dupixent (dupilumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.cont.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Tezspire dosing is in accordance with the United States Food and Drug Administration approved labeling",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Medically Necessary, Continuation)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "crswnp",
+      "indication_name": "Chronic Rhinosinusitis With Nasal Polyps (CRSwNP)",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {
+          "code": "J31.0",
+          "description": "Chronic rhinitis"
+        },
+        {
+          "code": "J32",
+          "description": "Chronic sinusitis (maxillary, frontal, ethmoidal, sphenoidal, pansinusitis, other, or unspecified)"
+        },
+        {
+          "code": "J33",
+          "description": "Nasal polyp (nasal cavity, polypoid sinus degeneration, other, or unspecified)"
+        }
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "proven",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Patient meets ALL initial criteria (Proven)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.prv.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of chronic rhinosinusitis with nasal polyps (CRSwNP)",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_crswnp",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Proven, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.prv.init.maintenance_use",
+                "criterion_type": "attestation",
+                "description": "Will be used as add-on maintenance therapy",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "used_as_addon_maintenance",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Proven, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.prv.init.inadequate_response",
+                "criterion_type": "step_therapy",
+                "description": "Patient has had an inadequate response to previous therapies",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": false},
+                "chart_fact_key": "inadequate_response_prior_therapy",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Proven, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.prv.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Tezspire in combination with any of the following for treatment of the same indication: Anti-interleukin 5 therapy [Cinqair (reslizumab), Fasenra (benralizumab), Nucala (mepolizumab)], Anti-IgE therapy [Xolair (omalizumab)], Anti-interleukin 4 therapy [Dupixent (dupilumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Proven, Initial)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Patient meets ALL initial criteria (Medically Necessary)",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Diagnosis of CRSwNP defined by all of the following",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.symptom_count",
+                    "criterion_type": "diagnosis",
+                    "description": "Two or more of the following symptoms for longer than 12 weeks duration: nasal mucopurulent discharge, nasal obstruction/blockage/congestion, facial pain/pressure/fullness, reduction or loss of sense of smell",
+                    "criticality": "critical",
+                    "parameters": {
+                      "symptoms": ["nasal mucopurulent discharge", "nasal obstruction, blockage, or congestion", "facial pain, pressure, and/or fullness", "reduction or loss of sense of smell"],
+                      "min_count": 2,
+                      "duration": "12 weeks"
+                    },
+                    "chart_fact_key": "crswnp_symptom_count",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.imaging_findings",
+                    "criterion_type": "screening_or_lab",
+                    "description": "One of the following findings using nasal endoscopy and/or sinus computed tomography (CT): purulent mucus or edema in the middle meatus or ethmoid regions, polyps in the nasal cavity or the middle meatus, or radiographic imaging demonstrating mucosal thickening or partial or complete opacification of paranasal sinuses",
+                    "criticality": "critical",
+                    "parameters": {
+                      "diagnostic_methods": ["nasal endoscopy", "sinus CT"],
+                      "findings": ["purulent mucus or edema in the middle meatus or ethmoid regions", "polyps in the nasal cavity or the middle meatus", "mucosal thickening or partial/complete opacification of paranasal sinuses"]
+                    },
+                    "chart_fact_key": "crswnp_imaging_findings",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Presence or history of bilateral nasal polyposis",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "crswnp.mn.init.bilateral_polyposis",
+                        "criterion_type": "diagnosis",
+                        "description": "Presence of bilateral nasal polyposis",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "bilateral_nasal_polyposis",
+                        "fhir_resource_hint": "Condition",
+                        "documentation_examples": [],
+                        "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "crswnp.mn.init.prior_bilateral_polyp_surgery",
+                        "criterion_type": "procedure_requirement",
+                        "description": "Patient has previously required surgical removal of bilateral nasal polyps",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "prior_bilateral_polyp_surgery",
+                        "fhir_resource_hint": "Procedure",
+                        "documentation_examples": [],
+                        "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                      }
+                    ]
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Treatment history requirement",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "crswnp.mn.init.prior_sinus_surgery",
+                        "criterion_type": "procedure_requirement",
+                        "description": "Patient has required prior sinus surgery",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "prior_sinus_surgery",
+                        "fhir_resource_hint": "Procedure",
+                        "documentation_examples": [],
+                        "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "crswnp.mn.init.systemic_corticosteroid_2yr",
+                        "criterion_type": "step_therapy",
+                        "description": "Patient has required systemic corticosteroids (e.g., prednisone, methylprednisolone) for CRSwNP in the previous 2 years",
+                        "criticality": "critical",
+                        "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": false, "lookback_years": 2},
+                        "chart_fact_key": "systemic_corticosteroid_crswnp_2yr",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "crswnp.mn.init.failed_two_agent_classes",
+                        "criterion_type": "step_therapy",
+                        "description": "Patient has been unable to obtain symptom relief after trial of two of the following classes of agents: nasal saline irrigations, intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone), antileukotriene agents (e.g., montelukast, zafirlukast, zileuton)",
+                        "criticality": "critical",
+                        "parameters": {
+                          "min_trial_days": null,
+                          "at_max_dose_required": false,
+                          "contraindication_excuses_trial": false,
+                          "agent_classes": ["nasal saline irrigations", "intranasal corticosteroids", "antileukotriene agents"],
+                          "min_classes_failed": 2
+                        },
+                        "chart_fact_key": "failed_two_crswnp_agent_classes",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.intranasal_corticosteroid_combo",
+                "criterion_type": "currently_on_drug",
+                "description": "Patient will receive Tezspire as add-on maintenance therapy in combination with intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone)",
+                "criticality": "critical",
+                "parameters": {"current_medication": "intranasal corticosteroid"},
+                "chart_fact_key": "intranasal_corticosteroid_combo",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Tezspire in combination with any of the following for treatment of the same indication: Anti-interleukin 5 therapy [Cinqair (reslizumab), Fasenra (benralizumab), Nucala (mepolizumab)], Anti-IgE therapy [Xolair (omalizumab)], Anti-interleukin 4 therapy [Dupixent (dupilumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dosing is in accordance with the United States Food and Drug Administration approved labeling",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by an allergist/immunologist/otolaryngologist/pulmonologist",
+                "criticality": "critical",
+                "parameters": {"accepted_specialties": ["allergist", "immunologist", "otolaryngologist", "pulmonologist"]},
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Initial)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization/Continuation of Care Criteria (Medically Necessary)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Documentation of positive clinical response to Tezspire therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_clinical_response_tezspire",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.intranasal_corticosteroid_combo",
+                "criterion_type": "currently_on_drug",
+                "description": "Patient will continue to receive Tezspire as add-on maintenance therapy in combination with intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone)",
+                "criticality": "critical",
+                "parameters": {"current_medication": "intranasal corticosteroid"},
+                "chart_fact_key": "intranasal_corticosteroid_combo",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Tezspire in combination with any of the following for treatment of the same indication: Anti-interleukin 5 therapy [Cinqair (reslizumab), Fasenra (benralizumab), Nucala (mepolizumab)], Anti-IgE therapy [Xolair (omalizumab)], Anti-interleukin 4 therapy [Dupixent (dupilumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Continuation)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dosing is in accordance with the United States Food and Drug Administration approved labeling",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "CRSwNP (Medically Necessary, Continuation)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Manually extracted 2026-11-29 directly from tezspire_uhc.pdf (not run through the automated extract_generic.py pipeline, by user request). Two tiers (proven, medically_necessary) exist for both indications, matching this UHC policy's structure. Flags for human review: (1) The 'proven' tier for CRSwNP has only an initial-therapy criteria set in the source text -- no separate continuation/reauthorization language is given for the proven tier specifically (unlike Severe Asthma, where the proven paragraph explicitly embeds both initial and continuation). The single 'Reauthorization/Continuation of Care Criteria' section after the medically-necessary CRSwNP block was attributed only to the medically_necessary tier based on its structural position and heading match with Severe Asthma's medically_necessary continuation section -- confirm this reading against your project's intended semantics. (2) The CRSwNP section of the source PDF spells the Cinqair generic as 'resilizumab' (vs. 'reslizumab' used in the Severe Asthma section) -- treated as a source typo and normalized to 'reslizumab' (the actual compound name) in all parameters.excluded_drugs arrays; the literal 'description' fields were left exact to the relevant section's own wording. (3) icd10_codes are extracted at category level per the project's routing-only design (e.g. 'J45.5' covers J45.50/.51/.52, 'J32'/'J33' cover the full listed subdivisions) rather than as individual leaf codes. (4) exclusions is empty because this policy's Coverage Rationale has no 'Conditions Not Covered'/unproven-use section, unlike some other payer policies for related drugs -- a true absence in the source, not an extraction gap. Requires human review before activation; has not been run through verify_record()'s automated substring check since this was a manual, not pipeline, extraction.",
+    "golden_cases_added": 0,
+    "auto_flags": []
+  }
+}

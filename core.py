@@ -8,19 +8,56 @@ Handles: PDF text extraction, section mapping, metadata parsing, LLM wrapper,
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import date
 from pathlib import Path
 
+from dotenv import load_dotenv
 from openai import OpenAI
 import pymupdf as fitz  # pymupdf
 
+load_dotenv()  # reads .env in this directory, if present — never commit that file
+
 # ── Config ────────────────────────────────────────────────────────────────────
+# LLM_PROVIDER picks which backend to call. All three speak the OpenAI chat-completions
+# wire format, so llm()/llm_json() below never need to know which one is actually running —
+# only base_url/api_key/model name change. Set LLM_PROVIDER in .env to switch providers
+# without touching this file again.
 TEMPLATES_DIR = Path(__file__).parent / "provider_templates"
-MODEL = "gpt-4o"
 MAX_TOKENS = 8192
-CLIENT = OpenAI()  # reads OPENAI_API_KEY from env
+
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gemini").lower()
+
+def _require_key(var_name: str, provider: str) -> str:
+    key = os.environ.get(var_name)
+    if not key:
+        raise RuntimeError(
+            f"LLM_PROVIDER is '{provider}' but {var_name} is not set. "
+            f"Add it to a .env file in this directory (see README_GENERIC_EXTRACTOR.md)."
+        )
+    return key
+
+if LLM_PROVIDER == "gemini":
+    MODEL = os.environ.get("LLM_MODEL", "gemini-3.8-flash")
+    CLIENT = OpenAI(
+        api_key=_require_key("GEMINI_API_KEY", "gemini"),
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    )
+elif LLM_PROVIDER == "groq":
+    MODEL = os.environ.get("LLM_MODEL", "openai/gpt-oss-120b")
+    CLIENT = OpenAI(
+        api_key=_require_key("GROQ_API_KEY", "groq"),
+        base_url="https://api.groq.com/openai/v1",
+    )
+elif LLM_PROVIDER == "openai":
+    MODEL = os.environ.get("LLM_MODEL", "gpt-4o")
+    CLIENT = OpenAI(api_key=_require_key("OPENAI_API_KEY", "openai"))
+else:
+    raise RuntimeError(
+        f"Unknown LLM_PROVIDER '{LLM_PROVIDER}' — expected 'gemini', 'groq', or 'openai'."
+    )
 
 def extract_text(pdf_path: str) -> tuple[str, str, str]:
     """Extract full text, first-page raw text, and compute sha256."""
@@ -175,17 +212,39 @@ def _metadata_llm_fallback(first_pages_text: str, metadata: dict) -> dict:
 
 
 # ── LLM helper ────────────────────────────────────────────────────────────────
+# Free-tier backends (Gemini, Groq, ...) occasionally return a transient 503
+# ("high demand") or 429 (rate limit) that has nothing to do with the request
+# itself -- retrying a few seconds later almost always succeeds. A real error
+# (bad auth, bad model name, etc.) comes back as a 4xx that isn't 429 and should
+# still fail immediately rather than retry.
+import time
+from openai import APIStatusError
+
+LLM_RETRY_ATTEMPTS = 4
+LLM_RETRY_BASE_DELAY = 5  # seconds; doubles each attempt (5, 10, 20, 40)
+
 def llm(system: str, user: str) -> str:
-    """Single LLM call. Returns text content."""
-    response = CLIENT.chat.completions.create(
-        model=MODEL,
-        max_tokens=MAX_TOKENS,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user",   "content": user}
-        ]
-    )
-    return response.choices[0].message.content
+    """Single LLM call. Returns text content. Retries on transient 503/429s."""
+    for attempt in range(LLM_RETRY_ATTEMPTS):
+        try:
+            response = CLIENT.chat.completions.create(
+                model=MODEL,
+                max_tokens=MAX_TOKENS,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user",   "content": user}
+                ]
+            )
+            return response.choices[0].message.content
+        except APIStatusError as e:
+            transient = e.status_code == 503 or e.status_code == 429
+            if transient and attempt < LLM_RETRY_ATTEMPTS - 1:
+                delay = LLM_RETRY_BASE_DELAY * (2 ** attempt)
+                print(f"        LLM backend busy (HTTP {e.status_code}), retrying in {delay}s "
+                      f"(attempt {attempt+1}/{LLM_RETRY_ATTEMPTS})...")
+                time.sleep(delay)
+                continue
+            raise
 
 
 def llm_json(system: str, user: str, retries: int = 2) -> dict | list:

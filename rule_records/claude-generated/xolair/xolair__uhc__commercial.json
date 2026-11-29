@@ -1,0 +1,1059 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "xolair__uhc__commercial",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "2026 P 2238-12",
+    "effective_date": "2026-11-01",
+    "retrieved_date": "2026-11-29",
+    "document_sha256": "7c9f0e319221333ee85a67c1f9abbc59ce2ba35d71cc4d63b4f74197325d26ed",
+    "pdf_path": "drug-payer_policies/UHC/xolair_uhc.pdf",
+    "payer_name": "UnitedHealthcare",
+    "line_of_business": "commercial",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "Xolair",
+    "generic_name": "omalizumab",
+    "manufacturer": "Genentech",
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "uhc",
+    "payer_name": "UnitedHealthcare",
+    "line_of_business": "commercial",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "pharmacy",
+    "applies_to_this_request": true,
+    "routing_notes": "This program (2026 P 2238-12) applies ONLY to the prefilled syringe and prefilled autoinjector formulations of Xolair for SELF-ADMINISTERED subcutaneous use, under the pharmacy benefit -- not the lyophilized-powder-for-reconstitution vial given by a provider. Several of this document's own 'Initial Authorization' pathways reference a patient already 'established on therapy with Xolair... under an active UnitedHealthcare medical benefit prior authorization,' which implies a separate, companion UHC MEDICAL-benefit Xolair policy exists for provider-administered use -- that companion document is not named with a specific title/number anywhere in this PDF, so it could not be added to related_policies. Document also states UHC 'may approve initial and re-authorization based solely on previous claim/medication history, diagnosis codes (ICD-10) and/or claim logic' via automated processes that vary by program/therapeutic class, and that supply limitations may be in place -- this is an internal administrative override path, not a member-facing coverage criterion, so it is not modeled as a criteria_set.",
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": null
+  },
+  "indications": [
+    {
+      "indication_id": "asthma",
+      "indication_name": "Moderate to severe persistent asthma",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": ["allergist", "immunologist", "pulmonologist"],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ANY",
+            "label": "Xolair will be approved based on ONE of the following criteria",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Continuation of care (established on therapy under UHC medical benefit)",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path1.established_on_therapy",
+                    "criterion_type": "currently_on_drug",
+                    "description": "Patient has been established on therapy with Xolair for moderate to severe persistent asthma under an active UnitedHealthcare medical benefit prior authorization",
+                    "criticality": "critical",
+                    "parameters": {"current_medication": "Xolair (omalizumab)", "under_active_prior_auth": "UnitedHealthcare medical benefit"},
+                    "chart_fact_key": "established_on_xolair_medical_benefit",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Asthma / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Documentation of positive clinical response to Xolair therapy",
+                    "children": [
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path1.response.exacerbations", "criterion_type": "positive_clinical_response", "description": "Reduction in the frequency of exacerbations", "criticality": "critical", "parameters": null, "chart_fact_key": "reduced_exacerbation_frequency", "fhir_resource_hint": "Condition", "documentation_examples": [], "source": {"page": 1, "section": "Asthma / Initial Authorization (1)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path1.response.rescue_meds", "criterion_type": "positive_clinical_response", "description": "Decreased utilization of rescue medications", "criticality": "critical", "parameters": null, "chart_fact_key": "decreased_rescue_med_use", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 1, "section": "Asthma / Initial Authorization (1)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path1.response.fev1", "criterion_type": "positive_clinical_response", "description": "Increase in percent predicted FEV1 from pretreatment baseline", "criticality": "critical", "parameters": null, "chart_fact_key": "increased_fev1_pct_predicted", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 1, "section": "Asthma / Initial Authorization (1)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path1.response.symptoms", "criterion_type": "positive_clinical_response", "description": "Reduction in severity or frequency of asthma-related symptoms (e.g., wheezing, shortness of breath, coughing, etc.)", "criticality": "critical", "parameters": null, "chart_fact_key": "reduced_asthma_symptom_severity", "fhir_resource_hint": "Condition", "documentation_examples": [], "source": {"page": 1, "section": "Asthma / Initial Authorization (1)", "policy": null}}
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path1.ics_concomitant",
+                    "criterion_type": "attestation",
+                    "description": "Xolair is being used in combination with an ICS-containing maintenance medication [e.g., Advair/AirDuo (fluticasone/salmeterol), Breo Ellipta (fluticasone furoate/vilanterol), Symbicort (budesonide/formoterol), Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol)]",
+                    "criticality": "critical",
+                    "parameters": {"example_medications": ["Advair/AirDuo (fluticasone/salmeterol)", "Breo Ellipta (fluticasone furoate/vilanterol)", "Symbicort (budesonide/formoterol)", "Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol)"]},
+                    "chart_fact_key": "concomitant_ics_maintenance_med",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Asthma / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path1.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Exdensur (depemokimab), Nucala (mepolizumab), Cinqair (reslizumab), Fasenra (benralizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Dupixent (dupilumab)", "Exdensur (depemokimab)", "Nucala (mepolizumab)", "Cinqair (reslizumab)", "Fasenra (benralizumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Asthma / Initial Authorization (1)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "De novo authorization",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path2.diagnosis",
+                    "criterion_type": "diagnosis",
+                    "description": "Diagnosis of moderate to severe asthma",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "diagnosis_asthma",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Classification of asthma as uncontrolled or inadequately controlled",
+                    "children": [
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.acq_act", "criterion_type": "screening_or_lab", "description": "Poor symptom control (e.g., Asthma Control Questionnaire [ACQ] score consistently greater than 1.5 or Asthma Control Test [ACT] score consistently less than 20)", "criticality": "critical", "parameters": {"acq_threshold": ">1.5", "act_threshold": "<20"}, "chart_fact_key": "poor_symptom_control_score", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.steroid_bursts", "criterion_type": "diagnosis", "description": "Two or more bursts of systemic corticosteroids for at least 3 days each in the previous 12 months", "criticality": "critical", "parameters": {"min_count": 2, "min_duration_days_each": 3, "lookback_months": 12}, "chart_fact_key": "recurrent_systemic_steroid_bursts", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.urgent_care", "criterion_type": "diagnosis", "description": "Asthma-related emergency treatment (e.g., emergency room visit, hospital admission, or unscheduled physician's office visit for nebulizer or other urgent treatment)", "criticality": "critical", "parameters": null, "chart_fact_key": "asthma_urgent_care_visit", "fhir_resource_hint": "Condition", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.airflow_limitation", "criterion_type": "screening_or_lab", "description": "Airflow limitation (e.g., after appropriate bronchodilator withhold forced expiratory volume in 1 second [FEV1] less than 80% predicted, in the face of reduced FEV1/forced vital capacity [FVC] defined as less than the lower limit of normal)", "criticality": "critical", "parameters": {"fev1_pct_predicted_max": 80, "fev1_fvc_ratio": "less than lower limit of normal"}, "chart_fact_key": "airflow_limitation", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.ocs_dependent", "criterion_type": "currently_on_drug", "description": "Patient is currently dependent on oral corticosteroids for the treatment of asthma", "criticality": "critical", "parameters": {"current_medication": "oral corticosteroids"}, "chart_fact_key": "oral_corticosteroid_dependent", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}}
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path2.ige_level",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Submission of medical records (e.g., chart notes, laboratory values, etc.) documenting a baseline (pre-omalizumab treatment) serum total IgE level greater than or equal to 30 IU/mL and less than or equal to 1300 IU/mL",
+                    "criticality": "critical",
+                    "parameters": {"min_ige_iu_ml": 30, "max_ige_iu_ml": 1300},
+                    "chart_fact_key": "baseline_ige_level",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Evidence of specific allergic sensitivity",
+                    "children": [
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.skin_test", "criterion_type": "screening_or_lab", "description": "Positive skin test to a perennial aeroallergen", "criticality": "critical", "parameters": null, "chart_fact_key": "positive_skin_test_aeroallergen", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "asthma.init.path2.invitro_reactivity", "criterion_type": "screening_or_lab", "description": "In vitro reactivity to a perennial aeroallergen", "criticality": "critical", "parameters": null, "chart_fact_key": "invitro_reactivity_aeroallergen", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 2, "section": "Asthma / Initial Authorization (2)", "policy": null}}
+                    ]
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Xolair will be used in combination with ONE of the following",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.init.path2.ics_laba",
+                        "criterion_type": "attestation",
+                        "description": "One maximally dosed (appropriately adjusted for age) combination inhaled corticosteroid (ICS)/long-acting beta2 agonist (LABA) [e.g., Advair/AirDuo Respiclick (fluticasone propionate/salmeterol), Symbicort (budesonide/formoterol), Breo Ellipta (fluticasone furoate/vilanterol)]",
+                        "criticality": "critical",
+                        "parameters": {"at_max_dose_required": true, "example_medications": ["Advair/AirDuo Respiclick (fluticasone propionate/salmeterol)", "Symbicort (budesonide/formoterol)", "Breo Ellipta (fluticasone furoate/vilanterol)"]},
+                        "chart_fact_key": "concomitant_max_dose_ics_laba",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 2, "section": "Asthma / Initial Authorization (2)(e)", "policy": null}
+                      },
+                      {
+                        "node_type": "group",
+                        "operator": "ALL",
+                        "label": "Combination therapy including both of the following",
+                        "children": [
+                          {
+                            "node_type": "criterion",
+                            "criterion_id": "asthma.init.path2.ics_product",
+                            "criterion_type": "attestation",
+                            "description": "One maximally dosed (appropriately adjusted for age) ICS product [e.g., ciclesonide (Alvesco), mometasone furoate (Asmanex), beclomethasone dipropionate (QVAR)]",
+                            "criticality": "critical",
+                            "parameters": {"at_max_dose_required": true, "example_medications": ["ciclesonide (Alvesco)", "mometasone furoate (Asmanex)", "beclomethasone dipropionate (QVAR)"]},
+                            "chart_fact_key": "concomitant_max_dose_ics",
+                            "fhir_resource_hint": "MedicationStatement",
+                            "documentation_examples": [],
+                            "source": {"page": 2, "section": "Asthma / Initial Authorization (2)(e)(ii)", "policy": null}
+                          },
+                          {
+                            "node_type": "criterion",
+                            "criterion_id": "asthma.init.path2.other_controller",
+                            "criterion_type": "attestation",
+                            "description": "One additional asthma controller medication [e.g., LABA - olodaterol (Striverdi) or indacaterol (Arcapta); leukotriene receptor antagonist - montelukast (Singulair); theophylline]",
+                            "criticality": "critical",
+                            "parameters": {"example_medications": ["olodaterol (Striverdi)", "indacaterol (Arcapta)", "montelukast (Singulair)", "theophylline"]},
+                            "chart_fact_key": "concomitant_additional_controller",
+                            "fhir_resource_hint": "MedicationStatement",
+                            "documentation_examples": [],
+                            "source": {"page": 2, "section": "Asthma / Initial Authorization (2)(e)(ii)", "policy": null}
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path2.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Exdensur (depemokimab), Nucala (mepolizumab), Cinqair (reslizumab), Fasenra (benralizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Dupixent (dupilumab)", "Exdensur (depemokimab)", "Nucala (mepolizumab)", "Cinqair (reslizumab)", "Fasenra (benralizumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 3, "section": "Asthma / Initial Authorization (2)(f)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.path2.prescriber_specialty",
+                    "criterion_type": "prescriber_specialty",
+                    "description": "Prescribed by one of the following: allergist, immunologist, pulmonologist",
+                    "criticality": "critical",
+                    "parameters": {"accepted_specialties": ["allergist", "immunologist", "pulmonologist"]},
+                    "chart_fact_key": "prescriber_specialty",
+                    "fhir_resource_hint": "Practitioner",
+                    "documentation_examples": [],
+                    "source": {"page": 3, "section": "Asthma / Initial Authorization (2)(g)", "policy": null}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Xolair will be approved based on ALL of the following criteria",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Documentation of positive clinical response to Xolair therapy",
+                "children": [
+                  {"node_type": "criterion", "criterion_id": "asthma.cont.response.exacerbations", "criterion_type": "positive_clinical_response", "description": "Reduction in the frequency of exacerbations", "criticality": "critical", "parameters": null, "chart_fact_key": "reduced_exacerbation_frequency", "fhir_resource_hint": "Condition", "documentation_examples": [], "source": {"page": 3, "section": "Asthma / Reauthorization", "policy": null}},
+                  {"node_type": "criterion", "criterion_id": "asthma.cont.response.rescue_meds", "criterion_type": "positive_clinical_response", "description": "Decreased utilization of rescue medications", "criticality": "critical", "parameters": null, "chart_fact_key": "decreased_rescue_med_use", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 3, "section": "Asthma / Reauthorization", "policy": null}},
+                  {"node_type": "criterion", "criterion_id": "asthma.cont.response.fev1", "criterion_type": "positive_clinical_response", "description": "Increase in percent predicted FEV1 from pretreatment baseline", "criticality": "critical", "parameters": null, "chart_fact_key": "increased_fev1_pct_predicted", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 3, "section": "Asthma / Reauthorization", "policy": null}},
+                  {"node_type": "criterion", "criterion_id": "asthma.cont.response.symptoms", "criterion_type": "positive_clinical_response", "description": "Reduction in severity or frequency of asthma-related symptoms (e.g., wheezing, shortness of breath, coughing, etc.)", "criticality": "critical", "parameters": null, "chart_fact_key": "reduced_asthma_symptom_severity", "fhir_resource_hint": "Condition", "documentation_examples": [], "source": {"page": 3, "section": "Asthma / Reauthorization", "policy": null}}
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.cont.ics_concomitant",
+                "criterion_type": "attestation",
+                "description": "Xolair is being used in combination with an ICS-containing maintenance medication [e.g., Advair/AirDuo (fluticasone/salmeterol), Breo Ellipta (fluticasone furoate/vilanterol), Symbicort (budesonide/formoterol), Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol)]",
+                "criticality": "critical",
+                "parameters": {"example_medications": ["Advair/AirDuo (fluticasone/salmeterol)", "Breo Ellipta (fluticasone furoate/vilanterol)", "Symbicort (budesonide/formoterol)", "Trelegy Ellipta (fluticasone furoate/umeclidinium/vilanterol)"]},
+                "chart_fact_key": "concomitant_ics_maintenance_med",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "Asthma / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 3, "section": "Asthma / Reauthorization", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "chronic_urticaria",
+      "indication_name": "Chronic Urticaria",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": ["allergist", "dermatologist", "immunologist"],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ANY",
+            "label": "Xolair will be approved based on ONE of the following criteria",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Continuation of care (established on therapy under UHC medical benefit)",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_urticaria.init.path1.established_on_therapy",
+                    "criterion_type": "currently_on_drug",
+                    "description": "Patient has been established on therapy with Xolair for chronic urticaria under an active medical benefit UnitedHealthcare prior authorization",
+                    "criticality": "critical",
+                    "parameters": {"current_medication": "Xolair (omalizumab)", "under_active_prior_auth": "UnitedHealthcare medical benefit"},
+                    "chart_fact_key": "established_on_xolair_medical_benefit",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 4, "section": "Chronic Urticaria / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_urticaria.init.path1.positive_response",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Documentation of positive clinical response to Xolair therapy (e.g., reduction in exacerbations, itch severity, hives)",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "ciu_positive_clinical_response",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 4, "section": "Chronic Urticaria / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_urticaria.init.path1.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 4, "section": "Chronic Urticaria / Initial Authorization (1)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "De novo authorization",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_urticaria.init.path2.diagnosis",
+                    "criterion_type": "diagnosis",
+                    "description": "Diagnosis of chronic urticaria",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "diagnosis_chronic_urticaria",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 4, "section": "Chronic Urticaria / Initial Authorization (2)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Antihistamine refractoriness (one of the following)",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "chronic_urticaria.init.path2.two_h1_antihistamines",
+                        "criterion_type": "step_therapy",
+                        "description": "Patient remains symptomatic despite at least a 2-week trial of, or history of contraindication or intolerance to, two H1-antihistamines [e.g., Allegra (fexofenadine), Benadryl (diphenhydramine), Claritin (loratadine)]. Tried/failed alternatives are supported by FDA labeling.",
+                        "criticality": "critical",
+                        "parameters": {"min_trial_days": 14, "min_agents_tried": 2, "at_max_dose_required": false, "contraindication_excuses_trial": true},
+                        "chart_fact_key": "two_h1_antihistamines_failed",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 4, "section": "Chronic Urticaria / Initial Authorization (2)(b)(i)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "chronic_urticaria.init.path2.updosed_h1_antihistamine",
+                        "criterion_type": "step_therapy",
+                        "description": "Patient remains symptomatic despite at least a 2-week trial of updosing a 2nd generation H1-antihistamine [e.g., Allegra (fexofenadine), Claritin (loratadine), Zyrtec (cetirizine)], up to 4-fold, after being unresponsive to at least a 2-week trial of a standard-dosed 2nd generation H1-antihistamine",
+                        "criticality": "critical",
+                        "parameters": {"min_trial_days": 14, "updose_multiplier_max": 4, "at_max_dose_required": true, "contraindication_excuses_trial": false},
+                        "chart_fact_key": "updosed_2nd_gen_h1_antihistamine_failed",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(b)(ii)", "policy": null}
+                      },
+                      {
+                        "node_type": "group",
+                        "operator": "ALL",
+                        "label": "Combination antihistamine/antihistamine-class trial",
+                        "children": [
+                          {
+                            "node_type": "criterion",
+                            "criterion_id": "chronic_urticaria.init.path2.combo_2ndgen_h1",
+                            "criterion_type": "step_therapy",
+                            "description": "A second generation H1-antihistamine [e.g., Allegra (fexofenadine), Claritin (loratadine), Zyrtec (cetirizine)], trialed for at least 2 weeks, or history of contraindication/intolerance. Tried/failed alternatives are supported by FDA labeling.",
+                            "criticality": "critical",
+                            "parameters": {"min_trial_days": 14, "at_max_dose_required": false, "contraindication_excuses_trial": true},
+                            "chart_fact_key": "second_gen_h1_antihistamine_trial",
+                            "fhir_resource_hint": "MedicationStatement",
+                            "documentation_examples": [],
+                            "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(b)(iii)", "policy": null}
+                          },
+                          {
+                            "node_type": "group",
+                            "operator": "ANY",
+                            "label": "Combined, in combination, with one of the following",
+                            "children": [
+                              {"node_type": "criterion", "criterion_id": "chronic_urticaria.init.path2.combo_other_2ndgen_h1", "criterion_type": "step_therapy", "description": "Different second generation H1-antihistamine [e.g., Allegra (fexofenadine), Claritin (loratadine), Zyrtec (cetirizine)]", "criticality": "critical", "parameters": {"min_trial_days": 14, "contraindication_excuses_trial": true}, "chart_fact_key": "different_2nd_gen_h1_antihistamine", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(b)(iii)", "policy": null}},
+                              {"node_type": "criterion", "criterion_id": "chronic_urticaria.init.path2.combo_1stgen_h1", "criterion_type": "step_therapy", "description": "First generation H1-antihistamine [e.g., Benadryl (diphenhydramine), Chlor-Trimeton (chlorpheniramine), Vistaril (hydroxyzine)]", "criticality": "critical", "parameters": {"min_trial_days": 14, "contraindication_excuses_trial": true}, "chart_fact_key": "first_gen_h1_antihistamine", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(b)(iii)", "policy": null}},
+                              {"node_type": "criterion", "criterion_id": "chronic_urticaria.init.path2.combo_h2", "criterion_type": "step_therapy", "description": "H2-antihistamine [e.g., Pepcid (famotidine), Tagamet HB (cimetidine), Zantac (ranitidine)]", "criticality": "critical", "parameters": {"min_trial_days": 14, "contraindication_excuses_trial": true}, "chart_fact_key": "h2_antihistamine", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(b)(iii)", "policy": null}},
+                              {"node_type": "criterion", "criterion_id": "chronic_urticaria.init.path2.combo_leukotriene", "criterion_type": "step_therapy", "description": "Leukotriene modifier [e.g., Singulair (montelukast)]", "criticality": "critical", "parameters": {"min_trial_days": 14, "contraindication_excuses_trial": true}, "chart_fact_key": "leukotriene_modifier", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(b)(iii)", "policy": null}}
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_urticaria.init.path2.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(c)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_urticaria.init.path2.prescriber_specialty",
+                    "criterion_type": "prescriber_specialty",
+                    "description": "Prescribed by one of the following: allergist, dermatologist, immunologist",
+                    "criticality": "critical",
+                    "parameters": {"accepted_specialties": ["allergist", "dermatologist", "immunologist"]},
+                    "chart_fact_key": "prescriber_specialty",
+                    "fhir_resource_hint": "Practitioner",
+                    "documentation_examples": [],
+                    "source": {"page": 5, "section": "Chronic Urticaria / Initial Authorization (2)(d)", "policy": null}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Xolair will be approved based on ALL of the following criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "chronic_urticaria.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Documentation of positive clinical response to Xolair therapy (e.g., reduction in exacerbations, itch severity, hives)",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "ciu_positive_clinical_response",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 5, "section": "Chronic Urticaria / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "chronic_urticaria.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 5, "section": "Chronic Urticaria / Reauthorization", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "nasal_polyps",
+      "indication_name": "Nasal Polyps (Chronic Rhinosinusitis with Nasal Polyps)",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": ["allergist", "immunologist", "otolaryngologist", "pulmonologist"],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ANY",
+            "label": "Xolair will be approved based on ONE of the following criteria",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Continuation of care (established on therapy under UHC medical benefit)",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path1.established_on_therapy",
+                    "criterion_type": "currently_on_drug",
+                    "description": "Patient has been established on therapy with Xolair for nasal polyps under an active UnitedHealthcare medical benefit prior authorization",
+                    "criticality": "critical",
+                    "parameters": {"current_medication": "Xolair (omalizumab)", "under_active_prior_auth": "UnitedHealthcare medical benefit"},
+                    "chart_fact_key": "established_on_xolair_medical_benefit",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 6, "section": "Nasal Polyps / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path1.positive_response",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Documentation of positive clinical response to Xolair therapy",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "nasal_polyps_positive_response",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 6, "section": "Nasal Polyps / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path1.addon_maintenance",
+                    "criterion_type": "attestation",
+                    "description": "Patient will continue to receive Xolair as add-on maintenance therapy in combination with intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone)",
+                    "criticality": "critical",
+                    "parameters": {"example_medications": ["fluticasone", "mometasone", "triamcinolone"]},
+                    "chart_fact_key": "concomitant_intranasal_corticosteroid",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 6, "section": "Nasal Polyps / Initial Authorization (1)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path1.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin-5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; anti-interleukin-4 therapy [e.g., Dupixent (dupilumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Dupixent (dupilumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 6, "section": "Nasal Polyps / Initial Authorization (1)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "De novo authorization",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path2.diagnosis",
+                    "criterion_type": "diagnosis",
+                    "description": "Diagnosis of nasal polyps",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "diagnosis_nasal_polyps",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 6, "section": "Nasal Polyps / Initial Authorization (2)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path2.symptoms",
+                    "criterion_type": "diagnosis",
+                    "description": "Two or more of the following symptoms for longer than 12 weeks duration: nasal mucopurulent discharge; nasal obstruction, blockage, or congestion; facial pain, pressure, and/or fullness; reduction or loss of sense of smell",
+                    "criticality": "critical",
+                    "parameters": {"symptoms": ["nasal mucopurulent discharge", "nasal obstruction, blockage, or congestion", "facial pain, pressure, and/or fullness", "reduction or loss of sense of smell"], "min_count": 2, "duration": "12 weeks"},
+                    "chart_fact_key": "crswnp_symptom_count",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 6, "section": "Nasal Polyps / Initial Authorization (2)(b)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "One of the following findings using nasal endoscopy and/or sinus CT",
+                    "children": [
+                      {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.finding_mucus_edema", "criterion_type": "screening_or_lab", "description": "Purulent mucus or edema in the middle meatus or ethmoid regions", "criticality": "critical", "parameters": null, "chart_fact_key": "finding_mucus_or_edema", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(c)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.finding_polyps", "criterion_type": "screening_or_lab", "description": "Polyps in the nasal cavity or the middle meatus", "criticality": "critical", "parameters": null, "chart_fact_key": "finding_polyps_visualized", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(c)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.finding_imaging", "criterion_type": "screening_or_lab", "description": "Radiographic imaging demonstrating mucosal thickening or partial or complete opacification of paranasal sinuses", "criticality": "critical", "parameters": null, "chart_fact_key": "finding_imaging_opacification", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(c)", "policy": null}}
+                    ]
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "One of the following treatment-history requirements",
+                    "children": [
+                      {
+                        "node_type": "group",
+                        "operator": "ALL",
+                        "label": "Unable to obtain symptom relief after trial of both of the following",
+                        "children": [
+                          {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.intranasal_cs_trial", "criterion_type": "step_therapy", "description": "Intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone). Tried/failed alternatives are supported by FDA labeling.", "criticality": "critical", "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": true}, "chart_fact_key": "intranasal_corticosteroid_trial_failed", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(d)(i)", "policy": null}},
+                          {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.other_therapy_trial", "criterion_type": "step_therapy", "description": "One other therapy used in the management of nasal polyps [i.e., nasal saline irrigations, antileukotriene agents (e.g., montelukast, zafirlukast, zileuton)]", "criticality": "critical", "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": false}, "chart_fact_key": "other_nasal_polyps_therapy_trial_failed", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(d)(i)", "policy": null}}
+                        ]
+                      },
+                      {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.systemic_cs_required", "criterion_type": "currently_on_drug", "description": "Patient has required systemic corticosteroids (e.g., prednisone, methylprednisolone) for nasal polyps in the previous 2 years", "criticality": "critical", "parameters": {"current_medication": "systemic corticosteroids", "lookback_years": 2}, "chart_fact_key": "systemic_corticosteroid_required_past_2yr", "fhir_resource_hint": "MedicationStatement", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(d)(ii)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "nasal_polyps.init.path2.prior_sinus_surgery", "criterion_type": "procedure_requirement", "description": "Patient has required prior sinus surgery", "criticality": "critical", "parameters": null, "chart_fact_key": "prior_sinus_surgery", "fhir_resource_hint": "Procedure", "documentation_examples": [], "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(d)(iii)", "policy": null}}
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path2.addon_maintenance",
+                    "criterion_type": "attestation",
+                    "description": "Patient will receive Xolair as add-on maintenance therapy in combination with intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone)",
+                    "criticality": "critical",
+                    "parameters": {"example_medications": ["fluticasone", "mometasone", "triamcinolone"]},
+                    "chart_fact_key": "concomitant_intranasal_corticosteroid",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(e)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path2.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin-5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; anti-interleukin-4 therapy [e.g., Dupixent (dupilumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Dupixent (dupilumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 7, "section": "Nasal Polyps / Initial Authorization (2)(f)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "nasal_polyps.init.path2.prescriber_specialty",
+                    "criterion_type": "prescriber_specialty",
+                    "description": "Prescribed by one of the following: allergist, immunologist, otolaryngologist, pulmonologist",
+                    "criticality": "critical",
+                    "parameters": {"accepted_specialties": ["allergist", "immunologist", "otolaryngologist", "pulmonologist"]},
+                    "chart_fact_key": "prescriber_specialty",
+                    "fhir_resource_hint": "Practitioner",
+                    "documentation_examples": [],
+                    "source": {"page": 8, "section": "Nasal Polyps / Initial Authorization (2)(g)", "policy": null}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Xolair will be approved based on ALL of the following criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Documentation of positive clinical response to Xolair therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "nasal_polyps_positive_response",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 8, "section": "Nasal Polyps / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.addon_maintenance",
+                "criterion_type": "attestation",
+                "description": "Patient will continue to receive Xolair as add-on maintenance therapy in combination with intranasal corticosteroids (e.g., fluticasone, mometasone, triamcinolone)",
+                "criticality": "critical",
+                "parameters": {"example_medications": ["fluticasone", "mometasone", "triamcinolone"]},
+                "chart_fact_key": "concomitant_intranasal_corticosteroid",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 8, "section": "Nasal Polyps / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin-5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; anti-interleukin-4 therapy [e.g., Dupixent (dupilumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Dupixent (dupilumab)", "Tezspire (tezepelumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 8, "section": "Nasal Polyps / Reauthorization", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "ige_food_allergy",
+      "indication_name": "IgE-Mediated Food Allergy",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": ["allergist", "immunologist"],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ANY",
+            "label": "Xolair will be approved based on ONE of the following criteria",
+            "children": [
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Continuation of care (established on therapy under UHC medical benefit)",
+                "children": [
+                  {
+                    "node_type": "group",
+                    "operator": "ALL",
+                    "label": "Both of the following",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "ige_food_allergy.init.path1.established_on_therapy",
+                        "criterion_type": "currently_on_drug",
+                        "description": "Patient has been established on therapy with Xolair for IgE-mediated food allergy under an active UnitedHealthcare medical benefit prior authorization",
+                        "criticality": "critical",
+                        "parameters": {"current_medication": "Xolair (omalizumab)", "under_active_prior_auth": "UnitedHealthcare medical benefit"},
+                        "chart_fact_key": "established_on_xolair_medical_benefit",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (1)(a)(i)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "ige_food_allergy.init.path1.positive_response",
+                        "criterion_type": "positive_clinical_response",
+                        "description": "Documentation of positive clinical response to Xolair therapy (e.g., reduction in type I allergic reactions)",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "food_allergy_positive_response",
+                        "fhir_resource_hint": "Condition",
+                        "documentation_examples": [],
+                        "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (1)(a)(ii)", "policy": null}
+                      }
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path1.allergen_avoidance",
+                    "criterion_type": "attestation",
+                    "description": "Xolair will be used in conjunction with food allergen avoidance",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "used_with_allergen_avoidance",
+                    "fhir_resource_hint": null,
+                    "documentation_examples": [],
+                    "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (1)(b)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path1.epinephrine_access",
+                    "criterion_type": "attestation",
+                    "description": "Patient has access to epinephrine",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "epinephrine_access",
+                    "fhir_resource_hint": null,
+                    "documentation_examples": [],
+                    "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (1)(c)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path1.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (1)(d)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path1.prescriber_specialty",
+                    "criterion_type": "prescriber_specialty",
+                    "description": "Prescribed by an allergist or immunologist",
+                    "criticality": "critical",
+                    "parameters": {"accepted_specialties": ["allergist", "immunologist"]},
+                    "chart_fact_key": "prescriber_specialty",
+                    "fhir_resource_hint": "Practitioner",
+                    "documentation_examples": [],
+                    "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (1)(e)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "De novo authorization",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.diagnosis",
+                    "criterion_type": "diagnosis",
+                    "description": "Diagnosis of IgE-mediated food allergy to one or more foods",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "diagnosis_ige_food_allergy",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(a)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.age_requirement",
+                    "criterion_type": "age_requirement",
+                    "description": "Patient is aged >= 1 year",
+                    "criticality": "critical",
+                    "parameters": {"min_age": 1, "age_unit": "years"},
+                    "chart_fact_key": "age_requirement",
+                    "fhir_resource_hint": "Patient",
+                    "documentation_examples": [],
+                    "source": {"page": 9, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(b)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.reaction_history",
+                    "criterion_type": "diagnosis",
+                    "description": "History of type I allergic reactions (e.g., nausea, vomiting, cramping, diarrhea, flushing, pruritus, urticaria, swelling of the lips, face or throat, wheezing, lightheadedness, syncope)",
+                    "criticality": "critical",
+                    "parameters": {"example_symptoms": ["nausea", "vomiting", "cramping", "diarrhea", "flushing", "pruritus", "urticaria", "swelling of the lips, face or throat", "wheezing", "lightheadedness", "syncope"]},
+                    "chart_fact_key": "type1_allergic_reaction_history",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(c)(i)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Confirmatory testing: one of the following",
+                    "children": [
+                      {"node_type": "criterion", "criterion_id": "ige_food_allergy.init.path2.spt", "criterion_type": "screening_or_lab", "description": "Food specific skin prick testing (SPT)", "criticality": "critical", "parameters": null, "chart_fact_key": "positive_spt_food_allergy", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(c)(ii)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "ige_food_allergy.init.path2.ige_invitro", "criterion_type": "screening_or_lab", "description": "IgE antibody in vitro testing", "criticality": "critical", "parameters": null, "chart_fact_key": "positive_serum_ige_food_allergy", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(c)(ii)", "policy": null}},
+                      {"node_type": "criterion", "criterion_id": "ige_food_allergy.init.path2.ofc", "criterion_type": "screening_or_lab", "description": "Oral food challenge (OFC)", "criticality": "critical", "parameters": null, "chart_fact_key": "positive_food_challenge", "fhir_resource_hint": "Observation", "documentation_examples": [], "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(c)(ii)", "policy": null}}
+                    ]
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.allergen_avoidance",
+                    "criterion_type": "attestation",
+                    "description": "Xolair will be used in conjunction with food allergen avoidance",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "used_with_allergen_avoidance",
+                    "fhir_resource_hint": null,
+                    "documentation_examples": [],
+                    "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(d)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.epinephrine_access",
+                    "criterion_type": "attestation",
+                    "description": "Patient has access to epinephrine",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "epinephrine_access",
+                    "fhir_resource_hint": null,
+                    "documentation_examples": [],
+                    "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(e)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.combination_exclusion",
+                    "criterion_type": "combination_exclusion",
+                    "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                    "criticality": "critical",
+                    "parameters": {
+                      "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                      "same_indication_scope": true
+                    },
+                    "chart_fact_key": "concurrent_biologic_exclusion",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(f)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.init.path2.prescriber_specialty",
+                    "criterion_type": "prescriber_specialty",
+                    "description": "Prescribed by an allergist or immunologist",
+                    "criticality": "critical",
+                    "parameters": {"accepted_specialties": ["allergist", "immunologist"]},
+                    "chart_fact_key": "prescriber_specialty",
+                    "fhir_resource_hint": "Practitioner",
+                    "documentation_examples": [],
+                    "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Initial Authorization (2)(g)", "policy": null}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Xolair will be approved based on ALL of the following criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Documentation of positive clinical response to Xolair therapy (e.g., reduction in type I allergic reactions)",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "food_allergy_positive_response",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.allergen_avoidance",
+                "criterion_type": "attestation",
+                "description": "Xolair will be used in conjunction with food allergen avoidance",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "used_with_allergen_avoidance",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.epinephrine_access",
+                "criterion_type": "attestation",
+                "description": "Patient has access to epinephrine",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "epinephrine_access",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Patient is not receiving Xolair in combination with any of the following for treatment of the same indication: anti-interleukin 4 therapy [e.g., Dupixent (dupilumab)]; anti-interleukin 5 therapy [e.g., Cinqair (reslizumab), Exdensur (depemokimab), Fasenra (benralizumab), Nucala (mepolizumab)]; thymic stromal lymphopoietin (TSLP) inhibitor [e.g., Tezspire (tezepelumab)]",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Dupixent (dupilumab)", "Cinqair (reslizumab)", "Exdensur (depemokimab)", "Fasenra (benralizumab)", "Nucala (mepolizumab)", "Tezspire (tezepelumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Reauthorization", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by an allergist or immunologist",
+                "criticality": "critical",
+                "parameters": {"accepted_specialties": ["allergist", "immunologist"]},
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {"page": 10, "section": "IgE-Mediated Food Allergy / Reauthorization", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "indication_name": "Acute bronchospasm or status asthmaticus",
+      "reason": "not_indicated",
+      "source": {"page": 1, "section": "Background / Limitations of Use", "policy": null}
+    },
+    {
+      "indication_name": "Emergency treatment of allergic reactions, including anaphylaxis",
+      "reason": "not_indicated",
+      "source": {"page": 1, "section": "Background / Limitations of Use", "policy": null}
+    },
+    {
+      "indication_name": "Other forms of urticaria (beyond chronic urticaria as defined in this policy)",
+      "reason": "not_indicated",
+      "source": {"page": 1, "section": "Background / Limitations of Use", "policy": null}
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Manually extracted 2026-11-29 directly from xolair_uhc.pdf (by user request, not run through extract_generic.py). Flags for human review: (1) This program (2026 P 2238-12) applies ONLY to the self-administered prefilled syringe/autoinjector formulations of Xolair under the PHARMACY benefit -- the policy's own 'continuation of care' pathways reference patients already established on Xolair under a separate, UNNAMED UHC MEDICAL benefit prior authorization, implying a companion medical-benefit policy exists that this document does not title or number. (2) Each of the 4 indications has a genuinely dual-pathway Initial Authorization structure (an 'ANY' of two 'ALL' blocks): a continuation-of-care path for patients already established on therapy under the medical benefit, and a de novo path with the full diagnostic/step-therapy workup -- both captured in full here, faithfully preserving which concomitant-therapy/combination-exclusion/prescriber requirements are repeated in each path versus unique to one. (3) Food Allergy is the ONLY indication whose Reauthorization criteria retain a prescriber_specialty requirement (allergist/immunologist) -- Asthma, Chronic Urticaria, and Nasal Polyps reauthorization criteria do NOT require a prescriber specialty, matching the document's own Change Control history ('removed prescriber requirement for reauthorization'); this asymmetry was preserved exactly rather than normalized across indications. (4) Two recurring source typos were normalized in the structured excluded_drugs arrays only (quoted descriptions keep the literal source wording): 'Cinqair (resilizumab)' -> 'reslizumab', and one instance of 'Dupixent (dupliumab)' in the Food Allergy section -> 'dupilumab'. (5) 'Exdensur (depemokimab)' is a newer anti-IL5 agent not seen in this project's earlier Xolair records (UHC Tezspire, Cigna, Blue Shield, Humana) -- added to all six-drug combination_exclusion lists per this document. (6) No HCPCS or ICD-10 codes appear anywhere in this document (pharmacy/NDC-based benefit) -- hcpcs_codes and icd10_codes are empty for all indications, consistent with the source. (7) The document notes UHC 'may approve initial and re-authorization based solely on previous claim/medication history, diagnosis codes (ICD-10) and/or claim logic' via automated processes -- captured in benefit_routing.routing_notes as an administrative override path, not modeled as a structured criterion since it bypasses rather than supplements the stated coverage criteria. (8) All four indications carry a flat 12-month duration for both initial and reauthorization, explicitly stated after each criteria block. Second-pass recheck performed 2026-11-29 against the full source text, section by section: every numbered/lettered criterion across all 4 indications' initial and reauthorization blocks was confirmed present, including the exact drug-list ordering difference between Asthma/CSU (anti-IL4 listed before anti-IL5) and Nasal Polyps (anti-IL5 listed before anti-IL4) -- this ordering was preserved per-indication rather than normalized. One structural fidelity fix was made during the recheck: IgE-Mediated Food Allergy's continuation-of-care pathway, item (a) 'Both of the following: i... ii...' (established-on-therapy + positive clinical response) had been flattened into two sibling criteria at the top of the ALL group; it was restructured into an explicit nested ALL sub-group to literally mirror the source's own grouping, matching how the analogous Asthma de-novo pathway's (e) 'combination therapy including both of the following' sub-group was already nested. This was a tree-shape consistency fix only (ALL-of-ALL flattening is logically equivalent), not a missing-content correction -- no criteria were added, removed, or altered in meaning. Requires human review before activation; not run through verify_record() (openai package unavailable in this environment).",
+    "golden_cases_added": 0,
+    "auto_flags": []
+  }
+}

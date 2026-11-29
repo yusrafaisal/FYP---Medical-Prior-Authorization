@@ -1,0 +1,1440 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "xolair__cigna__commercial",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "IP0487",
+    "effective_date": "2026-11-10",
+    "retrieved_date": "2026-11-26",
+    "document_sha256": "7f4e6e2099f934faf015a2b21cedc462100e55d9a649a46a99b75dcc433d7162",
+    "pdf_path": "drug-payer_policies/Cigna/xolair_cigna.pdf",
+    "payer_name": "Cigna",
+    "line_of_business": "commercial",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "Xolair",
+    "generic_name": "omalizumab",
+    "manufacturer": "Genentech/Novartis",
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [
+      {
+        "code": "J2357",
+        "description": "Injection, omalizumab, 5 mg"
+      }
+    ],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "cigna",
+    "payer_name": "Cigna",
+    "line_of_business": "commercial",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "medical",
+    "applies_to_this_request": true,
+    "routing_notes": null,
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": null
+  },
+  "indications": [
+    {
+      "indication_id": "asthma",
+      "indication_name": "Asthma",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 4,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Patient meets ALL initial criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.initial.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Patient is ≥ 6 years of age",
+                "criticality": "critical",
+                "parameters": {
+                  "min_age": 6,
+                  "age_unit": "years"
+                },
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Coverage",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Patient has a history of ONE of the following",
+                "children": [
+                  {
+                    "node_type": "group",
+                    "operator": "ALL",
+                    "label": "Patient meets BOTH lung function criteria",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.fev1",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Patient has a forced expiratory volume in 1 second (FEV1) < 80% predicted",
+                        "criticality": "critical",
+                        "parameters": {
+                          "severity_qualifier": null
+                        },
+                        "chart_fact_key": "fev1_below_80_percent",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,a1",
+                          "policy": null
+                        }
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.fev1_fvc",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Patient has an FEV1/forced vital capacity (FVC) < 0.80",
+                        "criticality": "critical",
+                        "parameters": {
+                          "severity_qualifier": null
+                        },
+                        "chart_fact_key": "fev1_fvc_below_0.80",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,a2",
+                          "policy": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Patient meets ONE response criterion",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.fev1_improvement_bronchodilator",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Increase of ≥12% and ≥200ml in FEV1 following administration of a standard dose of a short-acting bronchodilator",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "fev1_response_bronchodilator",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,b1",
+                          "policy": null
+                        }
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.fev1_improvement_between_visits",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Increase of ≥12% and ≥200ml in FEV1 between prescriber visits",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "fev1_response_between_visits",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,b2",
+                          "policy": null
+                        }
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.fev1_improvement_treatment",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Increase of ≥12% and ≥200ml in FEV1 from baseline to after at least 4 weeks of asthma treatment",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "fev1_response_treatment",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,b3",
+                          "policy": null
+                        }
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.exercise_challenge_testing",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Positive exercise challenge testing",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "exercise_challenge_testing_positive",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,b4",
+                          "policy": null
+                        }
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "asthma.med.ne.initial.bronchial_challenge_testing",
+                        "criterion_type": "screening_or_lab",
+                        "description": "Positive bronchial challenge testing",
+                        "criticality": "critical",
+                        "parameters": null,
+                        "chart_fact_key": "bronchial_challenge_testing_positive",
+                        "fhir_resource_hint": "Observation",
+                        "documentation_examples": [],
+                        "source": {
+                          "page": null,
+                          "section": "1Aii,b5",
+                          "policy": null
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.initial.ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "ige_level_baseline",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1Aiii",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.initial.allergen_test",
+                "criterion_type": "screening_or_lab",
+                "description": "Patient has a baseline positive skin test or in vitro test for allergen-specific immunoglobulin E (IgE) for aeroallergens",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "allergen_specific_ige_test",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1Aiv",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Patient has received combo therapy",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.med.ne.initial.corticosteroid_therapy",
+                    "criterion_type": "step_therapy",
+                    "description": "Patient has received at least 3 consecutive months of combination therapy with an inhaled medium- or high-dose corticosteroid",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": 90,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": false
+                    },
+                    "chart_fact_key": "corticosteroid_combo_therapy",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "1Av,a",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.med.ne.initial.additional_medication",
+                    "criterion_type": "step_therapy",
+                    "description": "At least one additional asthma controller or asthma maintenance medication",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": null,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": false
+                    },
+                    "chart_fact_key": "additional_medication_asthma",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "1Av,b",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Patient has uncontrolled asthma",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.med.ne.initial.asthma_exacerbations",
+                    "criterion_type": "diagnosis",
+                    "description": "Patient experienced two or more asthma exacerbations requiring systemic corticosteroids in the previous year",
+                    "criticality": "critical",
+                    "parameters": {
+                      "severity_qualifier": null
+                    },
+                    "chart_fact_key": "asthma_exacerbations_systemic_steroids",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "1Avi,a",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.med.ne.initial.hospitalization_exacerbation",
+                    "criterion_type": "diagnosis",
+                    "description": "Patient experienced one or more asthma exacerbation(s) requiring hospitalization, ED visit, or urgent care visit in the previous year",
+                    "criticality": "critical",
+                    "parameters": {
+                      "severity_qualifier": null
+                    },
+                    "chart_fact_key": "hospitalization_due_to_asthma",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "1Avi,b",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.med.ne.initial.worsening_on_steroid_taper",
+                    "criterion_type": "diagnosis",
+                    "description": "Patient has asthma that worsens upon tapering of oral corticosteroid therapy",
+                    "criticality": "critical",
+                    "parameters": {
+                      "severity_qualifier": null
+                    },
+                    "chart_fact_key": "worsening_asthma_steroid_taper",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "1Avi,c",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.initial.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "The medication is prescribed by or in consultation with an allergist, immunologist, or pulmonologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "allergist",
+                    "immunologist",
+                    "pulmonologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1Avii",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.initial.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 375,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_375mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Continuation of therapy criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.continuation.prior_omalizumab_therapy",
+                "criterion_type": "currently_on_drug",
+                "description": "Patient has already received at least 4 months of therapy with an omalizumab product",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "current_omalizumab_therapy",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1B,i",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.continuation.inhaled_corticosteroid",
+                "criterion_type": "step_therapy",
+                "description": "Patient continues to receive therapy with one inhaled corticosteroid or one inhaled corticosteroid-containing combination inhaler",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": false,
+                  "contraindication_excuses_trial": false
+                },
+                "chart_fact_key": "ongoing_inhaled_corticosteroid",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1B,ii",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.continuation.response_to_therapy",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient has responded to therapy as determined by the prescriber",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "positive_response_to_omalizumab",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1B,iii",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.continuation.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 375,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_375mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "1",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "crswnp",
+      "indication_name": "Chronic Rhinosinusitis with Nasal Polyps",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 6,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial Therapy for Chronic Rhinosinusitis with Nasal Polyps",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.age",
+                "criterion_type": "age_requirement",
+                "description": "Patient is ≥ 18 years of age",
+                "criticality": "critical",
+                "parameters": {
+                  "min_age": 18
+                },
+                "chart_fact_key": "age_requirement_met",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [
+                  "Patient age 19"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.diagnosis_confirmation",
+                "criterion_type": "screening_or_lab",
+                "description": "Patient has chronic rhinosinusitis with nasal polyps as evidenced by direct examination, endoscopy, or sinus computed tomography (CT) scan",
+                "criticality": "critical",
+                "parameters": {
+                  "diagnostic_methods": [
+                    "direct examination",
+                    "endoscopy",
+                    "CT scan"
+                  ]
+                },
+                "chart_fact_key": "diagnosis_confirmation",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [
+                  "CT scan evidencing nasal polyps"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.diagnosis_duration",
+                "criterion_type": "diagnosis",
+                "description": "Patient has had the diagnosis of chronic rhinosinusitis with nasal polyps for at least 6 months",
+                "criticality": "critical",
+                "parameters": {
+                  "severity_qualifier": "6 months duration"
+                },
+                "chart_fact_key": "chronic_rhinosinusitis_duration",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [
+                  "Diagnosis documented for 6+ months"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.symptoms",
+                "criterion_type": "diagnosis",
+                "description": "Patient has experienced two or more of the following symptoms for at least 8 weeks: nasal congestion, nasal obstruction, nasal discharge, and/or reduction/loss of smell",
+                "criticality": "critical",
+                "parameters": {
+                  "symptoms": [
+                    "nasal congestion",
+                    "nasal obstruction",
+                    "nasal discharge",
+                    "reduction/loss of smell"
+                  ],
+                  "duration": "8 weeks"
+                },
+                "chart_fact_key": "chronic_rhinosinusitis_symptoms",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [
+                  "Symptoms including nasal congestion and discharge present for 8+ weeks"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
+                "criticality": "critical",
+                "parameters": {
+                  "min_IgE_level": 30
+                },
+                "chart_fact_key": "baseline_ige_level",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [
+                  "Baseline IgE level of 35 IU/mL"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Corticosteroid therapy",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.intranasal_corticosteroid_use",
+                    "criterion_type": "step_therapy",
+                    "description": "Patient has received at least 4 weeks of therapy with an intranasal corticosteroid",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": 28,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": false
+                    },
+                    "chart_fact_key": "intranasal_corticosteroid_use",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [
+                      "4 weeks of intranasal corticosteroid treatment"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "2A",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.intranasal_corticosteroid_concomitant",
+                    "criterion_type": "currently_on_drug",
+                    "description": "Patient will continue to receive therapy with an intranasal corticosteroid concomitantly with an omalizumab product",
+                    "criticality": "critical",
+                    "parameters": {
+                      "current_medication": "intranasal corticosteroid"
+                    },
+                    "chart_fact_key": "intranasal_corticosteroid_concomitant_use",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [
+                      "Continued therapy with intranasal corticosteroid and omalizumab"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "2A",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Systemic corticosteroid or surgery criteria",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.systemic_corticosteroid_course",
+                    "criterion_type": "step_therapy",
+                    "description": "Patient has received at least one course of treatment with a systemic corticosteroid within the previous year",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": 3,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": false
+                    },
+                    "chart_fact_key": "prior_systemic_corticosteroid_use",
+                    "fhir_resource_hint": "MedicationStatement",
+                    "documentation_examples": [
+                      "Systemic corticosteroid course within last year"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "2A",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.corticosteroid_contraindication",
+                    "criterion_type": "step_therapy",
+                    "description": "Patient has a contraindication to systemic corticosteroid therapy",
+                    "criticality": "critical",
+                    "parameters": {
+                      "min_trial_days": null,
+                      "at_max_dose_required": false,
+                      "contraindication_excuses_trial": true
+                    },
+                    "chart_fact_key": "systemic_corticosteroid_contraindication",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [
+                      "Contraindication to systemic corticosteroids"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "2A",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "crswnp.mn.init.prior_surgery",
+                    "criterion_type": "procedure_requirement",
+                    "description": "Patient has had prior surgery for nasal polyps",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "prior_surgery_for_nasal_polyps",
+                    "fhir_resource_hint": "Procedure",
+                    "documentation_examples": [
+                      "Past nasal polyp removal surgery"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "2A",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "The medication is prescribed by or in consultation with an allergist, immunologist, or an otolaryngologist (ENT physician specialist)",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "allergist",
+                    "immunologist",
+                    "otolaryngologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty_verified",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [
+                  "Prescription by ENT specialist"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 600 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 600,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_600mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "2",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Continuation Therapy for Chronic Rhinosinusitis with Nasal Polyps",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.continuation.6_month_therapy",
+                "criterion_type": "currently_on_drug",
+                "description": "Patient has already received at least 6 months of therapy with an omalizumab product",
+                "criticality": "critical",
+                "parameters": {
+                  "min_therapy_duration_months": 6
+                },
+                "chart_fact_key": "six_months_of_omalizumab_therapy",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [
+                  "6 months on omalizumab"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2B",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.continuation.intranasal_corticosteroid_concomitant",
+                "criterion_type": "currently_on_drug",
+                "description": "Patient continues to receive therapy with an intranasal corticosteroid",
+                "criticality": "critical",
+                "parameters": {
+                  "current_medication": "intranasal corticosteroid"
+                },
+                "chart_fact_key": "intranasal_corticosteroid_concomitant_use",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [
+                  "Ongoing therapy with intranasal corticosteroid"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2B",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.continuation.therapeutic_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient has responded to omalizumab therapy as determined by the prescriber",
+                "criticality": "critical",
+                "parameters": {
+                  "response_examples": [
+                    "reduced nasal polyp size",
+                    "improved nasal congestion",
+                    "reduced sinus opacification",
+                    "decreased sino-nasal symptoms",
+                    "improved sense of smell"
+                  ]
+                },
+                "chart_fact_key": "positive_clinical_response_omalizumab",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [
+                  "Reduced nasal polyp size"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "2B",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.continuation.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 600 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 600,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_600mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "2",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "csu",
+      "indication_name": "Chronic Spontaneous Urticaria",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 6,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial Therapy for Chronic Spontaneous Urticaria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "csu.medically_necessary.initial.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Patient is ≥ 12 years of age",
+                "criticality": "critical",
+                "parameters": {
+                  "min_age": 12,
+                  "age_unit": "years"
+                },
+                "chart_fact_key": "patient_age",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [
+                  "Patient birth date in record indicating age ≥ 12"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Chronic Spontaneous Urticaria",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "csu.medically_necessary.initial.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Patient has/had urticaria for ≥ 6 weeks",
+                "criticality": "critical",
+                "parameters": {
+                  "severity_qualifier": "≥ 6 weeks"
+                },
+                "chart_fact_key": "diagnosis_urticaria_duration",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [
+                  "Diagnosis code indicating urticaria duration ≥ 6 weeks"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Chronic Spontaneous Urticaria",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "csu.medically_necessary.initial.step_therapy",
+                "criterion_type": "step_therapy",
+                "description": "Patient has tried high-dose oral second-generation H1 antihistamine therapy",
+                "criticality": "critical",
+                "parameters": {
+                  "min_trial_days": null,
+                  "at_max_dose_required": true,
+                  "contraindication_excuses_trial": false
+                },
+                "chart_fact_key": "prior_antihistamine_therapy_high_dose",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [
+                  "Medication list showing high-dose antihistamines like cetirizine, desloratadine"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Chronic Spontaneous Urticaria",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "csu.medically_necessary.initial.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "The medication is prescribed by or in consultation with an allergist, immunologist, or dermatologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "allergist",
+                    "immunologist",
+                    "dermatologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [
+                  "Consultation note from dermatology"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Chronic Spontaneous Urticaria",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Dosing",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.initial.dosing_150mg",
+                    "criterion_type": "dosing_per_fda_label",
+                    "description": "150 mg administered subcutaneously once every 4 weeks",
+                    "criticality": "critical",
+                    "parameters": {
+                      "dose": "150 mg",
+                      "frequency": "once every 4 weeks",
+                      "route": "subcutaneous"
+                    },
+                    "chart_fact_key": "dosing_150mg_4wks",
+                    "fhir_resource_hint": "MedicationRequest",
+                    "documentation_examples": [
+                      "Order for omalizumab 150 mg subcutaneous every 4 weeks"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.initial.dosing_300mg",
+                    "criterion_type": "dosing_per_fda_label",
+                    "description": "300 mg administered subcutaneously once every 4 weeks",
+                    "criticality": "critical",
+                    "parameters": {
+                      "dose": "300 mg",
+                      "frequency": "once every 4 weeks",
+                      "route": "subcutaneous"
+                    },
+                    "chart_fact_key": "dosing_300mg_4wks",
+                    "fhir_resource_hint": "MedicationRequest",
+                    "documentation_examples": [
+                      "Order for omalizumab 300 mg subcutaneous every 4 weeks"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Continuation of Therapy for Chronic Spontaneous Urticaria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "csu.medically_necessary.continuation.currently_on_drug",
+                "criterion_type": "currently_on_drug",
+                "description": "Patient has already received at least 6 months of therapy with an omalizumab product",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "omalizumab_therapy_6_months",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [
+                  "Medication records showing continuous use for 6 months"
+                ],
+                "source": {
+                  "page": null,
+                  "section": "Chronic Spontaneous Urticaria",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Beneficial Clinical Response",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.continuation.positive_clinical_response_decreased_itch",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Decreased itch severity",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "itch_severity_decreased",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [
+                      "Clinical notes indicating decreased itch severity"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.continuation.positive_clinical_response_decreased_hives_number",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Decreased number of hives",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "hives_number_decreased",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [
+                      "Clinical notes indicating decreased number of hives"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.continuation.positive_clinical_response_decreased_hives_size",
+                    "criterion_type": "positive_clinical_response",
+                    "description": "Decreased size of hives",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "hives_size_decreased",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [
+                      "Clinical notes indicating decreased size of hives"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Dosing",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.continuation.dosing_150mg",
+                    "criterion_type": "dosing_per_fda_label",
+                    "description": "150 mg administered subcutaneously once every 4 weeks",
+                    "criticality": "critical",
+                    "parameters": {
+                      "dose": "150 mg",
+                      "frequency": "once every 4 weeks",
+                      "route": "subcutaneous"
+                    },
+                    "chart_fact_key": "dosing_150mg_4wks",
+                    "fhir_resource_hint": "MedicationRequest",
+                    "documentation_examples": [
+                      "Order for omalizumab 150 mg subcutaneous every 4 weeks"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "csu.medically_necessary.continuation.dosing_300mg",
+                    "criterion_type": "dosing_per_fda_label",
+                    "description": "300 mg administered subcutaneously once every 4 weeks",
+                    "criticality": "critical",
+                    "parameters": {
+                      "dose": "300 mg",
+                      "frequency": "once every 4 weeks",
+                      "route": "subcutaneous"
+                    },
+                    "chart_fact_key": "dosing_300mg_4wks",
+                    "fhir_resource_hint": "MedicationRequest",
+                    "documentation_examples": [
+                      "Order for omalizumab 300 mg subcutaneous every 4 weeks"
+                    ],
+                    "source": {
+                      "page": null,
+                      "section": "Chronic Spontaneous Urticaria",
+                      "policy": null
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "ige_food_allergy",
+      "indication_name": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Patient meets all of the following criteria for IgE-Mediated Food Allergy",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.medical_y_initial.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Patient is ≥ 1 year of age",
+                "criticality": "critical",
+                "parameters": {
+                  "min_age": 1,
+                  "min_age_unit": "years"
+                },
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.medical_y_initial.screening_or_lab_ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "Patient has a baseline immunoglobulin (Ig)E level ≥ 30 IU/mL",
+                "criticality": "critical",
+                "parameters": {
+                  "biomarker": "IgE",
+                  "threshold": "≥ 30 IU/mL",
+                  "baseline_criteria": "prior to treatment with omalizumab or other monoclonal antibody therapy"
+                },
+                "chart_fact_key": "baseline_ige_level",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Patient meets one of the following positive test criteria",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.medical_y_initial.screening_or_lab_spt",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Patient has a positive skin prick test (SPT) response to one or more foods",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "positive_spt_food_allergy",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.medical_y_initial.screening_or_lab_in_vitro_test",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Patient has a positive in vitro test for IgE to one or more foods",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "positive_invitro_test_food_allergy",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "group",
+                "operator": "ALL",
+                "label": "Patient has had a significant systemic allergic reaction history",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.medical_y_initial.diagnosis_systemic_reaction",
+                    "criterion_type": "diagnosis",
+                    "description": "Patient demonstrated signs and symptoms of a significant systemic allergic reaction",
+                    "criticality": "supporting",
+                    "parameters": {
+                      "severity_qualifier": "significant"
+                    },
+                    "chart_fact_key": "systemic_allergic_reaction_history",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.medical_y_initial.attestation_reaction_timing",
+                    "criterion_type": "attestation",
+                    "description": "This reaction occurred within a short period of time following a known ingestion of the food",
+                    "criticality": "supporting",
+                    "parameters": null,
+                    "chart_fact_key": "reaction_timing_post_ingestion",
+                    "fhir_resource_hint": null,
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                      "policy": null
+                    }
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "ige_food_allergy.medical_y_initial.attestation_epinephrine_necessity",
+                    "criterion_type": "attestation",
+                    "description": "The prescriber deemed this reaction significant enough to require a prescription for an epinephrine self-administered injectable or nasal product",
+                    "criticality": "supporting",
+                    "parameters": null,
+                    "chart_fact_key": "epinephrine_necessity_for_reaction",
+                    "fhir_resource_hint": null,
+                    "documentation_examples": [],
+                    "source": {
+                      "page": null,
+                      "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                      "policy": null
+                    }
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.medical_y_initial.procedure_requirement_epinephrine",
+                "criterion_type": "procedure_requirement",
+                "description": "Patient has been prescribed an epinephrine self-administered injectable or nasal product",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "prescribed_epinephrine",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.medical_y_initial.attestation_diet",
+                "criterion_type": "attestation",
+                "description": "An omalizumab product will be used in conjunction with a food allergen-avoidant diet",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "omalizumab_with_allergen_avoidant_diet",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.medical_y_initial.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "The medication is prescribed by or in consultation with an allergist or immunologist",
+                "criticality": "critical",
+                "parameters": {
+                  "accepted_specialties": [
+                    "allergist",
+                    "immunologist"
+                  ]
+                },
+                "chart_fact_key": "prescriber_specialty_allergy_immunology",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.medical_y_initial.dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 600 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 600,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_criteria",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "indication_name": "Atopic Dermatitis",
+      "reason": "unproven",
+      "source": null
+    },
+    {
+      "indication_name": "Concurrent use of an Omalizumab Product with another Monoclonal Antibody Therapy",
+      "reason": "unproven",
+      "source": null
+    },
+    {
+      "indication_name": "Eosinophilic Gastroenteritis, Eosinophilic Esophagitis, or Eosinophilic Colitis",
+      "reason": "unproven",
+      "source": null
+    },
+    {
+      "indication_name": "Latex Allergy in Health Care Workers with Occupational Latex Allergy",
+      "reason": "unproven",
+      "source": null
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Auto-extracted by generic pipeline v1 from xolair_cigna.pdf. Manually corrected 2026-11-28: added missing service.hcpcs_codes (J2357, present verbatim in the PDF's Coding Information section but omitted by the original run), and added missing dosing_per_fda_label criterion nodes for Asthma (375 mg q2wks) and CRSwNP (600 mg q2wks), which were present in the source text but omitted while CSU and food-allergy dosing were correctly captured. icd10_codes are empty for every indication because this policy's Coding Information section publishes only the HCPCS drug code, with no ICD-10 table -- this is a true absence in the source, not an extraction gap. Still requires human review before activation.",
+    "golden_cases_added": 0,
+    "auto_flags": []
+  }
+}

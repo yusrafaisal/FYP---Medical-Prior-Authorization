@@ -1,0 +1,300 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "tezspire__humana__medicare",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "UNKNOWN",
+    "effective_date": "2022-06-22",
+    "retrieved_date": "2026-11-29",
+    "document_sha256": "8756b6673034ea7b9f4ecd6ab393b3e0adc7ec640bd872400e1bf9ee2b5b827d",
+    "pdf_path": "drug-payer_policies/Humana/tezspire_humana.pdf",
+    "payer_name": "Humana",
+    "line_of_business": "medicare",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "Tezspire",
+    "generic_name": "tezepelumab-ekko",
+    "manufacturer": "Amgen",
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "humana",
+    "payer_name": "Humana",
+    "line_of_business": "medicare",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "pharmacy",
+    "applies_to_this_request": true,
+    "routing_notes": "Document header explicitly labels this a 'Pharmacy Coverage Policy'. Products Affected lists BOTH the Tezspire subcutaneous syringe AND the subcutaneous pen injector -- i.e., this pharmacy-benefit policy covers the self-administered pen as well as the syringe, which mirrors (and is the inverse of) the medical-benefit Tezspire policies in this project (UHC, Blue Shield of California) that explicitly carve the self-administered pen OUT to the pharmacy benefit. For medically billed requests the document redirects providers to Humana's Preauthorization and Notification List (www.humana.com/PAL) for medical/procedural coding -- no HCPCS or CPT code is printed in this document itself, so hcpcs_codes/admin_cpt_codes are left empty.",
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": "This is itself a Medicare line-of-business policy (Policy Type: Prior Authorization). Disclaimer section notes state/federal law and CMS coverage determinations (NCD/LMRP/LCD) take precedence over this clinical policy, and that Medicare/Medicaid member coverage may differ based on applicable CMS coverage statements."
+  },
+  "indications": [
+    {
+      "indication_id": "severe_asthma",
+      "indication_name": "Severe Asthma",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria?",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of Severe Asthma",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_severe_asthma",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.init.exacerbation_history",
+                "criterion_type": "diagnosis",
+                "description": "Documented history of two or more asthma exacerbations within the past 12 months requiring treatment with systemic corticosteroids or hospitalization",
+                "criticality": "critical",
+                "parameters": {"min_count": 2, "lookback_months": 12},
+                "chart_fact_key": "recurrent_asthma_exacerbations_past_year",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.init.ics_laba_trial",
+                "criterion_type": "step_therapy",
+                "description": "Unable to achieve adequate control of asthma while on maximum tolerated inhaled corticosteroid therapy (e.g., mometasone >400mcg daily, fluticasone >440mcg daily) in combination with a long-acting beta2-agonist",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": true, "contraindication_excuses_trial": false, "example_medications": ["mometasone >400mcg daily", "fluticasone >440mcg daily", "long-acting beta2-agonist"]},
+                "chart_fact_key": "max_dose_ics_laba_trial_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Tezspire (tezepelumab-ekko) will not be used in combination with an anti-IgE, anti-IL4, or anti-IL5 agent (e.g., Xolair [omalizumab], Dupixent [dupilumab], Nucala [mepolizumab], Fasenra [benralizumab], Cinqair [reslizumab])",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Xolair (omalizumab)", "Dupixent (dupilumab)", "Nucala (mepolizumab)", "Fasenra (benralizumab)", "Cinqair (reslizumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria? (Renewal)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.cont.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of Severe Asthma",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_severe_asthma",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (renewal -- same criteria restated; document does not list separate renewal criteria)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.cont.exacerbation_history",
+                "criterion_type": "diagnosis",
+                "description": "Documented history of two or more asthma exacerbations within the past 12 months requiring treatment with systemic corticosteroids or hospitalization",
+                "criticality": "critical",
+                "parameters": {"min_count": 2, "lookback_months": 12},
+                "chart_fact_key": "recurrent_asthma_exacerbations_past_year",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.cont.ics_laba_trial",
+                "criterion_type": "step_therapy",
+                "description": "Unable to achieve adequate control of asthma while on maximum tolerated inhaled corticosteroid therapy (e.g., mometasone >400mcg daily, fluticasone >440mcg daily) in combination with a long-acting beta2-agonist",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": true, "contraindication_excuses_trial": false, "example_medications": ["mometasone >400mcg daily", "fluticasone >440mcg daily", "long-acting beta2-agonist"]},
+                "chart_fact_key": "max_dose_ics_laba_trial_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Tezspire (tezepelumab-ekko) will not be used in combination with an anti-IgE, anti-IL4, or anti-IL5 agent (e.g., Xolair [omalizumab], Dupixent [dupilumab], Nucala [mepolizumab], Fasenra [benralizumab], Cinqair [reslizumab])",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Xolair (omalizumab)", "Dupixent (dupilumab)", "Nucala (mepolizumab)", "Fasenra (benralizumab)", "Cinqair (reslizumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Severe Asthma (renewal)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "crswnp",
+      "indication_name": "Chronic Rhinosinusitis with Nasal Polyposis",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria?",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of Chronic Rhinosinusitis with Nasal Polyposis",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_crswnp",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Rhinosinusitis with Nasal Polyposis", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.init.intranasal_cs_concomitant",
+                "criterion_type": "attestation",
+                "description": "Tezspire (tezepelumab-ekko) will be used in combination with a daily intranasal corticosteroid spray",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "concomitant_intranasal_corticosteroid_planned",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Rhinosinusitis with Nasal Polyposis", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.init.two_biologic_trial",
+                "criterion_type": "step_therapy",
+                "description": "Has had previous treatment, contraindication, or intolerance with two of the following: Dupixent, Xolair or Nucala",
+                "criticality": "critical",
+                "parameters": {
+                  "required_prior_agents_count": 2,
+                  "candidate_agents": ["Dupixent (dupilumab)", "Xolair (omalizumab)", "Nucala (mepolizumab)"],
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "two_of_three_biologics_tried_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Rhinosinusitis with Nasal Polyposis", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria? (Renewal)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.cont.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of Chronic Rhinosinusitis with Nasal Polyposis",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_crswnp",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Rhinosinusitis with Nasal Polyposis (renewal -- same criteria restated; document does not list separate renewal criteria)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.cont.intranasal_cs_concomitant",
+                "criterion_type": "attestation",
+                "description": "Tezspire (tezepelumab-ekko) will be used in combination with a daily intranasal corticosteroid spray",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "concomitant_intranasal_corticosteroid_planned",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Rhinosinusitis with Nasal Polyposis (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.cont.two_biologic_trial",
+                "criterion_type": "step_therapy",
+                "description": "Has had previous treatment, contraindication, or intolerance with two of the following: Dupixent, Xolair or Nucala",
+                "criticality": "critical",
+                "parameters": {
+                  "required_prior_agents_count": 2,
+                  "candidate_agents": ["Dupixent (dupilumab)", "Xolair (omalizumab)", "Nucala (mepolizumab)"],
+                  "contraindication_excuses_trial": true
+                },
+                "chart_fact_key": "two_of_three_biologics_tried_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Rhinosinusitis with Nasal Polyposis (renewal)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Manually extracted 2026-11-29 directly from tezspire_humana.pdf (by user request, not run through extract_generic.py). Flags for human review: (1) Medicare, pharmacy-benefit policy, same genre as xolair__humana__medicare.json. Products Affected covers BOTH the Tezspire syringe AND the self-administered pen injector -- confirms the expected inverse relationship with this project's medical-benefit Tezspire policies (UHC, Blue Shield of California), which explicitly exclude the pen to the pharmacy benefit. (2) NO AGE REQUIREMENT is listed as a numbered criterion for either indication -- the Background section states Tezspire 'is indicated for... adult and pediatric patients aged 12 years and older,' but this age threshold is NOT repeated as a 'Criteria #' item in either indication's 'Does the member meet all of the following criteria?' list, unlike xolair__humana__medicare.json which did list age as a numbered criterion for all 4 of its indications. No age_requirement criterion was added here, consistent with the project's rule to only encode what is stated as an actual member-facing gating criterion rather than background/indicated-use text -- but this is flagged prominently since its absence here (versus its presence in the Xolair/Humana sibling record) could be a genuine policy gap or a drafting omission worth confirming with the payer. (3) No HCPCS/CPT or ICD-10 codes appear anywhere in this document -- hcpcs_codes and icd10_codes are empty for both indications, consistent with its Humana-pharmacy-policy sibling record. (4) No dosing information (no 'Covered Doses' language, no mg/frequency, no dose-ceiling criterion) appears anywhere in this policy -- no dosing_per_fda_label nodes were added. (5) CRSwNP's step-therapy criterion is unusual: it requires trial/contraindication/intolerance with TWO of three NAMED BIOLOGICS (Dupixent, Xolair, or Nucala) rather than a trial of a conventional first-line therapy (e.g., intranasal corticosteroids) -- modeled as a step_therapy criterion with required_prior_agents_count=2 and a 3-item candidate_agents list, rather than the drug class' usual combination_exclusion framing, since this is a PRIOR-trial-and-failure requirement (step therapy), not a concurrent-use prohibition. (6) As with xolair__humana__medicare.json, the document states only ONE criteria list per indication with no separate renewal-specific criteria, but 'Approval Duration' names both an Initial and a Renewal period (both 'plan year duration') -- the same criteria list was duplicated into both an 'initial' and 'continuation' criteria_set per indication for this reason, and 'plan year duration' is modeled as auth_duration_months=null / auth_duration_unit='plan_year' rather than a guessed fixed month count. (7) Second-pass recheck performed 2026-11-29 against the full source text: every criterion and both Approval Duration statements were confirmed present and accurate, including exact drug-name/order fidelity for both combination lists (Severe Asthma's 5-drug exclusion list and CRSwNP's 3-drug step-therapy candidate list). One metadata nuance surfaced on recheck: the document's 'Effective Date' (June 22, 2022) is notably much older than its 'Revision Date' (October 28, 2026) and 'Review Date' (October 21, 2026) -- unlike this record's Xolair/Humana sibling, where Effective Date and Revision Date were effectively the same. policy_source.effective_date uses the literal 'Effective Date' field (2022-06-22, the program's original inception date) rather than the more recently-updated Revision Date, since that is what the field is literally labeled in the source -- but the practically current 'as of' date for this version of the policy is better represented by the Revision Date (2026-10-28), which a human reviewer may want to use instead depending on how this field is consumed downstream. Requires human review before activation; not run through verify_record() (openai package unavailable in this environment).",
+    "golden_cases_added": 0,
+    "auto_flags": []
+  }
+}

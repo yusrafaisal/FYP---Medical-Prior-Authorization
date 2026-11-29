@@ -1,0 +1,645 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "xolair__humana__medicare",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "UNKNOWN",
+    "effective_date": "2027-01-01",
+    "retrieved_date": "2026-11-29",
+    "document_sha256": "4cdb9621d31483d4f93c05bbd9a10c2bd665c2dca9bde324195687e27acdd076",
+    "pdf_path": "drug-payer_policies/Humana/xolair_humana.pdf",
+    "payer_name": "Humana",
+    "line_of_business": "medicare",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "Xolair / Omlyclo",
+    "generic_name": "omalizumab / omalizumab-igec",
+    "manufacturer": "Genentech (Xolair) / Celltrion (Omlyclo)",
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "humana",
+    "payer_name": "Humana",
+    "line_of_business": "medicare",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "pharmacy",
+    "applies_to_this_request": true,
+    "routing_notes": "Document header explicitly labels this a 'Pharmacy Coverage Policy' (not medical). For medically billed requests the document redirects providers to Humana's Preauthorization and Notification List (www.humana.com/PAL) for medical/procedural coding -- no HCPCS or CPT code is printed in this document itself, so hcpcs_codes/admin_cpt_codes are left empty rather than assumed. Covers both Xolair (omalizumab) and Omlyclo (omalizumab-igec, a Celltrion follow-on biologic) under the same criteria, products, and dosing forms listed as subcutaneous solution/syringe/auto-injector.",
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": "This is itself a Medicare line-of-business policy (Policy Type: Prior Authorization). Disclaimer section notes state/federal law and CMS coverage determinations (NCD/LMRP/LCD) take precedence over this clinical policy, and that Medicare/Medicaid member coverage may differ based on applicable CMS coverage statements."
+  },
+  "indications": [
+    {
+      "indication_id": "chronic_idiopathic_urticaria",
+      "indication_name": "Chronic Idiopathic Urticaria",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria?",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Member has a diagnosis of chronic idiopathic urticaria",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_ciu",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.init.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Member is 12 years of age or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 12, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.init.antihistamine_trial",
+                "criterion_type": "step_therapy",
+                "description": "Member has remained symptomatic despite at least 2 weeks of H1 antihistamine therapy, unless contraindicated",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": 14, "at_max_dose_required": false, "contraindication_excuses_trial": true},
+                "chart_fact_key": "h1_antihistamine_trial_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.init.concurrent_antihistamine",
+                "criterion_type": "attestation",
+                "description": "Member will continue to receive H1 antihistamine therapy while on omalizumab, unless contraindicated",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "concurrent_h1_antihistamine_planned",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria? (Renewal)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.cont.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Member has a diagnosis of chronic idiopathic urticaria",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_ciu",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria (renewal -- same criteria restated; document does not list separate renewal criteria)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.cont.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Member is 12 years of age or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 12, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.cont.antihistamine_trial",
+                "criterion_type": "step_therapy",
+                "description": "Member has remained symptomatic despite at least 2 weeks of H1 antihistamine therapy, unless contraindicated",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": 14, "at_max_dose_required": false, "contraindication_excuses_trial": true},
+                "chart_fact_key": "h1_antihistamine_trial_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ciu.cont.concurrent_antihistamine",
+                "criterion_type": "attestation",
+                "description": "Member will continue to receive H1 antihistamine therapy while on omalizumab, unless contraindicated",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "concurrent_h1_antihistamine_planned",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Chronic Idiopathic Urticaria (renewal)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "moderate_severe_persistent_asthma",
+      "indication_name": "Moderate to severe persistent asthma",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria?",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.init.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "The member is 6 years of age or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 6, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "The member has a diagnosis of moderate to severe persistent asthma",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_asthma",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Evidence of specific allergic sensitivity",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.positive_skin_test",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Positive skin test for a specific IgE to a perennial aeroallergen",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "positive_skin_test_aeroallergen",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.positive_blood_test",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Positive blood test for a specific IgE to a perennial aeroallergen",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "positive_blood_test_aeroallergen",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.init.invitro_reactivity",
+                    "criterion_type": "screening_or_lab",
+                    "description": "In vitro reactivity to a perennial aeroallergen",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "invitro_reactivity_aeroallergen",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.init.ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "The member must have a baseline serum IgE greater than or equal to 30 IU/mL",
+                "criticality": "critical",
+                "parameters": {"min_ige_iu_ml": 30},
+                "chart_fact_key": "baseline_ige_level",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.init.ics_trial",
+                "criterion_type": "step_therapy",
+                "description": "The member has inadequately controlled asthma despite the use of inhaled corticosteroids",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": false},
+                "chart_fact_key": "ics_trial_inadequate",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria? (Renewal)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.cont.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "The member is 6 years of age or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 6, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal -- same criteria restated; document does not list separate renewal criteria)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.cont.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "The member has a diagnosis of moderate to severe persistent asthma",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_asthma",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal)", "policy": null}
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Evidence of specific allergic sensitivity",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.cont.positive_skin_test",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Positive skin test for a specific IgE to a perennial aeroallergen",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "positive_skin_test_aeroallergen",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.cont.positive_blood_test",
+                    "criterion_type": "screening_or_lab",
+                    "description": "Positive blood test for a specific IgE to a perennial aeroallergen",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "positive_blood_test_aeroallergen",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "asthma.cont.invitro_reactivity",
+                    "criterion_type": "screening_or_lab",
+                    "description": "In vitro reactivity to a perennial aeroallergen",
+                    "criticality": "critical",
+                    "parameters": null,
+                    "chart_fact_key": "invitro_reactivity_aeroallergen",
+                    "fhir_resource_hint": "Observation",
+                    "documentation_examples": [],
+                    "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal)", "policy": null}
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.cont.ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "The member must have a baseline serum IgE greater than or equal to 30 IU/mL",
+                "criticality": "critical",
+                "parameters": {"min_ige_iu_ml": 30},
+                "chart_fact_key": "baseline_ige_level",
+                "fhir_resource_hint": "Observation",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.cont.ics_trial",
+                "criterion_type": "step_therapy",
+                "description": "The member has inadequately controlled asthma despite the use of inhaled corticosteroids",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": false},
+                "chart_fact_key": "ics_trial_inadequate",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 1, "section": "Moderate to severe persistent asthma (renewal)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "nasal_polyps",
+      "indication_name": "Nasal Polyps",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria?",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.init.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "18 years of age or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 18, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Have a diagnosis of nasal polyps (e.g., Chronic Rhinosinusitis with Nasal Polyposis [CRSwNP])",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_nasal_polyps",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.init.intranasal_corticosteroid_failure",
+                "criterion_type": "step_therapy",
+                "description": "Unable to achieve adequate control of symptoms with maximum tolerated intranasal corticosteroid therapy",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": true, "contraindication_excuses_trial": false},
+                "chart_fact_key": "intranasal_corticosteroid_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.init.concurrent_intranasal_steroid",
+                "criterion_type": "attestation",
+                "description": "Omalizumab will be used in combination with a daily intranasal corticosteroid spray",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "concurrent_intranasal_corticosteroid_planned",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria? (Renewal)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "18 years of age or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 18, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps (renewal -- same criteria restated; document does not list separate renewal criteria)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Have a diagnosis of nasal polyps (e.g., Chronic Rhinosinusitis with Nasal Polyposis [CRSwNP])",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_nasal_polyps",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.intranasal_corticosteroid_failure",
+                "criterion_type": "step_therapy",
+                "description": "Unable to achieve adequate control of symptoms with maximum tolerated intranasal corticosteroid therapy",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": true, "contraindication_excuses_trial": false},
+                "chart_fact_key": "intranasal_corticosteroid_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "nasal_polyps.cont.concurrent_intranasal_steroid",
+                "criterion_type": "attestation",
+                "description": "Omalizumab will be used in combination with a daily intranasal corticosteroid spray",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "concurrent_intranasal_corticosteroid_planned",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Nasal Polyps (renewal)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "ige_food_allergy",
+      "indication_name": "IgE-mediated Food Allergy",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria?",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.init.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Member is 1 year or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 1, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "IgE-mediated Food Allergy", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Member has been diagnosed with IgE-mediated food allergy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_ige_food_allergy",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "IgE-mediated Food Allergy", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.init.intended_use",
+                "criterion_type": "attestation",
+                "description": "Member is using omalizumab to reduce allergic reactions (Type I), including anaphylaxis, that may occur with accidental exposure to one or more foods",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "used_for_food_allergic_reaction_reduction",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "IgE-mediated Food Allergy", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": "plan_year",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Does the member meet all of the following criteria? (Renewal)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Member is 1 year or older",
+                "criticality": "critical",
+                "parameters": {"min_age": 1, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "IgE-mediated Food Allergy (renewal -- same criteria restated; document does not list separate renewal criteria)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Member has been diagnosed with IgE-mediated food allergy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_ige_food_allergy",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "IgE-mediated Food Allergy (renewal)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_food_allergy.cont.intended_use",
+                "criterion_type": "attestation",
+                "description": "Member is using omalizumab to reduce allergic reactions (Type I), including anaphylaxis, that may occur with accidental exposure to one or more foods",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "used_for_food_allergic_reaction_reduction",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "IgE-mediated Food Allergy (renewal)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "indication_name": "Acute bronchospasm or status asthmaticus",
+      "reason": "not_indicated",
+      "source": {"page": 3, "section": "Background / Limitation of Use", "policy": null}
+    },
+    {
+      "indication_name": "Other allergic conditions or other forms of urticaria (beyond the listed indications)",
+      "reason": "not_indicated",
+      "source": {"page": 3, "section": "Background / Limitation of Use", "policy": null}
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Manually extracted 2026-11-29 directly from xolair_humana.pdf (by user request, not run through extract_generic.py). Flags for human review: (1) This is a Humana MEDICARE line-of-business Pharmacy Coverage Policy, not commercial/medical -- the first Humana record in this set, and the first non-medical-benefit framing seen across the Xolair records so far (benefit_routing.benefit_type = 'pharmacy'). (2) No HCPCS/CPT code is printed in this document -- it explicitly redirects medically-billed requests to Humana's PAL website for coding, so service.hcpcs_codes is left empty rather than backfilled with the J2357 code known from other payers' Xolair records. (3) No ICD-10 codes are listed anywhere in this document for any indication -- icd10_codes is empty for all four indications; this is a genuine absence in the source, not an extraction gap. (4) No dosing information (no 'Covered Doses' language, no numeric mg/frequency, no 'dose does not exceed maximum' criterion) appears anywhere in this policy for any indication -- no dosing_per_fda_label nodes were added, consistent with never fabricating a criterion not present in the source. (5) The document states only ONE criteria list per indication ('Does the member meet all of the following criteria?') with no separate renewal-specific criteria, but the 'Approval Duration' section names both an Initial and a Renewal duration (both 'plan year duration') -- the same criteria list was therefore duplicated into both an 'initial' and a 'continuation' criteria_set per indication to reflect that an explicit renewal period exists, even though the document does not restate different content for it; this is flagged per node via each renewal source note. (6) 'Plan year duration' is not a fixed month count (it runs to the end of the member's plan year, so the actual number of months depends on when therapy starts) -- auth_duration_months is set to null with auth_duration_unit 'plan_year' rather than guessing a numeric value like 12. (7) This policy covers both Xolair (omalizumab) and Omlyclo (omalizumab-igec, Celltrion's follow-on product) under identical criteria -- service fields list both brand/generic names and manufacturers. (8) Two drug-level (not indication-specific) limitations of use from the Background section were captured under exclusions: not for acute bronchospasm/status asthmaticus, and not for other allergic conditions or other forms of urticaria. Requires human review before activation; not run through verify_record() (openai package unavailable in this environment).",
+    "golden_cases_added": 0,
+    "auto_flags": []
+  }
+}

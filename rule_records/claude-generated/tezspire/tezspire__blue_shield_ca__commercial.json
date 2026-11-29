@@ -1,0 +1,395 @@
+{
+  "$schema": "benefitiq/rule_record/v1",
+  "record_id": "tezspire__blue_shield_ca__commercial",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "UNKNOWN",
+    "effective_date": "2026-03-01",
+    "retrieved_date": "2026-11-29",
+    "document_sha256": "010ed27036f0407743b5d327d9fd771c8874968a4baa600fa4b96fb0e9245d83",
+    "pdf_path": "drug-payer_policies/BlueShield/tezspire_blueshield.pdf",
+    "payer_name": "Blue Shield of California",
+    "line_of_business": "commercial",
+    "predecessor_policy_number": null,
+    "related_policies": ["Self-Administered Drugs (medical benefit drug policy)"]
+  },
+  "service": {
+    "drug_name": "Tezspire",
+    "generic_name": "tezepelumab-ekko",
+    "manufacturer": "Amgen",
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [
+      {"code": "J2356", "description": "Injection, tezepelumab-ekko, 1 mg"}
+    ],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "blue_shield_ca",
+    "payer_name": "Blue Shield of California",
+    "line_of_business": "commercial",
+    "provider_template_version": "1.0"
+  },
+  "benefit_routing": {
+    "benefit_type": "medical",
+    "applies_to_this_request": true,
+    "routing_notes": "This policy covers ONLY the Tezspire prefilled syringe and single-dose glass vial, managed under the medical benefit. The self-administered Tezspire prefilled PEN is explicitly excluded from this policy and is instead obtained through the patient's pharmacy benefit -- the provider must include medical rationale for why the patient cannot use the self-administered pen at home, per the 'Self-Administered Drugs' medical benefit drug policy. Place of service options listed: Home Infusion, Infusion Center Administration, Office Administration, Outpatient Facility Infusion Administration. Members on PPO, Direct Contract HMO, ASO (where applicable), Shared Advantage, or non-direct HMO plans may be required to use a preferred site of service (home, physician's office, or an independent infusion center not associated with a hospital). Hospital outpatient facility administration additionally requires ONE of: (1) starting new therapy (first infusion only), (2) re-initiating after >=6 months off therapy (first infusion only), or (3) additional clinical monitoring needed due to a previous severe adverse event, ongoing moderate-to-severe adverse events despite premedication, clinical instability, or physical/cognitive instability -- per MCG Care Guidelines, 19th edition, 2015. This site-of-care gate is drug/administration-level, not indication-specific, so it is not represented inside any single indication's criteria_sets.",
+    "site_of_care_policy_link": "Self-Administered Drugs (medical benefit drug policy)",
+    "medicare_advantage_precedence": null
+  },
+  "indications": [
+    {
+      "indication_id": "severe_asthma",
+      "indication_name": "Severe Asthma",
+      "coverage_status": "covered",
+      "icd10_codes": [
+        {"code": "J45.4", "description": "Moderate persistent asthma"},
+        {"code": "J45.5", "description": "Severe persistent asthma"}
+      ],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Meets medical necessity if all the following are met (Initial)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Age is consistent with the FDA approved indication (12 years of age and older)",
+                "criticality": "critical",
+                "parameters": {"min_age": 12, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.ics_laba_ltra_trial",
+                "criterion_type": "step_therapy",
+                "description": "Asthma symptoms remain uncontrolled despite 3 months of treatment with a high-dose inhaled corticosteroid in combination with long-acting beta agonist [LABA] or leukotriene receptor antagonists [LTRA]",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": 90, "at_max_dose_required": true, "contraindication_excuses_trial": false},
+                "chart_fact_key": "ics_laba_ltra_trial_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not used in combination with another biologic medication indicated for asthma treatment",
+                "criticality": "critical",
+                "parameters": {"excluded_drugs": [], "same_indication_scope": true},
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+              },
+              {
+                "node_type": "group",
+                "operator": "ANY",
+                "label": "Meets ONE of the following within the past year",
+                "children": [
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.ed_visit",
+                    "criterion_type": "diagnosis",
+                    "description": "One or more acute asthma attacks requiring emergency care (hospital emergency dept visit)",
+                    "criticality": "critical",
+                    "parameters": {"lookback_months": 12, "min_count": 1},
+                    "chart_fact_key": "asthma_ed_visit_past_year",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "criterion",
+                    "criterion_id": "severe_asthma.mn.init.inpatient_visit",
+                    "criterion_type": "diagnosis",
+                    "description": "One or more acute inpatient visits where asthma was the principal diagnosis",
+                    "criticality": "critical",
+                    "parameters": {"lookback_months": 12, "min_count": 1},
+                    "chart_fact_key": "asthma_inpatient_visit_past_year",
+                    "fhir_resource_hint": "Condition",
+                    "documentation_examples": [],
+                    "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+                  },
+                  {
+                    "node_type": "group",
+                    "operator": "ANY",
+                    "label": "Chronic systemic steroid use or recurrent exacerbations",
+                    "children": [
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "severe_asthma.mn.init.chronic_systemic_steroids",
+                        "criterion_type": "currently_on_drug",
+                        "description": "Use of chronic systemic steroids due to severe asthma",
+                        "criticality": "critical",
+                        "parameters": {"current_medication": "chronic systemic corticosteroids"},
+                        "chart_fact_key": "chronic_systemic_steroid_use",
+                        "fhir_resource_hint": "MedicationStatement",
+                        "documentation_examples": [],
+                        "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+                      },
+                      {
+                        "node_type": "criterion",
+                        "criterion_id": "severe_asthma.mn.init.recurrent_exacerbations",
+                        "criterion_type": "diagnosis",
+                        "description": "Two or more acute asthma exacerbations requiring oral systemic steroids",
+                        "criticality": "critical",
+                        "parameters": {"min_count": 2},
+                        "chart_fact_key": "recurrent_asthma_exacerbations",
+                        "fhir_resource_hint": "Condition",
+                        "documentation_examples": [],
+                        "source": {"page": 2, "section": "Severe Asthma (Initial)", "policy": null}
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Covered doses: up to 210 mg given subcutaneously once every 4 weeks",
+                "criticality": "supporting",
+                "parameters": {"max_dose_mg": 210, "frequency": "once every 4 weeks", "route": "subcutaneous"},
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Covered Doses)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Meets medical necessity if all the following are met (Reauthorization)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with another biologic medication indicated for asthma treatment",
+                "criticality": "critical",
+                "parameters": {"excluded_drugs": [], "same_indication_scope": true},
+                "chart_fact_key": "concurrent_biologic_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Reauthorization)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Asthma symptoms have improved and/or controlled while on Tezspire",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "asthma_improved_on_tezspire",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Reauthorization)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_asthma.mn.cont.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Covered doses: up to 210 mg given subcutaneously once every 4 weeks",
+                "criticality": "supporting",
+                "parameters": {"max_dose_mg": 210, "frequency": "once every 4 weeks", "route": "subcutaneous"},
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "Severe Asthma (Covered Doses)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "indication_id": "crswnp",
+      "indication_name": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
+      "coverage_status": "covered",
+      "icd10_codes": [],
+      "prescriber_specialties_accepted": null,
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Meets medical necessity if all the following are met (Initial)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Age is consistent with the FDA-approved indication (12 years of age)",
+                "criticality": "critical",
+                "parameters": {"min_age": 12, "age_unit": "years"},
+                "chart_fact_key": "age_requirement",
+                "fhir_resource_hint": "Patient",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with an allergist, immunologist, or otolaryngologist",
+                "criticality": "critical",
+                "parameters": {"accepted_specialties": ["allergist", "immunologist", "otolaryngologist"]},
+                "chart_fact_key": "prescriber_specialty",
+                "fhir_resource_hint": "Practitioner",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Patient has nasal polyps",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "diagnosis_nasal_polyps",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.intranasal_glucocorticoid_failure",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response, intolerable side effect, or contraindication to an intranasal glucocorticoid",
+                "criticality": "critical",
+                "parameters": {"min_trial_days": null, "at_max_dose_required": false, "contraindication_excuses_trial": true},
+                "chart_fact_key": "intranasal_glucocorticoid_failed",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.maintenance_use",
+                "criterion_type": "attestation",
+                "description": "Being used as add-on maintenance therapy",
+                "criticality": "supporting",
+                "parameters": null,
+                "chart_fact_key": "used_as_addon_maintenance",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g. Nucala, Xolair, Dupixent)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_immunomodulator_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum. Covered doses: 210 mg once every 4 weeks",
+                "criticality": "critical",
+                "parameters": {"max_dose_mg": 210, "frequency": "once every 4 weeks"},
+                "chart_fact_key": "dosing_within_fda_max",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Initial / Covered Doses)", "policy": null}
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Meets medical necessity if all the following are met (Reauthorization)",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.positive_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": null,
+                "chart_fact_key": "crswnp_responding_to_therapy",
+                "fhir_resource_hint": "Condition",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Reauthorization)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g. Nucala, Xolair, Dupixent)",
+                "criticality": "critical",
+                "parameters": {
+                  "excluded_drugs": ["Nucala (mepolizumab)", "Xolair (omalizumab)", "Dupixent (dupilumab)"],
+                  "same_indication_scope": true
+                },
+                "chart_fact_key": "concurrent_immunomodulator_exclusion",
+                "fhir_resource_hint": "MedicationStatement",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Reauthorization)", "policy": null}
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.cont.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum. Covered doses: 210 mg once every 4 weeks",
+                "criticality": "critical",
+                "parameters": {"max_dose_mg": 210, "frequency": "once every 4 weeks"},
+                "chart_fact_key": "dosing_within_fda_max",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {"page": 2, "section": "CRSwNP (Reauthorization / Covered Doses)", "policy": null}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "review": {
+    "reviewer": null,
+    "review_date": null,
+    "confidence": null,
+    "notes": "Manually extracted 2026-11-29 directly from tezspire_blueshield.pdf (by user request, not run through extract_generic.py). Flags for human review: (1) No 'Policy Number' field is printed anywhere in this source document (same as the Blue Shield Xolair policy already in this set) -- policy_source.policy_number is 'UNKNOWN' per this pipeline's own convention. (2) This policy covers ONLY the Tezspire prefilled syringe/vial under the medical benefit; the self-administered prefilled pen is explicitly carved out to the pharmacy benefit, and the document names a specific companion policy ('Self-Administered Drugs' medical benefit drug policy) for that -- captured in policy_source.related_policies and benefit_routing.site_of_care_policy_link since this is an actual named reference (unlike the Xolair/Blue Shield record, where no related policy was named). (3) Severe Asthma's combination_exclusion criterion ('Not used in combination with another biologic medication indicated for asthma treatment') names NO specific drugs in the source, unlike CRSwNP's which explicitly lists Nucala/Xolair/Dupixent -- excluded_drugs is left as an empty list for both Severe Asthma criteria_sets rather than inventing a drug list (e.g., borrowing the Xolair/BSC asthma exclusion list), since the source genuinely does not enumerate one here. IMPORTANT for Phase 2 implementation: excluded_drugs: [] here must NOT be read by the chart-matching engine as 'nothing to exclude, auto-pass' -- the source's intent is a blanket exclusion against ANY biologic medication indicated for asthma (e.g., Xolair, Nucala, Cinqair, Fasenra, Dupixent, or any other such agent), it just does not enumerate the class by name the way CRSwNP's criterion does. This criterion should be flagged for a generic 'any concurrent asthma biologic' check (or manual review) rather than evaluated as a no-op due to the empty list. (4) Dosing is handled two ways per indication, consistent with the Xolair/Blue Shield record's established pattern: CRSwNP lists 'Dose does not exceed the FDA-approved maximum' as an explicit numbered ALL-criterion (criticality 'critical'), while Severe Asthma's Initial/Reauthorization criteria lists do NOT include a numbered dosing criterion at all -- only the separate 'Covered Doses' section states the dose -- so the Severe Asthma dosing nodes are marked 'supporting' rather than 'critical'. (5) Severe Asthma has an ICD-10 list (J45.40/.41/.42/.50/.51/.52, collapsed to categories J45.4 and J45.5) but CRSwNP has NO ICD-10 section at all in this document -- icd10_codes is correctly empty for CRSwNP rather than reusing the J32.x codes used in the Xolair/Blue Shield CRSwNP record, since this document simply does not publish one. (6) CRSwNP's age criterion is phrased only '(12 years of age)' without 'and older' (unlike Severe Asthma's '12 years of age and older') -- the Review History section confirms FDA approval was for 'aged 12 years and older,' so min_age:12 was used consistently, treating the phrasing difference as incidental rather than a different (exact-age-only) requirement. (7) A hospital-outpatient-facility site-of-care gate (MCG Care Guidelines criteria), identical in structure to the Xolair/Blue Shield policy, applies at the drug/administration level across both indications and is summarized in benefit_routing.routing_notes rather than as indication-level criteria. Requires human review before activation; not run through verify_record() (openai package unavailable in this environment).",
+    "golden_cases_added": 0,
+    "auto_flags": []
+  }
+}

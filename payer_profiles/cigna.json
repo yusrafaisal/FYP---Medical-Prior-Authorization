@@ -1,0 +1,78 @@
+{
+  "payer_id": "cigna",
+  "payer_name": "Cigna",
+  "profile_version": "2.0",
+  "templates": [
+    {
+      "template_id": "cigna_coverage_policy_v1",
+      "description": "One section skeleton across all 9 drugs surveyed, in two header skins (older green-banner Title Case vs newer 'Cigna National Formulary' masthead). Treat as one template -- the skins differ only in styling, not in section set or order.",
+      "detect": {
+        "must_contain_any": ["Coverage Policy", "POLICY STATEMENT", "Coding Information"]
+      },
+      "section_map": {
+        "keep": {
+          "coverage_policy": ["Coverage Policy", "POLICY STATEMENT"],
+          "criteria_and_dosing": ["Criteria", "Dosing"],
+          "exclusions": ["Conditions Not Covered", "CONDITIONS NOT RECOMMENDED FOR APPROVAL", "Not Medically Necessary"],
+          "codes": ["Coding Information"],
+          "appendix": ["APPENDIX"],
+          "revision_details": ["Revision Details", "HISTORY"]
+        },
+        "skip": ["OVERVIEW", "References"],
+        "notes": "OVERVIEW sections run 2-5+ pages of trial literature/guideline prose before the real criteria appear (e.g. Dupixent is ~20 pages, mostly OVERVIEW) -- this is where the segmentation truncation cap bites hardest. Always locate 'Coverage Policy'/'POLICY STATEMENT' and skip everything before it rather than reading from page 1 forward within a fixed character budget."
+      },
+      "tier_vocabulary": [],
+      "tier_detection": {
+        "style": "single_tier",
+        "notes": "No proven/medically_necessary split anywhere in this payer's corpus -- uniformly 'medically necessary when...'. Use tier 'medically_necessary' for every criteria_set."
+      },
+      "phase_vocabulary": ["initial", "continuation"],
+      "phase_detection": {
+        "keywords": {
+          "initial": ["A) Initial Therapy", "Initial Therapy"],
+          "continuation": ["B) Patient is currently receiving", "Patient is already receiving", "Already Receiving"]
+        },
+        "notes": "Phase split is universal except: Orencia's GVHD-prevention indication (single fixed 4-dose/60-day approval, no phase split) and Xolair's food-allergy indication (single 1-year approval, no phase split). Do not force a phase split when the source has only one approval block."
+      },
+      "special_logic": ["phase_routing_note", "dose_count_duration", "shared_class_exclusion_boilerplate"],
+      "special_logic_detail": {
+        "phase_routing_note": {
+          "description": "Continuation (B) criteria are almost always preceded by: 'A patient who has received < N months of therapy or who is restarting therapy ... should be considered under criterion [Initial Therapy].' This is a pipeline ROUTING rule, not a chart-fact leaf -- do not emit it as a criterion. It means: if the patient's time-on-drug is below N months, extract/apply the initial criteria_set instead of continuation, regardless of which phase the reviewer thinks they're evaluating."
+        },
+        "dose_count_duration": {
+          "description": "Most durations are explicit months (3, 4, or 6 for initial; always exactly 1 year for continuation), but at least one indication (Orencia GVHD prevention) is dose-count-based ('4 doses' / 60 days), not a time span. auth_duration_unit must support a dose-count value, not just months -- do not force a months estimate onto a dose-count approval."
+        },
+        "shared_class_exclusion_boilerplate": {
+          "description": "Two class-level exclusions recur near-verbatim across most drugs' 'Conditions Not Covered' sections: (a) concurrent use with another biologic/monoclonal antibody for an inflammatory condition, (b) concurrent use with a JAK inhibitor. Both come with a drug-name 'Note' list that drifts slightly between documents/revisions. Match against shared_boilerplate below as a starting point, but always re-check the drug-name list against the current document -- it is payer-wide data, but it is not static across revisions."
+        }
+      },
+      "duration_convention": "explicit_months",
+      "codes_present": {
+        "hcpcs": true,
+        "cpt": false,
+        "icd10": false,
+        "location": "one simple 2-column 'HCPCS Codes' / 'Description' table near the end, one row per drug. No ICD-10 or CPT codes appear anywhere in this payer's corpus -- confirmed absence, not an extraction gap. Do not expect icd10_codes to be populated for Cigna."
+      },
+      "exclusion_section": {
+        "present": true,
+        "heading_pattern": "Conditions Not Covered|CONDITIONS NOT RECOMMENDED FOR APPROVAL",
+        "shared_boilerplate_key": ["biologic_concurrent_use_exclusion", "jak_inhibitor_concurrent_use_exclusion"]
+      },
+      "shared_boilerplate": {
+        "biologic_concurrent_use_exclusion": "Concurrent use with another biologic or monoclonal antibody therapy for the treatment of an inflammatory condition is considered not medically necessary. (Named-drug list drifts by revision -- re-extract per document.)",
+        "jak_inhibitor_concurrent_use_exclusion": "Concurrent use with a Janus kinase (JAK) inhibitor is considered not medically necessary. (Named-drug list drifts by revision -- re-extract per document.)",
+        "month_definition": "For purposes of this policy, 1 month = 30 days."
+      },
+      "tree_notes": {
+        "nesting_depth_observed": 4,
+        "example": "Xolair asthma: ONE(A,B) -> ALL(i...vii) -> ONE(a,b) within ii -> ONE(1-5) within b.",
+        "notes": "Connectors (AND/OR) are explicitly written and often underlined in source, making ALL/ANY unambiguous. Numbered 'Note:' blocks nested under a criterion are NOT boilerplate -- they carry real content (lab-value examples, age-based dosing modifiers, biosimilar-exclusion clauses like 'a biosimilar of the requested biologic does not count'). Never drop a Note block as a footnote; fold it into the parent criterion's parameters or as a sibling criterion."
+      },
+      "known_gotchas": [
+        "Simponi Aria is IV-only (no SC form); Cimzia's own appendix lists Simponi/Simponi Aria as separate SC/IV formulations with different indication sets -- formulation-to-indication mapping is not uniform per drug, check the specific document.",
+        "Appendix mechanism-of-action/indication tables are near-identical boilerplate across drugs but drift slightly between documents (e.g. an indication gained/lost between Humira appendix entries in different policies) -- always source this per-document, never assume it is static shared data.",
+        "Revision-history tables can contain real clinical deltas (e.g. a duration changing from 4 to 6 months between revisions) -- useful for caching/versioning, not part of the current rule, but do not silently ignore a revision table that looks like it changed a rule you already extracted from an older cached chunk."
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@ load_dotenv()  # reads .env in this directory, if present — never commit that 
 TEMPLATES_DIR = Path(__file__).parent / "provider_templates"
 MAX_TOKENS = 8192
 
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gemini").lower()
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "openai").lower()
 
 def _require_key(var_name: str, provider: str) -> str:
     key = os.environ.get(var_name)

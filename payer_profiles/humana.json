@@ -1,0 +1,75 @@
+{
+  "payer_id": "humana",
+  "payer_name": "Humana",
+  "profile_version": "2.0",
+  "templates": [
+    {
+      "template_id": "humana_flat_v1",
+      "description": "Uniform flat template across all 9 drugs surveyed. One criteria block per indication, no tiers.",
+      "detect": {
+        "must_contain_any": ["Pharmacy Coverage Policy", "Does the member meet all of the following criteria?"]
+      },
+      "section_map": {
+        "keep": {
+          "listed_indications": ["Listed Indications"],
+          "per_indication_block": ["Does the member meet all of the following criteria?"],
+          "exclusions": ["Does the member have any of the following exclusions?"],
+          "approval_duration": ["Approval Duration"],
+          "background": ["Background"],
+          "provider_claim_codes": ["Provider Claim Codes"]
+        },
+        "skip": ["Products Affected", "Medical Terms", "References", "Disclaimer"]
+      },
+      "tier_vocabulary": [],
+      "tier_detection": {
+        "style": "single_tier",
+        "notes": "No proven/medically_necessary split anywhere in this payer's corpus. Use tier 'medically_necessary' for every criteria_set."
+      },
+      "phase_vocabulary": [],
+      "phase_detection": {
+        "style": "none",
+        "notes": "Humana does not split initial vs continuation criteria. One criteria block per indication; the 'Approval Duration' row has separate Initial/Renewal rows but they almost always carry the SAME duration value and the SAME criteria apply to both. Do not force an artificial phase split -- emit a single criteria_set per indication unless the Approval Duration row gives genuinely different initial vs renewal rules, which was not observed in the survey."
+      },
+      "duration_convention": "plan_year",
+      "duration_detection": {
+        "notes": "The Approval Duration row almost always reads 'approved in plan year durations or as deemed appropriate through clinical review.' When no explicit number of months is stated, set auth_duration_unit='plan_year' and auth_duration_months=null. Never guess 12.",
+        "exception": "If a specific number of months IS explicitly stated for a given drug/indication, use duration_convention='explicit_months' for that one criteria_set instead -- check per-document, do not assume plan_year for 100% of cases."
+      },
+      "codes_present": {
+        "hcpcs": false,
+        "cpt": false,
+        "icd10": false,
+        "location": "none -- 'Provider Claim Codes' sections only link out to humana.com/PAL, they never contain inline codes. Treat any non-null hcpcs_codes/icd10_codes extracted from a Humana document as a hallucination and reject it in validation."
+      },
+      "exclusion_section": {
+        "present": "sometimes",
+        "heading": "Does the member have any of the following exclusions? If yes, approval may not be appropriate.",
+        "boilerplate_prefix": "NOTE: Experimental/Investigational Use – Indications not supported by CMS recognized compendia or acceptable peer reviewed literature.",
+        "shared_boilerplate_key": "experimental_investigational_note",
+        "notes": "This NOTE line is a fixed payer-level template string, not indication-specific -- match it as boilerplate, don't re-extract its wording per document."
+      },
+      "special_logic": ["part_b_d_branch"],
+      "special_logic_detail": {
+        "part_b_d_branch": {
+          "node_type": "SELECT_BY",
+          "selector_key": "benefit_part",
+          "description": "Some step-therapy criteria split into mutually exclusive branches by Medicare benefit part, each with its own required-agent list and its own exception footnotes. Model as a SELECT_BY node with branches keyed 'part_b' and 'part_d', NOT as a plain ANY group -- the branches are not interchangeable alternatives the member can pick, they are determined by which benefit the request falls under.",
+          "branch_keywords": {
+            "part_d": ["For Part D requests"],
+            "part_b": ["For Part B requests"]
+          },
+          "branch_exceptions": {
+            "part_b_continuation_waiver": "For Medicare Part B requests, the step therapy requirements do not apply if the request is continuation of prior therapy within the past 365 days. When this footnote is present, attach it to the part_b branch as a waiver condition, not as a separate criterion."
+          },
+          "cross_benefit_footnote_example": "**Prior therapy with Simponi Aria applies to medical benefits only -- footnotes like this scope which benefit part a named drug counts under; capture as a branch-scoped note, not a standalone criterion.",
+          "observed_in": ["cimzia (all 7 indications)", "orencia (RA, PsA)", "simponi_aria (RA, PsA)"]
+        }
+      },
+      "known_gotchas": [
+        "Asterisk footnotes are semantically load-bearing (waivers, benefit-part scoping) and typeset as trailing notes below the table row they modify -- a naive chunker that cuts mid-table can silently drop them. Always keep a footnote attached to its criterion during chunking, never split them into separate chunks.",
+        "A single PDF can cover a brand + biosimilar under one set of criteria (Xolair/Omlyclo as 'Omalizumab Products') -- same caveat as the UHC pharmacy-program template.",
+        "Compound criteria can nest an AND/OR structure inside a single numbered 'Criteria #N' row (e.g. eosinophil-level OR OCS-dependent, each a 2-way OR) rather than as separate numbered criteria -- the row boundary is not the same as the tree-node boundary."
+      ]
+    }
+  ]
+}

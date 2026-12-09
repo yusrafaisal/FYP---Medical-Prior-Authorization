@@ -1,0 +1,93 @@
+{
+  "payer_id": "blue_shield",
+  "payer_name": "Blue Shield of California",
+  "profile_version": "2.0",
+  "templates": [
+    {
+      "template_id": "bsca_medical_necessity_v1",
+      "description": "One section skeleton across all 5 drugs surveyed, in two line-of-business variants (Promise Health Plan / Medicaid vs plain Blue Shield / Commercial) that differ only in regulatory citation and Place-of-Service richness, not in section structure. Treat as one template with a line_of_business field, not two templates.",
+      "detect": {
+        "must_contain_any": ["Medical Benefit Drug Policy", "Meets medical necessity if all the following are met"]
+      },
+      "line_of_business_variants": {
+        "promise_health_plan": {
+          "match": ["Promise Health Plan"],
+          "regulatory_citation": "CCR Title 22 §51303/51313",
+          "line_of_business": "medicaid"
+        },
+        "commercial": {
+          "match": ["Health and Safety Code section 1367.21", "Commercial Medical Benefit Drug Policy"],
+          "regulatory_citation": "Health and Safety Code section 1367.21",
+          "line_of_business": "commercial",
+          "notes": "Commercial docs add a 'CRITERIA FOR HOSPITAL OUTPATIENT FACILITY ADMINISTRATION' boilerplate block not present in Promise/Medicaid docs."
+        }
+      },
+      "section_map": {
+        "keep": {
+          "drug_details": ["Drug Details"],
+          "conditions_listed": ["Condition(s) listed in policy"],
+          "special_instructions": ["Special Instructions and Pertinent Information"],
+          "hospital_outpatient_criteria": ["CRITERIA FOR HOSPITAL OUTPATIENT FACILITY ADMINISTRATION"],
+          "coverage_criteria": ["Coverage Criteria"],
+          "review_history": ["Review History"]
+        },
+        "skip": ["References"]
+      },
+      "tier_vocabulary": [],
+      "tier_detection": {
+        "style": "single_tier",
+        "notes": "No proven/medically_necessary split anywhere in this payer's corpus. Every indication subsection uses the same heading verb pattern: 'Meets medical necessity if all the following are met:'. Use tier 'medically_necessary' for every criteria_set."
+      },
+      "phase_vocabulary": ["initial", "continuation"],
+      "phase_detection": {
+        "notes_vocabulary": "phase_vocabulary uses the canonical schema values (initial/continuation); the PDF's own label for the second value is 'Reauthorization', mapped via the keywords below -- do not write 'reauthorization' into therapy_phase, it is source wording, not the output enum.",
+        "keywords": {
+          "initial": ["Initial"],
+          "continuation": ["Reauthorization"]
+        },
+        "notes": "The Initial/Reauthorization split is universal, but sometimes the reauth block has no explicit relabel -- it just repeats 'Meets medical necessity...' again under the same heading. Do not assume a missing 'Reauthorization' label means there is no continuation criteria_set; check whether a second Covered Doses/Coverage Period block follows the first."
+      },
+      "duration_convention": "explicit_months",
+      "duration_detection": {
+        "notes": "Stated as 'Coverage Period:' directly after 'Covered Doses:', per indication, usually 'one year'/'Yearly'. Exceptions observed: Cimzia Plaque Psoriasis (Initial 24 weeks / Reauth 1 year -- weeks, not months) and Orencia GVHD prophylaxis (1 month). Support week-based and month-based durations; never default an unstated duration to 12 months -- Blue Shield always states an explicit duration, so a missing value should be flagged for review, not guessed."
+      },
+      "codes_present": {
+        "hcpcs": true,
+        "cpt": false,
+        "icd10": true,
+        "location": "hcpcs: single code listed once in the 'Drug Details' header block, not per-indication (do not expect/require a per-indication hcpcs code). icd10: listed per-indication inline under each indication's Covered Doses/Coverage Period block, format varies (simple ranges, enumerated lists, or wildcard notation like '(X=0-9) M06.0XX...'). Some ranges include alpha-suffixed ICD-10 codes (e.g. 'T78.070A-T78.19XS') that look malformed to a naive regex but are valid -- do not reject or truncate these."
+      },
+      "exclusion_section": {
+        "present": false,
+        "notes": "No dedicated 'Not Covered'/exclusions section exists in this payer's corpus. The closest equivalent is a combination-exclusion criterion embedded inside each indication's own ALL list ('Not being used in combination with other targeted immunomodulators...') -- model this as a criterion inside the tree, not as a record-level exclusion."
+      },
+      "special_logic": ["weight_based_dosing_table", "future_dated_criteria", "cross_policy_formulation_reference"],
+      "special_logic_detail": {
+        "weight_based_dosing_table": {
+          "description": "Some drugs (e.g. Orencia) give dosing as a body-weight-banded table with vial counts, and some indications (e.g. Cimzia PJIA) give age-banded pediatric dosing with multiple weight tiers. These are genuinely tabular and should be parsed as a structured table, not prose -- a dosing_per_fda_label criterion's parameters should hold the band structure (weight/age ranges mapped to dose), not a flattened description string."
+        },
+        "future_dated_criteria": {
+          "description": "The 'Review History' section can contain a criterion with a future effective date embedded mid-list (e.g. 'Effective 4/1 or after: ...'), meaning that criterion is not yet live as of the document's current effective date. Check policy_source.effective_date against any such embedded date before including the criterion as currently active; if the future date has not yet passed, flag it in review rather than silently applying it as a current rule."
+        },
+        "cross_policy_formulation_reference": {
+          "description": "Self-administered vs provider-administered variants of the same drug (e.g. Tezspire pen vs vial) are explicitly cross-referenced to a DIFFERENT Blue Shield policy document ('Self-Administered Drugs' policy). Record this as a related_policy cross-reference; do not attempt to merge or resolve the other document's content into this record."
+        }
+      },
+      "tree_notes": {
+        "nesting_depth_observed": 3,
+        "example": "Cimzia Plaque Psoriasis 'medically necessary' tier: item 4 is ALL, with 4a = ONE-of(methotrexate/cyclosporine/acitretin failure or contraindication) and 4b = ONE-of(PUVA/UVB failure or contraindication) -- i.e. a contraindication/failure requirement across TWO separate drug-group ANY-groups, both required. Orencia GVHD nests 3 levels: top ONE-of(prophylaxis-branch, treatment-branch), where the prophylaxis branch is itself an ALL of two sub-items.",
+        "connector_style": "Numbered 'ALL' lists at top level; 'ONE of the following' sub-lists (lettered a/b/c) denote ANY/OR groups."
+      },
+      "shared_boilerplate": {
+        "biosimilar_preferred_product_note": "preferred infliximab (e.g., Avsola, Inflectra or Renflexis) -- this exact phrasing (with drug names swapped per drug class) recurs near-verbatim across multiple drugs' policies; treat the sentence template as shared payer data, but always re-verify the current named drug list per document.",
+        "off_label_use_note_medicaid": "Any condition not listed in this policy requires a review for medical necessity determination... CCR Title 22 §51303/51313.",
+        "off_label_use_note_commercial": "Any condition not listed in this policy requires a review for medical necessity determination... Health and Safety Code section 1367.21."
+      },
+      "known_gotchas": [
+        "Two regulatory citations exist for the same off-label-use boilerplate depending on line_of_business (Medicaid vs Commercial) -- pick the citation matching the detected variant, do not hardcode one.",
+        "Commercial docs have an extra hospital-outpatient-administration boilerplate block that Medicaid docs lack -- its absence in a Medicaid doc is expected, not a sign of a missed section.",
+        "Drug-class synonym parentheticals ('(e.g., Avsola, Inflectra or Renflexis)') need canonicalization against a brand-alias table before matching against a patient's medication list; do not treat the parenthetical examples as exhaustive."
+      ]
+    }
+  ]
+}

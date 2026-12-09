@@ -1,0 +1,106 @@
+{
+  "payer_id": "uhc",
+  "payer_name": "UnitedHealthcare",
+  "profile_version": "2.0",
+  "templates": [
+    {
+      "template_id": "uhc_medical_benefit_v1",
+      "description": "Long-form Medical Benefit Drug Policy. Seen in Cimzia, Orencia, Simponi Aria, Dupixent, Tezspire.",
+      "detect": {
+        "must_contain_any": ["Coverage Rationale", "Applicable Codes", "Benefit Considerations"]
+      },
+      "section_map": {
+        "keep": {
+          "coverage_criteria": ["Coverage Rationale", "Coverage Criteria"],
+          "codes": ["Applicable Codes", "Procedure Codes", "Diagnosis Codes"],
+          "policy_history": ["Policy History", "Policy History/Revision Information"],
+          "exclusions": ["Unproven", "Not Medically Necessary"],
+          "header": ["Application", "Policy Number", "Effective Date"]
+        },
+        "skip": [
+          "Background", "Benefit Considerations", "Clinical Evidence", "References",
+          "Instructions for Use", "U.S. Food and Drug Administration", "Professional Societies",
+          "NCCN Recommended Uses"
+        ]
+      },
+      "tier_vocabulary": ["proven", "medically_necessary"],
+      "tier_detection": {
+        "style": "dual_full_sentence_blocks",
+        "notes": "Each indication has TWO separate full-sentence blocks: '<Drug> is proven for... when all of the following criteria are met' and, separately, '<Drug> is medically necessary for... when all of the following criteria are met'. Do not merge them into one tier."
+      },
+      "phase_vocabulary": ["initial", "continuation"],
+      "phase_detection": {
+        "keywords": {
+          "initial": ["initial therapy", "initial authorization"],
+          "continuation": ["continuation of therapy", "continuation therapy"]
+        },
+        "notes": "Each tier block splits further into 'For initial therapy, all of the following:' and 'For continuation of therapy, all of the following:' sub-lists."
+      },
+      "duration_convention": "explicit_months",
+      "codes_present": {
+        "hcpcs": true,
+        "cpt": false,
+        "icd10": true,
+        "location": "hcpcs in a 1-2 row table near the top; icd10 as a long per-indication table/list, can run 20-25+ codes for a single indication"
+      },
+      "exclusion_section": {
+        "present": true,
+        "heading_pattern": "<Drug> is unproven and not medically necessary for the treatment of:",
+        "shared_boilerplate_key": "experimental_investigational_coc_note"
+      },
+      "combination_exclusion_lists": {
+        "location": "inline_per_indication",
+        "notes": "Bracketed drug-class exclusion lists are given inline under each indication, not in one shared appendix. The list can differ slightly between indications for the same drug -- always extract the list local to that indication, never reuse another indication's list."
+      },
+      "special_logic": [],
+      "shared_boilerplate": {
+        "experimental_investigational_coc_note": "Some Certificates of Coverage allow for coverage of experimental/investigational/unproven treatments for life-threatening illnesses. In these instances, [...]. See the Member's Certificate of Coverage for specific benefit details, and determine coverage on a case-by-case basis."
+      },
+      "known_gotchas": [
+        "PyMuPDF page-footer boilerplate (copyright line) can interleave mid-sentence with body text when pages are joined -- strip the footer pattern before joining, do not just concatenate raw page text.",
+        "A drug route/formulation footnote (e.g. '*This program applies to the prefilled syringe and prefilled autoinjector formulations...') restricts which service.route the whole policy applies to -- must be captured at record level, not dropped as a footnote.",
+        "Cross-references to other UHC policies ('Site of Care', 'Community Plan Policy') appear here; record them in policy_source.related_policies, never resolve or merge their content."
+      ]
+    },
+    {
+      "template_id": "uhc_pharmacy_program_v1",
+      "description": "Short Pharmacy Clinical Programs document. Seen in Adbry, Cibinqo, Ebglyss, Xolair (Omalizumab Products).",
+      "detect": {
+        "must_contain_any": ["1. Background:", "2. Coverage Criteria:"]
+      },
+      "section_map": {
+        "keep": {
+          "background": ["1. Background:", "Background:"],
+          "coverage_criteria": ["2. Coverage Criteria:", "Coverage Criteria:"]
+        },
+        "skip": ["References:"]
+      },
+      "tier_vocabulary": [],
+      "tier_detection": {
+        "style": "single_tier",
+        "notes": "No proven/medically_necessary split. Use tier 'medically_necessary' for every criteria_set."
+      },
+      "phase_vocabulary": ["initial", "continuation"],
+      "phase_detection": {
+        "keywords": {
+          "initial": ["Initial Authorization", "Initial Therapy"],
+          "continuation": ["Continuation of Therapy", "Continuation"]
+        }
+      },
+      "duration_convention": "explicit_months",
+      "codes_present": {
+        "hcpcs": false,
+        "cpt": false,
+        "icd10": false,
+        "location": "none -- this template has no codes section at all; codes come from a separate UHC pharmacy formulary document, out of scope for this PDF"
+      },
+      "exclusion_section": {
+        "present": false
+      },
+      "special_logic": [],
+      "known_gotchas": [
+        "A single document under this template can cover both a brand drug and its biosimilar (e.g. 'Omalizumab Products' covers Xolair + Omlyclo) under one set of indications -- do not assume drug_name identification from the filename or title alone determines the full drug scope."
+      ]
+    }
+  ]
+}

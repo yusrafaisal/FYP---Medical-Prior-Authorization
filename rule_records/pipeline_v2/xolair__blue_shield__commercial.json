@@ -1,0 +1,1032 @@
+{
+  "$schema": "rule_record_v2",
+  "record_id": "xolair__blue_shield__commercial",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "UNKNOWN",
+    "effective_date": "2026-05-01",
+    "retrieved_date": "2026-12-09",
+    "document_sha256": "8802c1583d804addfe9c4095814f6b40fe80a4598d45aaadc2e50a2b817299e2",
+    "pdf_path": "drug-payer_policies/Blue-Shield/xolair_blueshield.pdf",
+    "payer_name": "blue_shield",
+    "line_of_business": "commercial",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "omalizumab",
+    "generic_name": "omalizumab",
+    "manufacturer": null,
+    "route": "subcutaneous_injection",
+    "hcpcs_codes": [
+      {
+        "code": "J2357",
+        "description": "Injection, omalizumab, 5 mg"
+      }
+    ],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "blue_shield",
+    "payer_name": "Blue Shield of California"
+  },
+  "benefit_routing": {
+    "benefit_type": "medical",
+    "applies_to_this_request": true,
+    "routing_notes": "Self-Administration may be covered by your Pharmacy Benefit.",
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": null
+  },
+  "indications": [
+    {
+      "indication_name": "Allergic Asthma, moderate to severe persistent",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "J45.40",
+        "J45.41",
+        "J45.42",
+        "J45.50",
+        "J45.51",
+        "J45.52",
+        "J45.901",
+        "J45.902",
+        "J45.909",
+        "J45.998"
+      ],
+      "prescriber_specialties_accepted": [],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "moderate_to_severe_asthma",
+                "criterion_type": "diagnosis",
+                "description": "Patient has moderate to severe persistent allergic asthma",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Patient is at least 6 years of age",
+                "criticality": "critical",
+                "parameters": {
+                  "min_age": 6
+                },
+                "source": {
+                  "page": 2,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "Total serum IgE level is at least 30 IU/ml",
+                "criticality": "critical",
+                "parameters": {
+                  "min_level": 30
+                },
+                "source": {
+                  "page": 2,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "previous_treatment",
+                "criterion_type": "currently_on_drug",
+                "description": "Asthma symptoms remain uncontrolled despite 3 months of treatment",
+                "criticality": "critical",
+                "parameters": {
+                  "duration_months": 3
+                },
+                "source": {
+                  "page": 2,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "acute_visits",
+                "criterion_type": "other",
+                "description": "Meets ONE of the following within the past year: One or more acute asthma-related ED visit(s), One or more acute inpatient visits where asthma was the principal diagnosis, Use of chronic systemic steroids due to severe asthma OR two or more acute asthma exacerbations requiring oral systemic steroids",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion_initial",
+                "criterion_type": "combination_exclusion",
+                "description": "Will not be used in combination with another biologic medication for asthma",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "max_dose_initial",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_injection",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "75 to 375 mg given as a subcutaneous injection every 2 or 4 weeks",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion_reevaluation",
+                "criterion_type": "combination_exclusion",
+                "description": "Not used in combination with another biologic medication indicated for asthma treatment",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma_improvement",
+                "criterion_type": "positive_clinical_response",
+                "description": "Asthma symptoms have improved and/or controlled while on Xolair",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "max_dose_reevaluation",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Allergic Asthma, moderate to severe persistent",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "allergic_asthma"
+    },
+    {
+      "indication_name": "Chronic Rhinosinusitis with Nasal Polyps",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "J32.9"
+      ],
+      "prescriber_specialties_accepted": [
+        "allergist",
+        "immunologist",
+        "otolaryngologist"
+      ],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed or recommended by an allergist, immunologist, or otolaryngologist",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Patient is at least 18 years of age",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "diagnosis",
+                "criterion_type": "diagnosis",
+                "description": "Patient has nasal polyps",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "negative_response_to_inhaled_steroids",
+                "criterion_type": "other",
+                "description": "Inadequate response, intolerable side effect, or contraindication to intranasal glucocorticoid",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "required_concomitant_therapy",
+                "criterion_type": "required_concomitant_therapy",
+                "description": "Being used as add-on maintenance therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_limit",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 600 mg given as a subcutaneous injection every 2 to 4 weeks",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient's symptoms improved while on Xolair",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_limit",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 600 mg given as a subcutaneous injection every 2 to 4 weeks",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyps",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "chronic_rhinosinusitis_with_nasal_polyps"
+    },
+    {
+      "indication_name": "Chronic Spontaneous Urticaria (CSU)",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "L50.1"
+      ],
+      "prescriber_specialties_accepted": [],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 6,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "age_requirement",
+                "criterion_type": "age_requirement",
+                "description": "Age is consistent with the FDA-approved indication",
+                "criticality": "critical",
+                "parameters": {
+                  "min_age": 12
+                },
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "inadequate_response_to_antihistamine",
+                "criterion_type": "other",
+                "description": "Inadequate response or intolerance after titration up to the maximally tolerated dose of a second-generation antihistamine",
+                "criticality": "critical",
+                "parameters": {
+                  "antihistamine_titration": "2-4 times FDA approved dose"
+                },
+                "source": {
+                  "page": null,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators for CSU",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "max_dose_frequency",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+                "criticality": "critical",
+                "parameters": {
+                  "max_dose_mg": 300,
+                  "dose_frequency": "4 weeks"
+                },
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators for CSU",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "max_dose_frequency",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+                "criticality": "critical",
+                "parameters": {
+                  "max_dose_mg": 300,
+                  "dose_frequency": "4 weeks"
+                },
+                "source": {
+                  "page": 4,
+                  "section": "Chronic Spontaneous Urticaria (CSU)",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "chronic_spontaneous_urticaria"
+    },
+    {
+      "indication_name": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "J30.5",
+        "L27.2",
+        "T78.00XA",
+        "T78.00XD",
+        "T78.00XS",
+        "T78.01XA",
+        "T78.01XD",
+        "T78.01XS",
+        "T78.02XA",
+        "T78.02XD",
+        "T78.02XS",
+        "T78.03XA",
+        "T78.03XD",
+        "T78.03XS",
+        "T78.04XA",
+        "T78.04XD",
+        "T78.04XS",
+        "T78.05XA",
+        "T78.05XD",
+        "T78.05XS",
+        "T78.06XA",
+        "T78.06XD",
+        "T78.06XS",
+        "T78.070A-T78.19XS",
+        "Z91.010",
+        "Z91.011",
+        "Z91.012",
+        "Z91.013",
+        "Z91.014",
+        "Z91.018"
+      ],
+      "prescriber_specialties_accepted": [
+        "allergist",
+        "immunologist"
+      ],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "diagnosis_positive_test",
+                "criterion_type": "diagnosis",
+                "description": "Diagnosis of IgE-mediated food allergy as demonstrated by positive skin prick test (SPT), serum IgE, or food challenge to one or more foods",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Being prescribed by or in consultation with an allergist or immunologist",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "food_allergen_avoidance",
+                "criterion_type": "attestation",
+                "description": "Being used in conjunction with food allergen avoidance",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "total_serum_ige_level",
+                "criterion_type": "screening_or_lab",
+                "description": "Total serum IgE level is \u2265 30 IU/mL and the pre-treatment IgE levels do not exceed manufacturer\u2019s dosing recommendations",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "75 mg to 600 mg given as a subcutaneous injection every 2 or 4 weeks",
+                "criticality": "supporting",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "ige_mediated_food_allergy"
+    },
+    {
+      "indication_name": "Immunotherapy-Related Pruritus",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "L29.8",
+        "L29.9"
+      ],
+      "prescriber_specialties_accepted": [
+        "dermatologist",
+        "allergist",
+        "immunologist",
+        "hematologist",
+        "oncologist"
+      ],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a dermatologist, allergist, immunologist, hematologist, or oncologist",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Immunotherapy-Related Pruritus",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "severe_pruritus",
+                "criterion_type": "diagnosis",
+                "description": "Patient has severe pruritus due to immune checkpoint inhibitor therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Immunotherapy-Related Pruritus",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "increased_ige_levels",
+                "criterion_type": "screening_or_lab",
+                "description": "Patient has increased IgE levels",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Immunotherapy-Related Pruritus",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "refractory_disease",
+                "criterion_type": "diagnosis",
+                "description": "Being used for refractory disease",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Immunotherapy-Related Pruritus",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_limit",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Immunotherapy-Related Pruritus",
+                  "policy": null
+                }
+              }
+            ]
+          },
+          "auth_duration_weeks": null
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "plan_year",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Continuing criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Immunotherapy-Related Pruritus",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "immunotherapy_related_pruritus"
+    },
+    {
+      "indication_name": "Systemic Mastocytosis",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "C94.30",
+        "C94.31",
+        "C94.32",
+        "C96.20",
+        "C96.21",
+        "C96.22",
+        "C96.29",
+        "D47.02"
+      ],
+      "prescriber_specialties_accepted": [],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": null,
+          "auth_duration_unit": null,
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "used_for_anaphylaxis",
+                "criterion_type": "other",
+                "description": "Used for prevention of anaphylaxis",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "improve_tolerance_venom_immunotherapy",
+                "criterion_type": "other",
+                "description": "Used to improve tolerance while on venom immunotherapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "prophylactic_treatment",
+                "criterion_type": "other",
+                "description": "Used as prophylactic treatment for chronic mast cell mediator-related symptoms",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "inadequate_response_antihistamine",
+                "criterion_type": "other",
+                "description": "Inadequate response or intolerable side effect with an antihistamine",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "inadequate_response_corticosteroid",
+                "criterion_type": "other",
+                "description": "Inadequate response or intolerable side effect with a corticosteroid",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_limit",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Not to exceed 150 mg given as a subcutaneous injection every 2 weeks or 300 mg given as a subcutaneous injection every 4 weeks",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": null,
+          "auth_duration_unit": null,
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "responding_to_therapy",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 5,
+                  "section": "Systemic Mastocytosis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "systemic_mastocytosis"
+    }
+  ],
+  "exclusions": [],
+  "review": {
+    "notes": [
+      "Generated by pipeline-v2 (gpt-4o-mini) on 2026-12-09. NOT human-reviewed yet."
+    ],
+    "auto_flags": [
+      "chronic_rhinosinusitis_with_nasal_polyps.combination_exclusion: source_quote not found verbatim in the source chunk",
+      "chronic_rhinosinusitis_with_nasal_polyps.combination_exclusion: source_quote not found verbatim in the source chunk",
+      "chronic_spontaneous_urticaria.inadequate_response_to_antihistamine: source_quote not found verbatim in the source chunk",
+      "ige_mediated_food_allergy.diagnosis_positive_test: source_quote not found verbatim in the source chunk",
+      "ige_mediated_food_allergy.total_serum_ige_level: source_quote not found verbatim in the source chunk",
+      "immunotherapy_related_pruritus.prescriber_specialty: source_quote not found verbatim in the source chunk",
+      "immunotherapy_related_pruritus.severe_pruritus: source_quote not found verbatim in the source chunk",
+      "systemic_mastocytosis.prophylactic_treatment: source_quote not found verbatim in the source chunk",
+      "systemic_mastocytosis.dosing_limit: source_quote not found verbatim in the source chunk"
+    ]
+  }
+}

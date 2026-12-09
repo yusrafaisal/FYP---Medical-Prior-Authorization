@@ -1,0 +1,721 @@
+{
+  "$schema": "rule_record_v2",
+  "record_id": "orencia__blue_shield__medicaid",
+  "status": "draft",
+  "policy_source": {
+    "policy_number": "UNKNOWN",
+    "effective_date": "2026-02-01",
+    "retrieved_date": "2026-12-09",
+    "document_sha256": "ea5ff94c0f0a1e92705cc62e8d801de03349670fdf385995216e28c645b79a96",
+    "pdf_path": "drug-payer_policies/Blue-Shield/orencia_blueshield.pdf",
+    "payer_name": "blue_shield",
+    "line_of_business": "medicaid",
+    "predecessor_policy_number": null,
+    "related_policies": []
+  },
+  "service": {
+    "drug_name": "Orencia",
+    "generic_name": "abatacept",
+    "manufacturer": "Bristol Myers Squibb",
+    "route": "iv_infusion",
+    "hcpcs_codes": [
+      {
+        "code": "J0129",
+        "description": "Injection, abatacept, 10 mg (code may be used for medicare when drug administered under the direct supervision of a physician, not for use when drug is self administered)"
+      }
+    ],
+    "admin_cpt_codes": []
+  },
+  "payer": {
+    "payer_id": "blue_shield",
+    "payer_name": "Blue Shield of California"
+  },
+  "benefit_routing": {
+    "benefit_type": "medical",
+    "applies_to_this_request": true,
+    "routing_notes": "abatacept (Orencia IV) is covered under the medical benefit and may require prior authorization. Administration settings include office, home infusion, infusion center, and outpatient facility.",
+    "site_of_care_policy_link": null,
+    "medicare_advantage_precedence": "Code J0129 may be used for Medicare when the drug is administered under the direct supervision of a physician."
+  },
+  "indications": [
+    {
+      "indication_name": "Graft Versus Host Disease",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "D89.12",
+        "D89.810",
+        "D89.813",
+        "T86.09"
+      ],
+      "prescriber_specialties_accepted": [],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 1,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ANY",
+            "label": "Graft Versus Host Disease",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "hsct_donor_match",
+                "criterion_type": "procedure_requirement",
+                "description": "Patient is undergoing hematopoietic stem cell transplantation (HSCT) from a matched or 1 allele-mismatched unrelated donor",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Graft Versus Host Disease",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_therapy",
+                "criterion_type": "required_concomitant_therapy",
+                "description": "Being used in combination with a calcineurin inhibitor and methotrexate",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Graft Versus Host Disease",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "prior_treatment_response",
+                "criterion_type": "prior_biologic_exposure",
+                "description": "Inadequate response to at least one prior drug for GVHD",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Graft Versus Host Disease",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_2_to_less_6_years",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Up to 15 mg/kg given intravenously on the day before transplantation, followed by a 12 mg/kg dose on Days 5, 14, and 28 for patients 2 to less than 6 years",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Graft Versus Host Disease",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_6_years_and_older",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Up to 1000 mg given intravenously on the day before transplantation, followed by 1000 mg on Days 5, 14, and 28 for patients 6 years and older",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Graft Versus Host Disease",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "treatment_dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Up to 10 mg/kg given intravenously for up to 8 doses over a year for treatment of GVHD",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Graft Versus Host Disease",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Graft Versus Host Disease",
+            "children": []
+          }
+        }
+      ],
+      "indication_id": "graft_versus_host_disease"
+    },
+    {
+      "indication_name": "Polyarticular Juvenile Idiopathic Arthritis",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "M08.00-M08.40"
+      ],
+      "prescriber_specialties_accepted": [
+        "rheumatologist"
+      ],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "initial criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "inadequate_response_dmar",
+                "criterion_type": "other",
+                "description": "Inadequate response or intolerable side effect with one disease modifying anti-rheumatic drugs (DMARD) or has a medical justification why methotrexate cannot be used",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "inadequate_response_antitnf_jak",
+                "criterion_type": "other",
+                "description": "Inadequate response, intolerable side effect or contraindication with at least two of the following: anti-TNFs or JAK inhibitor",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with a targeted immunomodulator (e.g. anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "iv_dosing_schedule",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "A dose is given intravenously at weeks 0, 2, and 4, followed by every 4 weeks thereafter",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "weight_dosing_lt_75kg",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose < 75 kg 10 mg/kg",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "weight_dosing_ge_75kg",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose \u2265 75 kg Use adult dosing up to a maximum of 1000 mg",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          },
+          "auth_duration_weeks": null
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "plan_year",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "continuation criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "therapy_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion_reauth",
+                "criterion_type": "combination_exclusion",
+                "description": "Effective 4/1 or after: Not being used in combination with other targeted immunomodulators (e.g anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "max_dose_requirement",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 2,
+                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "polyarticular_juvenile_idiopathic_arthritis"
+    },
+    {
+      "indication_name": "Psoriatic Arthritis",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "L40.50-L40.59"
+      ],
+      "prescriber_specialties_accepted": [
+        "rheumatologist"
+      ],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dmard_response",
+                "criterion_type": "prior_biologic_exposure",
+                "description": "Inadequate response or intolerable side effect with one disease modifying anti-rheumatic drugs (DMARDs) or has a medical reason why methotrexate, sulfasalazine, and leflunomide cannot be used",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "infliximab_response",
+                "criterion_type": "prior_biologic_exposure",
+                "description": "Patient has had an inadequate response or intolerable side effect with preferred infliximab or contraindication to all infliximab products",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_schedule",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "A dose is given intravenously at weeks 0, 2, and 4; then every 4 weeks thereafter according to body weight",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "weight_below_60kg",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "For patients < 60 kg, the dose is 500 mg 2 vials",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "weight_60_to_100kg",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "For patients between 60 to 100 kg, the dose is 750 mg 3 vials",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "weight_above_100kg",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "For patients > 100 kg, the dose is 1000 mg 4 vials",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          },
+          "auth_duration_weeks": null
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "plan_year",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "therapy_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "fda_maximum_dose",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Psoriatic Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "psoriatic_arthritis"
+    },
+    {
+      "indication_name": "Rheumatoid Arthritis",
+      "coverage_status": "addressed",
+      "icd10_codes": [
+        "M05.XXX",
+        "M06.0XX",
+        "M06.2XX",
+        "M06.3XX",
+        "M06.8XX",
+        "M06.9"
+      ],
+      "prescriber_specialties_accepted": [
+        "rheumatologist"
+      ],
+      "criteria_sets": [
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "initial",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Initial Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "prescriber_specialty",
+                "criterion_type": "prescriber_specialty",
+                "description": "Prescribed by or in consultation with a rheumatologist",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "prior_biologic_exposure",
+                "criterion_type": "prior_biologic_exposure",
+                "description": "Inadequate response, intolerable side effect, or contraindication to methotrexate",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "prior_biologic_exposure",
+                "criterion_type": "prior_biologic_exposure",
+                "description": "Inadequate response or intolerable side effect with preferred infliximab or contraindication to all preferred infliximab products",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          },
+          "auth_duration_weeks": null
+        },
+        {
+          "tier": "medically_necessary",
+          "therapy_phase": "continuation",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "plan_year",
+          "auth_duration_doses": null,
+          "root": {
+            "node_type": "group",
+            "operator": "ALL",
+            "label": "Reauthorization Criteria",
+            "children": [
+              {
+                "node_type": "criterion",
+                "criterion_id": "positive_clinical_response",
+                "criterion_type": "positive_clinical_response",
+                "description": "Patient is responding to therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "combination_exclusion",
+                "criterion_type": "combination_exclusion",
+                "description": "Not being used in combination with other targeted immunomodulators",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_per_fda_label",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Dose does not exceed the FDA-approved maximum",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 4,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_schedule",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "A dose is given intravenously at weeks 0, 2, and 4; then every 4 weeks thereafter according to body weight",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "dosing_details",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Body Weight dosing details",
+                "criticality": "critical",
+                "parameters": {
+                  "< 60 kg": {
+                    "dose": "500 mg",
+                    "vials": 2
+                  },
+                  "60 to 100 kg": {
+                    "dose": "750 mg",
+                    "vials": 3
+                  },
+                  "> 100 kg": {
+                    "dose": "1000 mg",
+                    "vials": 4
+                  }
+                },
+                "source": {
+                  "page": null,
+                  "section": "Rheumatoid Arthritis",
+                  "policy": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "indication_id": "rheumatoid_arthritis"
+    }
+  ],
+  "exclusions": [],
+  "review": {
+    "notes": [
+      "Generated by pipeline-v2 (gpt-4o-mini) on 2026-12-09. NOT human-reviewed yet."
+    ],
+    "auto_flags": [
+      "graft_versus_host_disease.hsct_donor_match: source_quote not found verbatim in the source chunk",
+      "graft_versus_host_disease.dosing_2_to_less_6_years: source_quote not found verbatim in the source chunk",
+      "graft_versus_host_disease.dosing_6_years_and_older: source_quote not found verbatim in the source chunk",
+      "polyarticular_juvenile_idiopathic_arthritis.inadequate_response_dmar: source_quote not found verbatim in the source chunk",
+      "polyarticular_juvenile_idiopathic_arthritis.inadequate_response_antitnf_jak: source_quote not found verbatim in the source chunk",
+      "polyarticular_juvenile_idiopathic_arthritis.combination_exclusion: source_quote not found verbatim in the source chunk",
+      "polyarticular_juvenile_idiopathic_arthritis.weight_dosing_lt_75kg: source_quote not found verbatim in the source chunk",
+      "polyarticular_juvenile_idiopathic_arthritis.weight_dosing_ge_75kg: source_quote not found verbatim in the source chunk",
+      "polyarticular_juvenile_idiopathic_arthritis.combination_exclusion_reauth: source_quote not found verbatim in the source chunk",
+      "psoriatic_arthritis.dmard_response: source_quote not found verbatim in the source chunk",
+      "psoriatic_arthritis.infliximab_response: source_quote not found verbatim in the source chunk",
+      "psoriatic_arthritis.dosing_schedule: source_quote not found verbatim in the source chunk",
+      "psoriatic_arthritis.weight_below_60kg: source_quote not found verbatim in the source chunk",
+      "psoriatic_arthritis.weight_60_to_100kg: source_quote not found verbatim in the source chunk",
+      "psoriatic_arthritis.weight_above_100kg: source_quote not found verbatim in the source chunk",
+      "rheumatoid_arthritis.prior_biologic_exposure: source_quote not found verbatim in the source chunk",
+      "rheumatoid_arthritis.dosing_schedule: source_quote not found verbatim in the source chunk",
+      "rheumatoid_arthritis.dosing_details: source_quote not found verbatim in the source chunk"
+    ]
+  }
+}

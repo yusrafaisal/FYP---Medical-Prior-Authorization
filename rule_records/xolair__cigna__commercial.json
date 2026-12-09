@@ -56,7 +56,7 @@
                 "node_type": "criterion",
                 "criterion_id": "asthma.med.ne.initial.age_requirement",
                 "criterion_type": "age_requirement",
-                "description": "Patient is \u2265 6 years of age",
+                "description": "Patient is ≥ 6 years of age",
                 "criticality": "critical",
                 "parameters": {
                   "min_age": 6,
@@ -128,7 +128,7 @@
                         "node_type": "criterion",
                         "criterion_id": "asthma.med.ne.initial.fev1_improvement_bronchodilator",
                         "criterion_type": "screening_or_lab",
-                        "description": "Increase of \u226512% and \u2265200ml in FEV1 following administration of a standard dose of a short-acting bronchodilator",
+                        "description": "Increase of ≥12% and ≥200ml in FEV1 following administration of a standard dose of a short-acting bronchodilator",
                         "criticality": "critical",
                         "parameters": null,
                         "chart_fact_key": "fev1_response_bronchodilator",
@@ -144,7 +144,7 @@
                         "node_type": "criterion",
                         "criterion_id": "asthma.med.ne.initial.fev1_improvement_between_visits",
                         "criterion_type": "screening_or_lab",
-                        "description": "Increase of \u226512% and \u2265200ml in FEV1 between prescriber visits",
+                        "description": "Increase of ≥12% and ≥200ml in FEV1 between prescriber visits",
                         "criticality": "critical",
                         "parameters": null,
                         "chart_fact_key": "fev1_response_between_visits",
@@ -160,7 +160,7 @@
                         "node_type": "criterion",
                         "criterion_id": "asthma.med.ne.initial.fev1_improvement_treatment",
                         "criterion_type": "screening_or_lab",
-                        "description": "Increase of \u226512% and \u2265200ml in FEV1 from baseline to after at least 4 weeks of asthma treatment",
+                        "description": "Increase of ≥12% and ≥200ml in FEV1 from baseline to after at least 4 weeks of asthma treatment",
                         "criticality": "critical",
                         "parameters": null,
                         "chart_fact_key": "fev1_response_treatment",
@@ -212,7 +212,7 @@
                 "node_type": "criterion",
                 "criterion_id": "asthma.med.ne.initial.ige_level",
                 "criterion_type": "screening_or_lab",
-                "description": "Patient has a baseline immunoglobulin E (IgE) level \u2265 30 IU/mL",
+                "description": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
                 "criticality": "critical",
                 "parameters": null,
                 "chart_fact_key": "ige_level_baseline",
@@ -369,6 +369,25 @@
                   "section": "1Avii",
                   "policy": null
                 }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.initial.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 375,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_375mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Asthma - Dosing",
+                  "policy": null
+                }
               }
             ]
           }
@@ -434,6 +453,25 @@
                   "section": "1B,iii",
                   "policy": null
                 }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "asthma.med.ne.continuation.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "supporting",
+                "parameters": {
+                  "max_dose_mg": 375,
+                  "frequency": "once every 2 weeks"
+                },
+                "chart_fact_key": "dosing_375mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": null,
+                  "section": "Asthma - Dosing",
+                  "policy": null
+                }
               }
             ]
           }
@@ -461,7 +499,7 @@
                 "node_type": "criterion",
                 "criterion_id": "crswnp.mn.init.age",
                 "criterion_type": "age_requirement",
-                "description": "Patient is \u2265 18 years of age",
+                "description": "Patient is ≥ 18 years of age",
                 "criticality": "critical",
                 "parameters": {
                   "min_age": 18
@@ -551,7 +589,7 @@
                 "node_type": "criterion",
                 "criterion_id": "crswnp.mn.init.ige_level",
                 "criterion_type": "screening_or_lab",
-                "description": "Patient has a baseline immunoglobulin E (IgE) level \u2265 30 IU/mL",
+                "description": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
                 "criticality": "critical",
                 "parameters": {
                   "min_IgE_level": 30
@@ -814,7 +852,7 @@
                 "node_type": "criterion",
                 "criterion_id": "csu.medically_necessary.initial.age_requirement",
                 "criterion_type": "age_requirement",
-                "description": "Patient is \u2265 12 years of age",
+                "description": "Patient is ≥ 12 years of age",
                 "criticality": "critical",
                 "parameters": {
                   "min_age": 12,
@@ -823,7 +861,7 @@
                 "chart_fact_key": "patient_age",
                 "fhir_resource_hint": "Patient",
                 "documentation_examples": [
-                  "Patient birth date in record indicating age \u2265 12"
+                  "Patient birth date in record indicating age ≥ 12"
                 ],
                 "source": {
                   "page": null,
@@ -835,15 +873,15 @@
                 "node_type": "criterion",
                 "criterion_id": "csu.medically_necessary.initial.diagnosis",
                 "criterion_type": "diagnosis",
-                "description": "Patient has/had urticaria for \u2265 6 weeks",
+                "description": "Patient has/had urticaria for ≥ 6 weeks",
                 "criticality": "critical",
                 "parameters": {
-                  "severity_qualifier": "\u2265 6 weeks"
+                  "severity_qualifier": "≥ 6 weeks"
                 },
                 "chart_fact_key": "diagnosis_urticaria_duration",
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [
-                  "Diagnosis code indicating urticaria duration \u2265 6 weeks"
+                  "Diagnosis code indicating urticaria duration ≥ 6 weeks"
                 ],
                 "source": {
                   "page": null,
@@ -1117,7 +1155,7 @@
                 "node_type": "criterion",
                 "criterion_id": "ige_food_allergy.medical_y_initial.age_requirement",
                 "criterion_type": "age_requirement",
-                "description": "Patient is \u2265 1 year of age",
+                "description": "Patient is ≥ 1 year of age",
                 "criticality": "critical",
                 "parameters": {
                   "min_age": 1,
@@ -1136,11 +1174,11 @@
                 "node_type": "criterion",
                 "criterion_id": "ige_food_allergy.medical_y_initial.screening_or_lab_ige_level",
                 "criterion_type": "screening_or_lab",
-                "description": "Patient has a baseline immunoglobulin (Ig)E level \u2265 30 IU/mL",
+                "description": "Patient has a baseline immunoglobulin (Ig)E level ≥ 30 IU/mL",
                 "criticality": "critical",
                 "parameters": {
                   "biomarker": "IgE",
-                  "threshold": "\u2265 30 IU/mL",
+                  "threshold": "≥ 30 IU/mL",
                   "baseline_criteria": "prior to treatment with omalizumab or other monoclonal antibody therapy"
                 },
                 "chart_fact_key": "baseline_ige_level",

@@ -1,17 +1,19 @@
 """Manual, API-key-required runner: extract + gap-check + repair for every
 PDF of one payer. NOT a pytest test -- costs real tokens.
 
-Usage: py -3 scripts/run_payer.py <payer_id> [pdf_glob]
+Usage: py -3 scripts/run_payer.py <payer_id> [pdf_glob] [--rounds N] [--budget USD] [--fast] [--no-examples]
 """
 import glob
 import json
+import os
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline import agent, orchestrate
+from pipeline import agent, llm_client, orchestrate
 
 MODEL = "gpt-5-mini"
 PRICE_PER_1M_INPUT = 0.25
@@ -38,6 +40,11 @@ def cost(prompt_tokens: int, completion_tokens: int) -> float:
 
 
 def main():
+    if "--fast" in sys.argv:
+        os.environ["LLM_FAST"] = "1"
+    if "--no-examples" in sys.argv:
+        os.environ["USE_EXAMPLES"] = "0"
+    t_start = time.monotonic()
     argv = [a for a in sys.argv[1:] if not a.startswith("--")]
     payer_id = argv[0]
     pdf_glob = argv[1] if len(argv) > 1 else PAYER_DIRS[payer_id]
@@ -56,7 +63,7 @@ def main():
     # concurrency. Results are still printed in pdfs order, not completion
     # order, so output stays deterministic to read.
     with ThreadPoolExecutor(max_workers=min(4, len(pdfs) or 1)) as pool:
-        futures = {pdf_path: pool.submit(orchestrate.extract_document, pdf_path, payer_id, MODEL, True, 4, rounds, budget)
+        futures = {pdf_path: pool.submit(orchestrate.extract_document, pdf_path, payer_id, MODEL, True, None, rounds, budget)
                    for pdf_path in pdfs}
 
         for pdf_path in pdfs:
@@ -104,6 +111,8 @@ def main():
 
     print(f"=== GRAND TOTAL: prompt={grand_prompt} completion={grand_completion} "
           f"tokens, est. cost=${cost(grand_prompt, grand_completion):.5f} ===")
+    print(f"wall-clock time: {time.monotonic() - t_start:.0f}s")
+    print(llm_client.stats_report())
 
 
 if __name__ == "__main__":

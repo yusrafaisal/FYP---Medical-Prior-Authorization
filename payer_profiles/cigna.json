@@ -5,6 +5,7 @@
   "templates": [
     {
       "template_id": "cigna_coverage_policy_v1",
+      "criteria_labels": ["coverage_policy"],
       "description": "One section skeleton across all 9 drugs surveyed, in two header skins (older green-banner Title Case vs newer 'Cigna National Formulary' masthead). Treat as one template -- the skins differ only in styling, not in section set or order.",
       "detect": {
         "must_contain_any": ["Coverage Policy", "POLICY STATEMENT", "Coding Information"]

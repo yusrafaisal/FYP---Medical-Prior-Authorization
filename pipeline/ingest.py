@@ -116,7 +116,9 @@ _PAGE_JOINER = "\n\n"
 def extract_pages(pdf_path: str) -> Document:
     doc = fitz.open(pdf_path)
     try:
-        raw_pages = [doc[i].get_text() for i in range(doc.page_count)]
+        # Humana PDFs put non-breaking spaces (\xa0) between words, which breaks every heading/phrase match.
+        # Swapping each one for a normal space keeps the text the same length, so page offsets stay valid.
+        raw_pages = [doc[i].get_text().replace("\u00a0", " ") for i in range(doc.page_count)]
     finally:
         doc.close()
 

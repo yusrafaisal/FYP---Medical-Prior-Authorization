@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import core
 from extract_generic import extract_gate_generic, extract_hcpcs_cpt_generic, infer_drug_info
-from pipeline import chunker, ingest, orchestrate, payer_profile
+from pipeline import agent, chunker, field_extractors, ingest, llm_client, orchestrate, payer_profile
 
 MODEL = "gpt-5-mini"
 PRICE_PER_1M_INPUT = 0.25
@@ -32,6 +32,15 @@ def cost(prompt_tokens: int, completion_tokens: int) -> float:
     return (prompt_tokens / 1_000_000) * PRICE_PER_1M_INPUT + (completion_tokens / 1_000_000) * PRICE_PER_1M_OUTPUT
 
 
+def _flag(name: str, default):
+    """Read `--name value` from the command line."""
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
 def resolve_line_of_business(profile: dict, detected: payer_profile.DetectedTemplate) -> str:
     if detected.line_of_business is None:
         return "unknown"
@@ -41,7 +50,12 @@ def resolve_line_of_business(profile: dict, detected: payer_profile.DetectedTemp
 
 
 def main():
-    pdf_path, payer_id, drug_slug = sys.argv[1], sys.argv[2], sys.argv[3]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    pdf_path, payer_id, drug_slug = args[0], args[1], args[2]
+    # Optional: --rounds N (max fix rounds, default 2; 0 = old single gap check), --budget USD (default none)
+    rounds = int(_flag("--rounds", 2))
+    budget_limit = _flag("--budget", None)
+    budget = agent.Budget(float(budget_limit) if budget_limit is not None else None)
 
     total_prompt_tokens = 0
     total_completion_tokens = 0
@@ -59,7 +73,8 @@ def main():
     chunks = chunker.chunk_by_headings(doc, detected.template["section_map"])
     kept = chunker.kept_chunks(chunks)
     sections_for_metadata = {c.label: c.text for c in kept}
-    first_pages_text = doc.pages[0].text + (doc.pages[1].text if len(doc.pages) > 1 else "")
+    # raw_text, not text: the running header ("Effective: 05/01/2026") is stripped from the cleaned text.
+    first_pages_text = doc.pages[0].raw_text + (doc.pages[1].raw_text if len(doc.pages) > 1 else "")
 
     metadata = core.extract_metadata(
         first_pages_text, doc.full_text, sections_for_metadata, payer_id, lob, doc.sha256, pdf_path,
@@ -67,8 +82,27 @@ def main():
     )
 
     drug_info = infer_drug_info(doc.full_text, drug_slug)
+    # The brand name is the file slug. The LLM returned the generic ("omalizumab") for Xolair.
+    brand = drug_slug.replace("_", " ").title()
+    if brand.lower() in doc.full_text.lower():
+        drug_info["drug_name"] = brand
 
-    gate = extract_gate_generic(doc.full_text)
+    # Every kept administrative chunk, including the first-page preamble (place of service, self-administration).
+    routing_text = "\n\n".join(
+        c.text for c in kept
+        if c.label in ("preamble", "drug_details", "special_instructions", "hospital_outpatient_criteria")
+    ) or doc.full_text[:6000]
+    gate = extract_gate_generic(routing_text)
+    place_of_service = field_extractors.parse_place_of_service(doc.full_text[:3000])
+    if place_of_service:
+        gate["place_of_service"] = place_of_service
+    routing_notes_from_agent: list[str] = []
+    if rounds > 0:
+        routing_out = agent.refine_routing(routing_text, gate, MODEL, budget)
+        gate = routing_out.raw
+        total_prompt_tokens += routing_out.prompt_tokens
+        total_completion_tokens += routing_out.completion_tokens
+        routing_notes_from_agent = routing_out.notes + [f"UNRESOLVED {u}" for u in routing_out.unresolved]
 
     codes_present = detected.template.get("codes_present", {})
     hcpcs_codes = []
@@ -78,12 +112,12 @@ def main():
         hcpcs_codes = hcpcs_result.get("hcpcs_codes", [])
 
     # --- indications: the v2 extraction + check-and-repair loop ---
-    doc_result = orchestrate.extract_document(pdf_path, payer_id, model=MODEL)
+    doc_result = orchestrate.extract_document(pdf_path, payer_id, model=MODEL, agent_rounds=rounds, budget=budget)
     total_prompt_tokens += doc_result.total_prompt_tokens
     total_completion_tokens += doc_result.total_completion_tokens
 
     indications = []
-    auto_flags = []
+    auto_flags = [f"DOCUMENT: {msg}" for msg in doc_result.document_issues]
     for ind in doc_result.indications:
         indications.append(ind.raw | {"indication_id": ind.indication_id})
         for gi in ind.grounding_issues:
@@ -91,6 +125,8 @@ def main():
         for pi in ind.profile_issues:
             msg = pi.message if hasattr(pi, "message") else str(pi)
             auto_flags.append(f"{ind.indication_id}: {msg}")
+        for u in ind.agent_unresolved:
+            auto_flags.append(f"{ind.indication_id}: UNRESOLVED after review: {u}")
 
     exclusion_section = detected.template.get("exclusion_section", {})
     exclusions = []  # this payer/template has no dedicated exclusion section (see profile);
@@ -119,7 +155,8 @@ def main():
         "indications": indications,
         "exclusions": exclusions,
         "review": {
-            "notes": [f"Generated by pipeline-v2 ({MODEL}) on {date.today()}. NOT human-reviewed yet."],
+            "notes": [f"Generated by pipeline-v2 ({MODEL}) on {date.today()}. NOT human-reviewed yet."]
+            + routing_notes_from_agent,
             "auto_flags": auto_flags,
         },
     }
@@ -132,6 +169,7 @@ def main():
     print(f"Wrote {out_path}")
     print(f"tokens: prompt={total_prompt_tokens} completion={total_completion_tokens} (${doc_cost:.5f})")
     print(f"auto_flags: {len(auto_flags)}")
+    print(f"agent rounds<={rounds}; run cost so far counted by budget tracker: ${budget.spent:.4f}")
 
 
 if __name__ == "__main__":

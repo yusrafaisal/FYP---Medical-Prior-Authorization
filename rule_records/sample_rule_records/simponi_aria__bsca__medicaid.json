@@ -11,7 +11,12 @@
     "payer_name": "Blue Shield of California",
     "line_of_business": "medicaid",
     "predecessor_policy_number": null,
-    "related_policies": []
+    "related_policies": [],
+    "review_history": {
+      "date_of_last_annual_review": "4Q2025",
+      "change_from_previous_version": "Rheumatoid arthritis: clarified DMARD step therapy to require step with methotrexate",
+      "reviewed_by": "Blue Shield of California P&T Committee"
+    }
   },
   "service": {
     "drug_name": "Simponi Aria",
@@ -21,10 +26,17 @@
     "hcpcs_codes": [
       {
         "code": "J1602",
-        "description": "Injection, golimumab, 1 mg, for intravenous use"
+        "description": "Injection, golimumab, 1 mg, for intravenous use",
+        "source": {
+          "page": 1,
+          "section": "Drug Details",
+          "policy": null
+        }
       }
     ],
-    "admin_cpt_codes": []
+    "admin_cpt_codes": [],
+    "how_supplied": "50 mg/4 mL solution (single-dose vial)",
+    "mechanism_of_action": "monoclonal antibody tumor necrosis factor (TNF) blocking agent"
   },
   "payer": {
     "payer_id": "bsca",
@@ -35,7 +47,7 @@
   "benefit_routing": {
     "benefit_type": "medical",
     "applies_to_this_request": true,
-    "routing_notes": null,
+    "routing_notes": "Medical Benefit Drug Policy. Listed conditions (Ankylosing Spondylitis, Polyarticular Juvenile Idiopathic Arthritis, Psoriatic Arthritis, Rheumatoid Arthritis) require Prior Authorization/Preservice. Any condition not listed requires a review to confirm it is medically necessary; for off-label use the criteria in California Code of Regulations (CCR) Title 22, Sections 51303 and 51313 must be met. The provider must submit documentation (office chart notes, lab results or other clinical information) showing the member meets all medical necessity requirements. The member's specific benefit may change coverage, and other utilization management processes and/or legal restrictions may take precedence over this clinical criteria.",
     "site_of_care_policy_link": null,
     "medicare_advantage_precedence": null
   },
@@ -47,7 +59,7 @@
       "icd10_codes": [
         {
           "code": "M45.0-M45.9",
-          "description": "Ankylosing spondylitis"
+          "description": "Ankylosing Spondylitis (policy p.2)"
         }
       ],
       "prescriber_specialties_accepted": null,
@@ -77,8 +89,8 @@
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Ankylosing Spondylitis",
+                  "page": 1,
+                  "section": "AS Initial 1",
                   "policy": null
                 }
               },
@@ -96,14 +108,16 @@
                     "parameters": {
                       "min_trial_days": null,
                       "at_max_dose_required": false,
-                      "contraindication_excuses_trial": false
+                      "contraindication_excuses_trial": false,
+                      "min_agents_required": 2,
+                      "agent_class": "prescription strength NSAIDs"
                     },
                     "chart_fact_key": "inadequate_response_nsaid",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Ankylosing Spondylitis",
+                      "page": 1,
+                      "section": "AS Initial 2a",
                       "policy": null
                     }
                   },
@@ -116,14 +130,16 @@
                     "parameters": {
                       "min_trial_days": null,
                       "at_max_dose_required": false,
-                      "contraindication_excuses_trial": false
+                      "contraindication_excuses_trial": false,
+                      "agent_class": "prescription strength NSAID in combination with a PPI",
+                      "outcome_required": "intolerable GI adverse events"
                     },
                     "chart_fact_key": "intolerable_gi_nsaid",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Ankylosing Spondylitis",
+                      "page": 1,
+                      "section": "AS Initial 2b",
                       "policy": null
                     }
                   },
@@ -136,14 +152,16 @@
                     "parameters": {
                       "min_trial_days": null,
                       "at_max_dose_required": false,
-                      "contraindication_excuses_trial": true
+                      "contraindication_excuses_trial": true,
+                      "agent_class": "NSAIDs",
+                      "qualifying_history": "GI bleed"
                     },
                     "chart_fact_key": "unable_to_take_nsaids",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Ankylosing Spondylitis",
+                      "page": 1,
+                      "section": "AS Initial 2c",
                       "policy": null
                     }
                   }
@@ -161,14 +179,15 @@
                     "interleukin inhibitors",
                     "JAK inhibitors"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": false
                 },
                 "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Ankylosing Spondylitis",
+                  "page": 1,
+                  "section": "AS Initial 3",
                   "policy": null
                 }
               },
@@ -181,14 +200,20 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": true,
+                  "required_agents_any_of": [
+                    "Avsola",
+                    "Inflectra",
+                    "Renflexis"
+                  ],
+                  "contraindication_to": "all infliximab products"
                 },
-                "chart_fact_key": "inadequate_response_infliximab",
+                "chart_fact_key": "step_therapy_infliximab",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Ankylosing Spondylitis",
+                  "page": 2,
+                  "section": "AS Initial 4",
                   "policy": null
                 }
               },
@@ -198,13 +223,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "max_dose_mg_per_kg": 2,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, then every 8 weeks",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
                 "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Ankylosing Spondylitis",
+                  "page": 2,
+                  "section": "AS Covered Doses",
                   "policy": null
                 }
               }
@@ -227,13 +262,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Patient is responding to therapy",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "response_description": "responding to therapy"
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 2,
+                  "section": "AS Reauthorization 1",
                   "policy": null
                 }
               },
@@ -249,14 +286,15 @@
                     "interleukin inhibitors",
                     "JAK inhibitors"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": false
                 },
                 "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 2,
+                  "section": "AS Reauthorization 2",
                   "policy": null
                 }
               },
@@ -266,13 +304,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "max_dose_mg_per_kg": 2,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, then every 8 weeks",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
                 "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Ankylosing Spondylitis",
+                  "page": 2,
+                  "section": "AS Covered Doses",
                   "policy": null
                 }
               }
@@ -288,7 +336,7 @@
       "icd10_codes": [
         {
           "code": "M08.00-M08.40",
-          "description": "Polyarticular juvenile idiopathic arthritis"
+          "description": "Polyarticular Juvenile Idiopathic Arthritis (policy p.2)"
         }
       ],
       "prescriber_specialties_accepted": null,
@@ -316,12 +364,10 @@
                 },
                 "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "Consultation note from rheumatologist"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "page": 2,
+                  "section": "pJIA Initial 1",
                   "policy": null
                 }
               },
@@ -334,16 +380,20 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": false,
+                  "agent_class": "DMARD",
+                  "qualifying_outcomes": [
+                    "inadequate response",
+                    "intolerance"
+                  ],
+                  "alternative_basis": "documented medical reason why methotrexate cannot be used"
                 },
                 "chart_fact_key": "prior_dmard_trial",
                 "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "Documented intolerance to methotrexate"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "page": 2,
+                  "section": "pJIA Initial 2",
                   "policy": null
                 }
               },
@@ -358,16 +408,15 @@
                     "anti-TNFs",
                     "interleukin inhibitors"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": false
                 },
-                "chart_fact_key": "concurrent_immunomodulators",
-                "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "List of current medications"
-                ],
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "page": 2,
+                  "section": "pJIA Initial 3",
                   "policy": null
                 }
               },
@@ -380,16 +429,23 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": false,
+                  "min_agents_required": 2,
+                  "agent_classes_any_of": [
+                    "anti-TNFs",
+                    "JAK inhibitors"
+                  ],
+                  "qualifying_outcomes": [
+                    "inadequate response",
+                    "intolerable side effect"
+                  ]
                 },
                 "chart_fact_key": "prior_tnf_jak_trial",
                 "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "Trial of anti-TNF or JAK inhibitors"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "page": 2,
+                  "section": "pJIA Initial 4",
                   "policy": null
                 }
               },
@@ -399,15 +455,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 80 mg/m2 given intravenously at weeks 0 and 4, and every 8 weeks thereafter",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "fda_labeled_dosing",
+                "parameters": {
+                  "max_dose_mg_per_m2": 80,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, and every 8 weeks thereafter",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
+                "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "Dosing schedule"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Polyarticular Juvenile Idiopathic Arthritis",
+                  "page": 2,
+                  "section": "pJIA Covered Doses",
                   "policy": null
                 }
               }
@@ -430,15 +494,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Patient is responding to therapy",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "response_description": "responding to therapy"
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Clinical notes showing response to therapy"
-                ],
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 2,
+                  "section": "pJIA Reauthorization 1",
                   "policy": null
                 }
               },
@@ -453,16 +517,15 @@
                     "anti-TNFs",
                     "interleukin inhibitors"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": false
                 },
-                "chart_fact_key": "concurrent_immunomodulators",
-                "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "Medication list"
-                ],
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 2,
+                  "section": "pJIA Reauthorization 2",
                   "policy": null
                 }
               },
@@ -472,15 +535,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 80 mg/m2 given intravenously at weeks 0 and 4, and every 8 weeks thereafter",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "fda_labeled_dosing",
+                "parameters": {
+                  "max_dose_mg_per_m2": 80,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, and every 8 weeks thereafter",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
+                "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "Dosing schedule"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 2,
+                  "section": "pJIA Covered Doses",
                   "policy": null
                 }
               }
@@ -496,7 +567,7 @@
       "icd10_codes": [
         {
           "code": "L40.50-L40.59",
-          "description": "Arthropathic psoriasis, unspecified"
+          "description": "Psoriatic Arthritis (policy p.3)"
         }
       ],
       "prescriber_specialties_accepted": null,
@@ -526,8 +597,8 @@
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Initial 1",
                   "policy": null
                 }
               },
@@ -540,14 +611,22 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": true,
+                  "min_agents_required": 1,
+                  "agent_class": "disease modifying anti-rheumatic drugs (DMARDs)",
+                  "qualifying_outcomes": [
+                    "inadequate response",
+                    "intolerance",
+                    "contraindication"
+                  ],
+                  "alternative_basis": "medical reason why methotrexate, sulfasalazine, and leflunomide cannot be used"
                 },
                 "chart_fact_key": "prior_dmard_trial",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Initial 2",
                   "policy": null
                 }
               },
@@ -563,14 +642,15 @@
                     "interleukin inhibitors",
                     "JAK inhibitors"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": false
                 },
-                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Initial 3",
                   "policy": null
                 }
               },
@@ -583,14 +663,20 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": true,
+                  "required_agents_any_of": [
+                    "Avsola",
+                    "Inflectra",
+                    "Renflexis"
+                  ],
+                  "contraindication_to": "all infliximab products"
                 },
-                "chart_fact_key": "prior_infliximab_trial",
+                "chart_fact_key": "step_therapy_infliximab",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Initial 4",
                   "policy": null
                 }
               },
@@ -600,13 +686,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "max_dose_mg_per_kg": 2,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, then every 8 weeks",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": null,
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Covered Doses",
                   "policy": null
                 }
               }
@@ -629,13 +725,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Patient is responding to therapy",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "response_description": "responding to therapy"
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "Observation",
+                "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Reauthorization 1",
                   "policy": null
                 }
               },
@@ -651,14 +749,15 @@
                     "interleukin inhibitors",
                     "JAK inhibitors"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": false
                 },
-                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Reauthorization 2",
                   "policy": null
                 }
               },
@@ -668,13 +767,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "max_dose_mg_per_kg": 2,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, then every 8 weeks",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": null,
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Psoriatic Arthritis",
+                  "page": 3,
+                  "section": "PsA Covered Doses",
                   "policy": null
                 }
               }
@@ -689,12 +798,28 @@
       "coverage_status": "covered",
       "icd10_codes": [
         {
-          "code": "M05.00-M05.9",
-          "description": "Rheumatoid arthritis with rheumatoid factor"
+          "code": "M05.XXX",
+          "description": "Rheumatoid Arthritis (policy p.4); X = any digit 0-9"
         },
         {
-          "code": "M06.00-M06.9",
-          "description": "Other rheumatoid arthritis"
+          "code": "M06.0XX",
+          "description": "Rheumatoid Arthritis (policy p.4); X = any digit 0-9"
+        },
+        {
+          "code": "M06.2XX",
+          "description": "Rheumatoid Arthritis (policy p.4); X = any digit 0-9"
+        },
+        {
+          "code": "M06.3XX",
+          "description": "Rheumatoid Arthritis (policy p.4); X = any digit 0-9"
+        },
+        {
+          "code": "M06.8XX",
+          "description": "Rheumatoid Arthritis (policy p.4); X = any digit 0-9"
+        },
+        {
+          "code": "M06.9",
+          "description": "Rheumatoid Arthritis (policy p.4); X = any digit 0-9"
         }
       ],
       "prescriber_specialties_accepted": null,
@@ -724,8 +849,8 @@
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Rheumatoid Arthritis (RA)",
+                  "page": 3,
+                  "section": "RA Initial 1",
                   "policy": null
                 }
               },
@@ -738,14 +863,22 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": true,
+                  "required_agents": [
+                    "methotrexate"
+                  ],
+                  "qualifying_outcomes": [
+                    "inadequate response",
+                    "intolerable side effect",
+                    "contraindication"
+                  ]
                 },
                 "chart_fact_key": "step_therapy_methotrexate",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Rheumatoid Arthritis (RA)",
+                  "page": 3,
+                  "section": "RA Initial 2",
                   "policy": null
                 }
               },
@@ -761,14 +894,15 @@
                     "interleukin inhibitors",
                     "JAK inhibitors"
                   ],
-                  "same_indication_scope": true
+                  "excluded_classes_are_examples": true,
+                  "same_indication_scope": false
                 },
-                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Rheumatoid Arthritis (RA)",
+                  "page": 3,
+                  "section": "RA Initial 3",
                   "policy": null
                 }
               },
@@ -781,14 +915,20 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": true
+                  "contraindication_excuses_trial": true,
+                  "required_agents_any_of": [
+                    "Avsola",
+                    "Inflectra",
+                    "Renflexis"
+                  ],
+                  "contraindication_to": "all infliximab products"
                 },
                 "chart_fact_key": "step_therapy_infliximab",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Rheumatoid Arthritis (RA)",
+                  "page": 3,
+                  "section": "RA Initial 4",
                   "policy": null
                 }
               },
@@ -798,13 +938,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "max_dose_mg_per_kg": 2,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, then every 8 weeks",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": "MedicationAdministration",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Covered Doses",
+                  "page": 3,
+                  "section": "RA Covered Doses",
                   "policy": null
                 }
               }
@@ -827,13 +977,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Patient is responding to therapy",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "response_description": "responding to therapy"
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "Observation",
+                "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 3,
+                  "section": "RA Reauthorization 1",
                   "policy": null
                 }
               },
@@ -849,14 +1001,15 @@
                     "interleukin inhibitors",
                     "JAK inhibitors"
                   ],
-                  "same_indication_scope": true
+                  "excluded_classes_are_examples": true,
+                  "same_indication_scope": false
                 },
-                "chart_fact_key": "concurrent_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Reauthorization",
+                  "page": 3,
+                  "section": "RA Reauthorization 2",
                   "policy": null
                 }
               },
@@ -866,13 +1019,23 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Not to exceed 2 mg/kg given intravenously at weeks 0 and 4, then every 8 weeks",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "max_dose_mg_per_kg": 2,
+                  "route": "intravenous",
+                  "frequency": "at weeks 0 and 4, then every 8 weeks",
+                  "loading_doses_at_weeks": [
+                    0,
+                    4
+                  ],
+                  "maintenance_interval_weeks": 8,
+                  "is_maximum": true
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": "MedicationAdministration",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Covered Doses",
+                  "page": 3,
+                  "section": "RA Covered Doses",
                   "policy": null
                 }
               }
@@ -887,7 +1050,7 @@
     "reviewer": null,
     "review_date": null,
     "confidence": null,
-    "notes": "Auto-extracted by generic pipeline v1 from simponia-aria_blueshield.pdf. Requires human review before activation.",
+    "notes": "Auto-extracted by generic pipeline v1 from simponia-aria_blueshield.pdf. Requires human review before activation. | 2026-12-10 corrected against the Blue Shield PDF: source.page and section filled for all 34 criteria (pages were null); RA ICD-10 narrowed to the exact printed list (M05.XXX, M06.0XX, M06.2XX, M06.3XX, M06.8XX, M06.9; the earlier M05.00-M05.9 / M06.00-M06.9 ranges wrongly included M06.1, M06.4-M06.7); dosing parameters structured (2 mg/kg for AS/PsA/RA, 80 mg/m2 for pJIA, IV, weeks 0 and 4 then every 8 weeks); pJIA anti-TNF/JAK step no longer claims a contraindication excuse (PDF does not say so); same_indication_scope set to false everywhere (PDF gives no such qualifier); invented documentation_examples removed; step-therapy parameters (2 NSAIDs, named infliximab products, methotrexate) added; policy-level rules added to benefit_routing.routing_notes. Note: pJIA step 4 reads 'at least two of the following: anti-TNFs, or JAK inhibitors' in the PDF; kept verbatim, not reinterpreted. policy_number is UNKNOWN because the PDF prints none. Still requires human review before activation.",
     "golden_cases_added": 0
   }
 }

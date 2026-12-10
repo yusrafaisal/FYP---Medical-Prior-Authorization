@@ -370,14 +370,45 @@ def verify_record(record: dict, full_text: str) -> list[str]:
     return flags
 
 
-GATE_SYSTEM = """Extract benefit routing info (medical vs pharmacy benefit, site of care notes)
-from the start of this payer policy. Return ONLY valid JSON:
+GATE_SYSTEM = """Extract benefit routing info from the administrative part of this payer policy
+(medical vs pharmacy benefit, self-administered vs provider-administered product, site of care, billing).
+Return ONLY valid JSON:
 {"benefit_type": "medical"|"pharmacy", "applies_to_this_request": true|false,
  "routing_notes": string|null, "site_of_care_policy_link": string|null,
- "medicare_advantage_precedence": string|null}"""
+ "medicare_advantage_precedence": string|null,
+ "self_administration_note": string|null,
+ "preferred_site_of_service": {"text": string, "settings": [string]}|null,
+ "billing_requirements": [string],
+ "site_of_care_applies_when": string|null,
+ "site_of_care_criteria": [{"text": string, "one_of": [string]}],
+ "unlisted_conditions_rule": string|null}
+Rules (every item below has its own field, so none of them may be left only in routing_notes or dropped):
+- routing_notes: documentation the prescriber must give to use this product under this benefit (for example
+  "include medical rationale why the patient cannot use the self-administered pen"), the sentence about the
+  member's specific benefit, and any cross-reference to another policy. Copy the wording, do not shorten it.
+- self_administration_note: any statement that self-administration may be covered under a different (for
+  example pharmacy) benefit. null if none.
+- preferred_site_of_service: any statement that certain plans prefer or require a setting (home, office,
+  independent infusion center, ...). text = the sentence as written, settings = each setting named.
+- billing_requirements: each billing or coding requirement, one string each (for example that the HCPCS code
+  AND the NDC are both required to process a claim).
+- site_of_care_applies_when: the condition stated BEFORE a numbered list of site-of-care reasons (for
+  example "member cannot use the preferred setting AND meets ONE of the following"). null if none.
+- site_of_care_criteria: each numbered/lettered condition under a hospital-outpatient or site-of-care rule, one
+  object each, [] if none. text = the condition with all of its qualifying wording kept (for example "(allowed
+  for first month)", "Subsequent doses will require ...", "despite receiving premedication such as ..."). If a
+  condition introduces its own sub-list ("as evidenced by one of the following: a. b. c."), put the sub-items in
+  one_of, one string each; otherwise one_of is []. Also note in the item text if supporting documentation is
+  required.
+- unlisted_conditions_rule: any statement about how uses NOT listed in the policy are handled (for example
+  that they are reviewed individually under a named law or process). null if none.
+- medicare_advantage_precedence: ONLY explicit text saying how Medicare Advantage coverage takes precedence;
+  null otherwise. Do NOT put HCPCS or billing notes here."""
 
-def extract_gate_generic(full_text: str) -> dict:
-    return llm_json(GATE_SYSTEM, full_text[:2000])
+def extract_gate_generic(routing_text: str) -> dict:
+    # Callers pass the drug-details + special-instructions + site-of-care text, not the first
+    # 2000 characters of the file (which cut off the routing rules on Tezspire and Xolair).
+    return llm_json(GATE_SYSTEM, routing_text[:12000])
 
 
 EXCLUSIONS_SYSTEM = """Extract any indications/uses explicitly marked as not covered, unproven,

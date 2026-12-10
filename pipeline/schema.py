@@ -151,3 +151,14 @@ def iter_criterion_nodes(node: "TreeNode"):
     elif isinstance(node, SelectByNode):
         for branch in node.branches.values():
             yield from iter_criterion_nodes(branch)
+
+
+def iter_group_nodes(node: "TreeNode"):
+    """Depth-first walk yielding every GroupNode under node (inclusive)."""
+    if isinstance(node, GroupNode):
+        yield node
+        for child in node.children:
+            yield from iter_group_nodes(child)
+    elif isinstance(node, SelectByNode):
+        for branch in node.branches.values():
+            yield from iter_group_nodes(branch)

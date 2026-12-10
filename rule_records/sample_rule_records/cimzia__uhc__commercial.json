@@ -11,7 +11,10 @@
     "payer_name": "UnitedHealthcare",
     "line_of_business": "commercial",
     "predecessor_policy_number": "2025D0083K",
-    "related_policies": []
+    "related_policies": [
+      "Provider Administered Drugs - Site of Care (UnitedHealthcare Commercial)",
+      "Cimzia (Certolizumab Pegol) (UnitedHealthcare Community Plan policy)"
+    ]
   },
   "service": {
     "drug_name": "Cimzia",
@@ -21,7 +24,12 @@
     "hcpcs_codes": [
       {
         "code": "J0717",
-        "description": "Injection, certolizumab pegol, 1 mg (code may be used when drug administered under the direct supervision of a physician, not for use when drug is self-administered)"
+        "description": "Injection, certolizumab pegol, 1 mg (code may be used when drug administered under the direct supervision of a physician, not for use when drug is self-administered)",
+        "source": {
+          "page": 7,
+          "section": "Applicable Codes",
+          "policy": null
+        }
       }
     ],
     "admin_cpt_codes": []
@@ -33,21 +41,86 @@
     "provider_template_version": "1.0"
   },
   "benefit_routing": {
-    "benefit_type": "pharmacy",
+    "benefit_type": "medical",
     "applies_to_this_request": true,
-    "routing_notes": null,
-    "site_of_care_policy_link": null,
-    "medicare_advantage_precedence": null
+    "routing_notes": "This is the UnitedHealthcare Commercial Medical Benefit Drug Policy for Cimzia (certolizumab pegol) injection. Cimzia for self-administered subcutaneous injection is obtained under the pharmacy benefit unless the member's benefit plan documents say otherwise. Exception: for members in UnitedHealthcare of California plans with a delegated provider group conducting the prior authorization review, self-administered Cimzia may be obtained under the medical benefit. Because this policy governs medical-benefit requests, the medically necessary criteria require a prescriber attestation that the patient or caregiver cannot be trained or is physically unable to self-administer. Each indication is written under two headings, 'proven' and 'medically necessary', each with initial and continuation criteria; both are recorded as separate criteria sets. HCPCS J0717 may be used when the drug is administered under the direct supervision of a physician, not when self-administered. Benefit Considerations: the member-specific benefit plan document must be consulted; some certificates allow coverage of experimental/investigational/unproven treatment for life-threatening illness, and state off-label mandates supersede this policy.",
+    "site_of_care_policy_link": "UnitedHealthcare Commercial policy: Provider Administered Drugs - Site of Care (named on page 1; the PDF gives no link)",
+    "medicare_advantage_precedence": "The policy states it may also be applied to Medicare Advantage plans in certain instances, in the absence of a Medicare NCD, LCD or other Medicare coverage guidance (page 22)."
   },
   "indications": [
     {
       "indication_id": "cd",
-      "indication_name": "Crohn\u2019s Disease",
+      "indication_name": "Crohn’s Disease",
       "coverage_status": "covered",
       "icd10_codes": [
         {
-          "code": "K50",
-          "description": "Crohn's disease encompassing various forms and complications including inflammation of the small intestine, large intestine, or both."
+          "code": "K50.00-K50.919",
+          "match": "prefix",
+          "match_prefixes": [
+            "K50"
+          ],
+          "description": "Crohn's disease: small intestine, large intestine, both, and unspecified; with and without complications",
+          "codes_listed_in_policy": 28,
+          "policy_pages": [
+            7
+          ]
+        },
+        {
+          "code": "K60.30-K60.529",
+          "match": "prefix",
+          "match_prefixes": [
+            "K60.3",
+            "K60.4",
+            "K60.5"
+          ],
+          "description": "Anal, rectal and anorectal fistula (simple and complex)",
+          "codes_listed_in_policy": 27,
+          "policy_pages": [
+            7,
+            8
+          ],
+          "assignment_note": "the policy has one combined diagnosis table; this group is assigned to this indication by ICD-10 family, the PDF does not say which indication it belongs to"
+        },
+        {
+          "code": "K31.6",
+          "match": "prefix",
+          "match_prefixes": [
+            "K31.6"
+          ],
+          "description": "Fistula of stomach and duodenum",
+          "codes_listed_in_policy": 1,
+          "policy_pages": [
+            7
+          ],
+          "assignment_note": "the policy has one combined diagnosis table; this group is assigned to this indication by ICD-10 family, the PDF does not say which indication it belongs to"
+        },
+        {
+          "code": "K63.2",
+          "match": "prefix",
+          "match_prefixes": [
+            "K63.2"
+          ],
+          "description": "Fistula of intestine",
+          "codes_listed_in_policy": 1,
+          "policy_pages": [
+            8
+          ],
+          "assignment_note": "the policy has one combined diagnosis table; this group is assigned to this indication by ICD-10 family, the PDF does not say which indication it belongs to"
+        },
+        {
+          "code": "N82.2-N82.4",
+          "match": "prefix",
+          "match_prefixes": [
+            "N82.2",
+            "N82.3",
+            "N82.4"
+          ],
+          "description": "Female intestinal-genital tract fistulae (vagina to small or large intestine, other)",
+          "codes_listed_in_policy": 3,
+          "policy_pages": [
+            18
+          ],
+          "assignment_note": "the policy has one combined diagnosis table; this group is assigned to this indication by ICD-10 family, the PDF does not say which indication it belongs to"
         }
       ],
       "prescriber_specialties_accepted": null,
@@ -66,7 +139,7 @@
                 "node_type": "criterion",
                 "criterion_id": "cd.pr.in.diagnosis",
                 "criterion_type": "diagnosis",
-                "description": "Diagnosis of moderately to severely active Crohn\u2019s disease",
+                "description": "Diagnosis of moderately to severely active Crohn’s disease",
                 "criticality": "critical",
                 "parameters": {
                   "severity_qualifier": "moderately to severely active"
@@ -75,8 +148,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Therapy",
+                  "page": 1,
+                  "section": "CD Proven Initial",
                   "policy": null
                 }
               },
@@ -89,14 +162,19 @@
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": false,
-                  "contraindication_excuses_trial": false
+                  "contraindication_excuses_trial": false,
+                  "agent_examples": [
+                    "anti-inflammatory drugs",
+                    "corticosteroids",
+                    "oral immunosuppressive agents"
+                  ]
                 },
                 "chart_fact_key": "prior_conventional_therapy_inadequate_response",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Therapy",
+                  "page": 1,
+                  "section": "CD Proven Initial",
                   "policy": null
                 }
               },
@@ -106,13 +184,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for Crohn's Disease",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_cimzia_fda_cd",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "CD"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Therapy",
+                  "page": 1,
+                  "section": "CD Proven Initial",
                   "policy": null
                 }
               },
@@ -125,21 +206,27 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Entyvio",
                     "vedolizumab",
+                    "Omvoh",
                     "mirikizumab-mrkz",
+                    "Rinvoq",
                     "upadacitinib",
+                    "Skyrizi",
                     "risankizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_with_targeted_immunomodulator",
-                "fhir_resource_hint": null,
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Therapy",
+                  "page": 1,
+                  "section": "CD Proven Initial",
                   "policy": null
                 }
               }
@@ -162,13 +249,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Continuation Therapy",
+                  "page": 1,
+                  "section": "CD Proven Continuation",
                   "policy": null
                 }
               },
@@ -178,13 +267,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for Crohn's Disease",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_cimzia_fda_cd",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "CD"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Continuation Therapy",
+                  "page": 1,
+                  "section": "CD Proven Continuation",
                   "policy": null
                 }
               },
@@ -197,21 +289,27 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Entyvio",
                     "vedolizumab",
+                    "Omvoh",
                     "mirikizumab-mrkz",
+                    "Rinvoq",
                     "upadacitinib",
+                    "Skyrizi",
                     "risankizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_with_targeted_immunomodulator",
-                "fhir_resource_hint": null,
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Continuation Therapy",
+                  "page": 1,
+                  "section": "CD Proven Continuation",
                   "policy": null
                 }
               }
@@ -232,7 +330,7 @@
                 "node_type": "criterion",
                 "criterion_id": "cd.mn.in.diagnosis",
                 "criterion_type": "diagnosis",
-                "description": "Diagnosis of moderately to severely active Crohn\u2019s disease",
+                "description": "Diagnosis of moderately to severely active Crohn’s disease",
                 "criticality": "critical",
                 "parameters": {
                   "severity_qualifier": "moderately to severely active"
@@ -241,8 +339,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Therapy",
+                  "page": 1,
+                  "section": "CD Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -260,14 +358,23 @@
                     "parameters": {
                       "min_trial_days": null,
                       "at_max_dose_required": true,
-                      "contraindication_excuses_trial": true
+                      "contraindication_excuses_trial": true,
+                      "adverse_effects_excuse_trial": true,
+                      "min_agents_required": 1,
+                      "agents_any_of": [
+                        "corticosteroids (e.g., prednisone, methylprednisolone, budesonide)",
+                        "6-mercaptopurine (Purinethol)",
+                        "azathioprine (Imuran)",
+                        "methotrexate (Rheumatrex, Trexall)"
+                      ],
+                      "dose_requirement": "up to maximally indicated doses"
                     },
                     "chart_fact_key": "prior_conventional_therapy_failure",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically Necessary Initial Therapy",
+                      "page": 1,
+                      "section": "CD Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -275,15 +382,32 @@
                     "node_type": "criterion",
                     "criterion_id": "cd.mn.in.prior_biologic",
                     "criterion_type": "prior_biologic_exposure",
-                    "description": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of Crohn\u2019s disease",
+                    "description": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of Crohn’s disease",
                     "criticality": "critical",
-                    "parameters": null,
-                    "chart_fact_key": "prior_biologic_therapy",
+                    "parameters": {
+                      "accepted_drugs": [
+                        "adalimumab",
+                        "Entyvio",
+                        "vedolizumab",
+                        "Omvoh",
+                        "mirikizumab-mrkz",
+                        "Rinvoq",
+                        "upadacitinib",
+                        "Skyrizi",
+                        "risankizumab",
+                        "Tremfya",
+                        "guselkumab",
+                        "ustekinumab"
+                      ],
+                      "accepted_drugs_are_examples": true,
+                      "must_be_fda_approved_for_indication": true
+                    },
+                    "chart_fact_key": "prior_systemic_immunomodulator",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically Necessary Initial Therapy",
+                      "page": 2,
+                      "section": "CD Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -293,13 +417,15 @@
                     "criterion_type": "currently_on_drug",
                     "description": "Patient is currently on Cimzia",
                     "criticality": "critical",
-                    "parameters": null,
+                    "parameters": {
+                      "drug": "Cimzia"
+                    },
                     "chart_fact_key": "currently_on_cimzia",
-                    "fhir_resource_hint": "MedicationStatement",
+                    "fhir_resource_hint": "MedicationRequest",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically Necessary Initial Therapy",
+                      "page": 2,
+                      "section": "CD Medically Necessary Initial",
                       "policy": null
                     }
                   }
@@ -311,13 +437,16 @@
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "prescriber_attestation_inability_self_administration",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -327,13 +456,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for Crohn's Disease",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_cimzia_fda_cd",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "CD"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -346,21 +478,27 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Entyvio",
                     "vedolizumab",
+                    "Omvoh",
                     "mirikizumab-mrkz",
+                    "Rinvoq",
                     "upadacitinib",
+                    "Skyrizi",
                     "risankizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_with_targeted_immunomodulator",
-                "fhir_resource_hint": null,
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -375,12 +513,12 @@
                     "gastroenterologist"
                   ]
                 },
-                "chart_fact_key": "prescriber_specialty_gastroenterologist",
+                "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Initial",
                   "policy": null
                 }
               }
@@ -403,13 +541,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -419,13 +559,16 @@
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "prescriber_attestation_inability_self_administration",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -435,13 +578,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for Crohn's Disease",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_cimzia_fda_cd",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "CD"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -454,21 +600,27 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Entyvio",
                     "vedolizumab",
+                    "Omvoh",
                     "mirikizumab-mrkz",
+                    "Rinvoq",
                     "upadacitinib",
+                    "Skyrizi",
                     "risankizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_with_targeted_immunomodulator",
-                "fhir_resource_hint": null,
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Therapy",
+                  "page": 2,
+                  "section": "CD Medically Necessary Continuation",
                   "policy": null
                 }
               }
@@ -481,7 +633,51 @@
       "indication_id": "ra",
       "indication_name": "Rheumatoid Arthritis",
       "coverage_status": "covered",
-      "icd10_codes": [],
+      "icd10_codes": [
+        {
+          "code": "M05.00-M05.A",
+          "match": "prefix",
+          "match_prefixes": [
+            "M05"
+          ],
+          "description": "Rheumatoid arthritis with rheumatoid factor: Felty's syndrome, rheumatoid lung disease, vasculitis, heart disease, myopathy, polyneuropathy, other, unspecified; plus M05.A (abnormal rheumatoid factor / anti-CCP)",
+          "codes_listed_in_policy": 209,
+          "policy_pages": [
+            8,
+            13
+          ]
+        },
+        {
+          "code": "M06.00-M06.4",
+          "match": "prefix",
+          "match_prefixes": [
+            "M06.0",
+            "M06.1",
+            "M06.2",
+            "M06.3",
+            "M06.4"
+          ],
+          "description": "Rheumatoid arthritis without rheumatoid factor; adult-onset Still's disease; rheumatoid bursitis; rheumatoid nodule; inflammatory polyarthropathy",
+          "codes_listed_in_policy": 74,
+          "policy_pages": [
+            13,
+            14
+          ]
+        },
+        {
+          "code": "M06.80-M06.9",
+          "match": "prefix",
+          "match_prefixes": [
+            "M06.8",
+            "M06.9"
+          ],
+          "description": "Other specified rheumatoid arthritis; rheumatoid arthritis, unspecified",
+          "codes_listed_in_policy": 25,
+          "policy_pages": [
+            15
+          ]
+        }
+      ],
       "prescriber_specialties_accepted": null,
       "criteria_sets": [
         {
@@ -507,8 +703,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 2,
+                  "section": "RA Proven Initial",
                   "policy": null
                 }
               },
@@ -518,13 +714,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "RA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": null,
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 2,
+                  "section": "RA Proven Initial",
                   "policy": null
                 }
               },
@@ -551,14 +750,15 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "concurrent_immunomodulators",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 2,
+                  "section": "RA Proven Initial",
                   "policy": null
                 }
               }
@@ -581,13 +781,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 2,
+                  "section": "RA Proven Continuation",
                   "policy": null
                 }
               },
@@ -597,13 +799,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "RA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": null,
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 2,
+                  "section": "RA Proven Continuation",
                   "policy": null
                 }
               },
@@ -630,14 +835,15 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "concurrent_immunomodulators",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 2,
+                  "section": "RA Proven Continuation",
                   "policy": null
                 }
               }
@@ -667,8 +873,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 2,
+                  "section": "RA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -681,19 +887,29 @@
                     "node_type": "criterion",
                     "criterion_id": "ra.mn.init.step_dmard",
                     "criterion_type": "step_therapy",
-                    "description": "History of failure intolerance to a 3 month trial of one non-biologic disease modifying anti-rheumatic drug (DMARD)",
+                    "description": "History of failure intolerance to a 3 month trial of one non-biologic disease modifying anti-rheumatic drug (DMARD) (e.g., methotrexate, leflunomide, sulfasalazine, hydroxychloroquine) at maximally indicated doses, unless contraindicated or clinically significant adverse effects are experienced",
                     "criticality": "critical",
                     "parameters": {
                       "min_trial_days": 90,
+                      "min_trial_months": 3,
                       "at_max_dose_required": true,
-                      "contraindication_excuses_trial": true
+                      "contraindication_excuses_trial": true,
+                      "intolerance_qualifies": true,
+                      "min_agents_required": 1,
+                      "agent_class": "non-biologic DMARD",
+                      "agent_examples": [
+                        "methotrexate",
+                        "leflunomide",
+                        "sulfasalazine",
+                        "hydroxychloroquine"
+                      ]
                     },
                     "chart_fact_key": "prior_dmard_trial",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically necessary initial therapy",
+                      "page": 2,
+                      "section": "RA Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -703,13 +919,32 @@
                     "criterion_type": "prior_biologic_exposure",
                     "description": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of rheumatoid arthritis",
                     "criticality": "critical",
-                    "parameters": null,
-                    "chart_fact_key": "prior_biologic_ra",
+                    "parameters": {
+                      "accepted_drugs": [
+                        "adalimumab",
+                        "Enbrel",
+                        "etanercept",
+                        "Olumiant",
+                        "baricitinib",
+                        "Orencia",
+                        "abatacept",
+                        "Rinvoq",
+                        "upadacitinib",
+                        "Simponi",
+                        "golimumab",
+                        "Xeljanz",
+                        "Xeljanz XR",
+                        "tofacitinib"
+                      ],
+                      "accepted_drugs_are_examples": true,
+                      "must_be_fda_approved_for_indication": true
+                    },
+                    "chart_fact_key": "prior_systemic_immunomodulator",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically necessary initial therapy",
+                      "page": 2,
+                      "section": "RA Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -719,13 +954,15 @@
                     "criterion_type": "currently_on_drug",
                     "description": "Patient is currently on Cimzia",
                     "criticality": "critical",
-                    "parameters": null,
+                    "parameters": {
+                      "drug": "Cimzia"
+                    },
                     "chart_fact_key": "currently_on_cimzia",
-                    "fhir_resource_hint": "MedicationStatement",
+                    "fhir_resource_hint": "MedicationRequest",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically necessary initial therapy",
+                      "page": 2,
+                      "section": "RA Medically Necessary Initial",
                       "policy": null
                     }
                   }
@@ -735,15 +972,18 @@
                 "node_type": "criterion",
                 "criterion_id": "ra.mn.init.attestation",
                 "criterion_type": "attestation",
-                "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration",
+                "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "prescriber_attestation_unable_self_administer",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 2,
+                  "section": "RA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -753,13 +993,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "RA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": null,
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -786,14 +1029,15 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "concurrent_immunomodulators",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -812,8 +1056,8 @@
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Initial",
                   "policy": null
                 }
               }
@@ -836,13 +1080,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -850,15 +1096,18 @@
                 "node_type": "criterion",
                 "criterion_id": "ra.mn.continuation.attestation",
                 "criterion_type": "attestation",
-                "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration",
+                "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "prescriber_attestation_unable_self_administer",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -868,13 +1117,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "RA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
-                "fhir_resource_hint": null,
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -901,14 +1153,15 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "concurrent_immunomodulators",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 3,
+                  "section": "RA Medically Necessary Continuation",
                   "policy": null
                 }
               }
@@ -921,7 +1174,20 @@
       "indication_id": "psa",
       "indication_name": "Psoriatic Arthritis",
       "coverage_status": "covered",
-      "icd10_codes": [],
+      "icd10_codes": [
+        {
+          "code": "L40.50-L40.59",
+          "match": "prefix",
+          "match_prefixes": [
+            "L40.5"
+          ],
+          "description": "Arthropathic psoriasis / psoriatic arthropathy (unspecified, distal interphalangeal, arthritis mutilans, spondylitis, juvenile, other)",
+          "codes_listed_in_policy": 6,
+          "policy_pages": [
+            8
+          ]
+        }
+      ],
       "prescriber_specialties_accepted": null,
       "criteria_sets": [
         {
@@ -947,8 +1213,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Proven Initial",
                   "policy": null
                 }
               },
@@ -958,13 +1224,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PsA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Proven Initial",
                   "policy": null
                 }
               },
@@ -998,17 +1267,19 @@
                     "Tremfya",
                     "guselkumab",
                     "Xeljanz",
+                    "Xeljanz XR",
                     "tofacitinib",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_psa",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Proven Initial",
                   "policy": null
                 }
               }
@@ -1031,13 +1302,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Continuation Criteria",
+                  "page": 3,
+                  "section": "PsA Proven Continuation",
                   "policy": null
                 }
               },
@@ -1047,13 +1320,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PsA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Continuation Criteria",
+                  "page": 3,
+                  "section": "PsA Proven Continuation",
                   "policy": null
                 }
               },
@@ -1061,7 +1337,7 @@
                 "node_type": "criterion",
                 "criterion_id": "psa.prov.cont.combination_exclusion",
                 "criterion_type": "combination_exclusion",
-                "description": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator for treatment of the same indication",
+                "description": "Patient is not receiving Cimzia in combination with a targeted immunomodulator for treatment of the same indication",
                 "criticality": "critical",
                 "parameters": {
                   "excluded_drugs": [
@@ -1087,17 +1363,19 @@
                     "Tremfya",
                     "guselkumab",
                     "Xeljanz",
+                    "Xeljanz XR",
                     "tofacitinib",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_psa",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven Continuation Criteria",
+                  "page": 3,
+                  "section": "PsA Proven Continuation",
                   "policy": null
                 }
               }
@@ -1127,8 +1405,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1145,15 +1423,20 @@
                     "criticality": "critical",
                     "parameters": {
                       "min_trial_days": 90,
+                      "min_trial_months": 3,
                       "at_max_dose_required": true,
-                      "contraindication_excuses_trial": true
+                      "contraindication_excuses_trial": true,
+                      "adverse_effects_excuse_trial": true,
+                      "required_agents": [
+                        "methotrexate"
+                      ]
                     },
                     "chart_fact_key": "prior_mtx_trial",
-                    "fhir_resource_hint": "MedicationRequest",
+                    "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically Necessary Initial Criteria",
+                      "page": 3,
+                      "section": "PsA Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -1187,16 +1470,19 @@
                         "Tremfya",
                         "guselkumab",
                         "Xeljanz",
+                        "Xeljanz XR",
                         "tofacitinib",
                         "ustekinumab"
-                      ]
+                      ],
+                      "accepted_drugs_are_examples": true,
+                      "must_be_fda_approved_for_indication": true
                     },
-                    "chart_fact_key": "prior_biologic_exposure_psa",
-                    "fhir_resource_hint": "MedicationRequest",
+                    "chart_fact_key": "prior_systemic_immunomodulator",
+                    "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically Necessary Initial Criteria",
+                      "page": 3,
+                      "section": "PsA Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -1206,13 +1492,15 @@
                     "criterion_type": "currently_on_drug",
                     "description": "Patient is currently on Cimzia",
                     "criticality": "critical",
-                    "parameters": null,
+                    "parameters": {
+                      "drug": "Cimzia"
+                    },
                     "chart_fact_key": "currently_on_cimzia",
-                    "fhir_resource_hint": "MedicationStatement",
+                    "fhir_resource_hint": "MedicationRequest",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Medically Necessary Initial Criteria",
+                      "page": 3,
+                      "section": "PsA Medically Necessary Initial",
                       "policy": null
                     }
                   }
@@ -1223,14 +1511,17 @@
                 "criterion_id": "psa.mn.init.attestation_admin",
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
-                "criticality": "supporting",
-                "parameters": null,
-                "chart_fact_key": "attestation_unable_self_admin",
+                "criticality": "critical",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1240,13 +1531,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PsA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1280,17 +1574,19 @@
                     "Tremfya",
                     "guselkumab",
                     "Xeljanz",
+                    "Xeljanz XR",
                     "tofacitinib",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_psa",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1298,20 +1594,20 @@
                 "node_type": "criterion",
                 "criterion_id": "psa.mn.init.prescriber_specialty",
                 "criterion_type": "prescriber_specialty",
-                "description": "Prescribed by or in consultation with a Rheumatologist or Dermatologist",
+                "description": "Prescribed by or in consultation with one of the following: rheumatologist; dermatologist",
                 "criticality": "critical",
                 "parameters": {
                   "accepted_specialties": [
-                    "Rheumatologist",
-                    "Dermatologist"
+                    "rheumatologist",
+                    "dermatologist"
                   ]
                 },
-                "chart_fact_key": "prescriber_specialty_rheu_derm",
+                "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Initial Criteria",
+                  "page": 3,
+                  "section": "PsA Medically Necessary Initial",
                   "policy": null
                 }
               }
@@ -1334,13 +1630,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Criteria",
+                  "page": 4,
+                  "section": "PsA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -1349,14 +1647,17 @@
                 "criterion_id": "psa.mn.cont.attestation_admin",
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
-                "criticality": "supporting",
-                "parameters": null,
-                "chart_fact_key": "attestation_unable_self_admin",
+                "criticality": "critical",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Criteria",
+                  "page": 4,
+                  "section": "PsA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -1366,13 +1667,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label",
-                "fhir_resource_hint": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PsA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Criteria",
+                  "page": 4,
+                  "section": "PsA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -1406,17 +1710,19 @@
                     "Tremfya",
                     "guselkumab",
                     "Xeljanz",
+                    "Xeljanz XR",
                     "tofacitinib",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_psa",
-                "fhir_resource_hint": "MedicationStatement",
+                "chart_fact_key": "no_combination_immunomodulators",
+                "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically Necessary Continuation Criteria",
+                  "page": 4,
+                  "section": "PsA Medically Necessary Continuation",
                   "policy": null
                 }
               }
@@ -1429,7 +1735,68 @@
       "indication_id": "as_nraxspa",
       "indication_name": "Ankylosing Spondylitis and Non-Radiographic Axial Spondyloarthritis",
       "coverage_status": "covered",
-      "icd10_codes": [],
+      "icd10_codes": [
+        {
+          "code": "M45.0-M45.9",
+          "match": "prefix",
+          "match_prefixes": [
+            "M45.0",
+            "M45.1",
+            "M45.2",
+            "M45.3",
+            "M45.4",
+            "M45.5",
+            "M45.6",
+            "M45.7",
+            "M45.8",
+            "M45.9"
+          ],
+          "description": "Ankylosing spondylitis, by spinal region",
+          "codes_listed_in_policy": 10,
+          "policy_pages": [
+            17,
+            18
+          ]
+        },
+        {
+          "code": "M45.A0-M45.AB",
+          "match": "prefix",
+          "match_prefixes": [
+            "M45.A"
+          ],
+          "description": "Non-radiographic axial spondyloarthritis, by spinal region",
+          "codes_listed_in_policy": 10,
+          "policy_pages": [
+            18
+          ]
+        },
+        {
+          "code": "M46.80-M46.89",
+          "match": "prefix",
+          "match_prefixes": [
+            "M46.8"
+          ],
+          "description": "Other specified inflammatory spondylopathies, by spinal region",
+          "codes_listed_in_policy": 10,
+          "policy_pages": [
+            18
+          ],
+          "assignment_note": "the policy has one combined diagnosis table; this group is assigned to this indication by ICD-10 family, the PDF does not say which indication it belongs to"
+        },
+        {
+          "code": "M48.8X1-M48.8X9",
+          "match": "prefix",
+          "match_prefixes": [
+            "M48.8"
+          ],
+          "description": "Other specified spondylopathies, by spinal region",
+          "codes_listed_in_policy": 9,
+          "policy_pages": [
+            18
+          ],
+          "assignment_note": "the policy has one combined diagnosis table; this group is assigned to this indication by ICD-10 family, the PDF does not say which indication it belongs to"
+        }
+      ],
       "prescriber_specialties_accepted": null,
       "criteria_sets": [
         {
@@ -1455,8 +1822,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Proven Initial",
                   "policy": null
                 }
               },
@@ -1466,13 +1833,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "AS/nr-axSpA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Proven Initial",
                   "policy": null
                 }
               },
@@ -1485,24 +1855,34 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
-                    "Bimzelx (bimekizumab-bkzx)",
-                    "Cosentyx (secukinumab)",
-                    "Enbrel (etanercept)",
-                    "Olumiant (baricitinib)",
-                    "Orencia (abatacept)",
-                    "Simponi (golimumab)",
-                    "Rinvoq (upadacitinib)",
-                    "Taltz (ixekizumab)",
-                    "Xeljanz (tofacitinib)"
+                    "Bimzelx",
+                    "bimekizumab-bkzx",
+                    "Cosentyx",
+                    "secukinumab",
+                    "Enbrel",
+                    "etanercept",
+                    "Olumiant",
+                    "baricitinib",
+                    "Orencia",
+                    "abatacept",
+                    "Simponi",
+                    "golimumab",
+                    "Rinvoq",
+                    "upadacitinib",
+                    "Taltz",
+                    "ixekizumab",
+                    "Xeljanz",
+                    "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_same_indication",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Proven Initial",
                   "policy": null
                 }
               }
@@ -1525,13 +1905,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation of therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Proven Continuation",
                   "policy": null
                 }
               },
@@ -1541,13 +1923,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "AS/nr-axSpA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation of therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Proven Continuation",
                   "policy": null
                 }
               },
@@ -1560,24 +1945,34 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
-                    "Bimzelx (bimekizumab-bkzx)",
-                    "Cosentyx (secukinumab)",
-                    "Enbrel (etanercept)",
-                    "Olumiant (baricitinib)",
-                    "Orencia (abatacept)",
-                    "Simponi (golimumab)",
-                    "Rinvoq (upadacitinib)",
-                    "Taltz (ixekizumab)",
-                    "Xeljanz (tofacitinib)"
+                    "Bimzelx",
+                    "bimekizumab-bkzx",
+                    "Cosentyx",
+                    "secukinumab",
+                    "Enbrel",
+                    "etanercept",
+                    "Olumiant",
+                    "baricitinib",
+                    "Orencia",
+                    "abatacept",
+                    "Simponi",
+                    "golimumab",
+                    "Rinvoq",
+                    "upadacitinib",
+                    "Taltz",
+                    "ixekizumab",
+                    "Xeljanz",
+                    "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_same_indication",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation of therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Proven Continuation",
                   "policy": null
                 }
               }
@@ -1607,8 +2002,8 @@
                 "fhir_resource_hint": "Condition",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1625,15 +2020,24 @@
                     "criticality": "critical",
                     "parameters": {
                       "min_trial_days": 28,
+                      "min_trial_weeks": 4,
                       "at_max_dose_required": true,
-                      "contraindication_excuses_trial": true
+                      "contraindication_excuses_trial": true,
+                      "adverse_effects_excuse_trial": true,
+                      "min_agents_required": 2,
+                      "agent_class": "NSAIDs",
+                      "agent_examples": [
+                        "ibuprofen",
+                        "naproxen"
+                      ],
+                      "each_agent_min_weeks": 4
                     },
                     "chart_fact_key": "prior_nsaid_trial",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "MN initial therapy",
+                      "page": 4,
+                      "section": "AS/nr-axSpA Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -1643,13 +2047,37 @@
                     "criterion_type": "prior_biologic_exposure",
                     "description": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of ankylosing spondylitis or nr-axSpA",
                     "criticality": "critical",
-                    "parameters": null,
-                    "chart_fact_key": "prior_immunomodulator_exposure",
+                    "parameters": {
+                      "accepted_drugs": [
+                        "adalimumab",
+                        "Bimzelx",
+                        "bimekizumab-bkzx",
+                        "Cosentyx",
+                        "secukinumab",
+                        "Enbrel",
+                        "etanercept",
+                        "Olumiant",
+                        "baricitinib",
+                        "Orencia",
+                        "abatacept",
+                        "Simponi",
+                        "golimumab",
+                        "Rinvoq",
+                        "upadacitinib",
+                        "Taltz",
+                        "ixekizumab",
+                        "Xeljanz",
+                        "tofacitinib"
+                      ],
+                      "accepted_drugs_are_examples": true,
+                      "must_be_fda_approved_for_indication": true
+                    },
+                    "chart_fact_key": "prior_systemic_immunomodulator",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "MN initial therapy",
+                      "page": 4,
+                      "section": "AS/nr-axSpA Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -1659,13 +2087,15 @@
                     "criterion_type": "currently_on_drug",
                     "description": "Patient is currently on Cimzia",
                     "criticality": "critical",
-                    "parameters": null,
+                    "parameters": {
+                      "drug": "Cimzia"
+                    },
                     "chart_fact_key": "currently_on_cimzia",
-                    "fhir_resource_hint": "MedicationStatement",
+                    "fhir_resource_hint": "MedicationRequest",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "MN initial therapy",
+                      "page": 4,
+                      "section": "AS/nr-axSpA Medically Necessary Initial",
                       "policy": null
                     }
                   }
@@ -1676,14 +2106,17 @@
                 "criterion_id": "as_nraxspa.mn.init.attestation",
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
-                "criticality": "supporting",
-                "parameters": null,
-                "chart_fact_key": "self_admin_ability_attestation",
+                "criticality": "critical",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1693,13 +2126,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "AS/nr-axSpA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1712,24 +2148,34 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
-                    "Bimzelx (bimekizumab-bkzx)",
-                    "Cosentyx (secukinumab)",
-                    "Enbrel (etanercept)",
-                    "Olumiant (baricitinib)",
-                    "Orencia (abatacept)",
-                    "Simponi (golimumab)",
-                    "Rinvoq (upadacitinib)",
-                    "Taltz (ixekizumab)",
-                    "Xeljanz (tofacitinib)"
+                    "Bimzelx",
+                    "bimekizumab-bkzx",
+                    "Cosentyx",
+                    "secukinumab",
+                    "Enbrel",
+                    "etanercept",
+                    "Olumiant",
+                    "baricitinib",
+                    "Orencia",
+                    "abatacept",
+                    "Simponi",
+                    "golimumab",
+                    "Rinvoq",
+                    "upadacitinib",
+                    "Taltz",
+                    "ixekizumab",
+                    "Xeljanz",
+                    "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_same_indication",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -1744,12 +2190,12 @@
                     "rheumatologist"
                   ]
                 },
-                "chart_fact_key": "prescriber_specialty_rheumatologist",
+                "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN initial therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Initial",
                   "policy": null
                 }
               }
@@ -1772,13 +2218,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN continuation of therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -1787,14 +2235,17 @@
                 "criterion_id": "as_nraxspa.mn.continuation.attestation",
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
-                "criticality": "supporting",
-                "parameters": null,
-                "chart_fact_key": "self_admin_ability_attestation",
+                "criticality": "critical",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN continuation of therapy",
+                  "page": 4,
+                  "section": "AS/nr-axSpA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -1804,13 +2255,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "AS/nr-axSpA"
+                },
                 "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN continuation of therapy",
+                  "page": 5,
+                  "section": "AS/nr-axSpA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -1823,24 +2277,34 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
-                    "Bimzelx (bimekizumab-bkzx)",
-                    "Cosentyx (secukinumab)",
-                    "Enbrel (etanercept)",
-                    "Olumiant (baricitinib)",
-                    "Orencia (abatacept)",
-                    "Simponi (golimumab)",
-                    "Rinvoq (upadacitinib)",
-                    "Taltz (ixekizumab)",
-                    "Xeljanz (tofacitinib)"
+                    "Bimzelx",
+                    "bimekizumab-bkzx",
+                    "Cosentyx",
+                    "secukinumab",
+                    "Enbrel",
+                    "etanercept",
+                    "Olumiant",
+                    "baricitinib",
+                    "Orencia",
+                    "abatacept",
+                    "Simponi",
+                    "golimumab",
+                    "Rinvoq",
+                    "upadacitinib",
+                    "Taltz",
+                    "ixekizumab",
+                    "Xeljanz",
+                    "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_same_indication",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "MN continuation of therapy",
+                  "page": 5,
+                  "section": "AS/nr-axSpA Medically Necessary Continuation",
                   "policy": null
                 }
               }
@@ -1853,7 +2317,20 @@
       "indication_id": "plaque_ps",
       "indication_name": "Plaque Psoriasis",
       "coverage_status": "covered",
-      "icd10_codes": [],
+      "icd10_codes": [
+        {
+          "code": "L40.0",
+          "match": "prefix",
+          "match_prefixes": [
+            "L40.0"
+          ],
+          "description": "Psoriasis vulgaris",
+          "codes_listed_in_policy": 1,
+          "policy_pages": [
+            8
+          ]
+        }
+      ],
       "prescriber_specialties_accepted": null,
       "criteria_sets": [
         {
@@ -1877,12 +2354,10 @@
                 },
                 "chart_fact_key": "diagnosis_ps_moderate_severe",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "diagnosis note from prescriber"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Proven Initial",
                   "policy": null
                 }
               },
@@ -1892,15 +2367,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_per_fda_ps",
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PS"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "prescription records"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Proven Initial",
                   "policy": null
                 }
               },
@@ -1913,28 +2389,37 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Bimzelx",
                     "bimekizumab-bkzx",
+                    "Cosentyx",
                     "secukinumab",
+                    "Enbrel",
                     "etanercept",
+                    "Ilumya",
                     "tildrakizumab",
+                    "Otezla",
                     "apremilast",
+                    "Skyrizi",
                     "risankizumab",
+                    "Siliq",
                     "brodalumab",
+                    "Sotyktu",
                     "deucravacitinib",
+                    "Taltz",
                     "ixekizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "patient medication list"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Proven Initial",
                   "policy": null
                 }
               }
@@ -1957,15 +2442,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "clinical progress note"
-                ],
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Proven Continuation",
                   "policy": null
                 }
               },
@@ -1975,15 +2460,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_per_fda_ps",
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PS"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "prescription records"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Proven Continuation",
                   "policy": null
                 }
               },
@@ -1996,28 +2482,37 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Bimzelx",
                     "bimekizumab-bkzx",
+                    "Cosentyx",
                     "secukinumab",
+                    "Enbrel",
                     "etanercept",
+                    "Ilumya",
                     "tildrakizumab",
+                    "Otezla",
                     "apremilast",
+                    "Skyrizi",
                     "risankizumab",
+                    "Siliq",
                     "brodalumab",
+                    "Sotyktu",
                     "deucravacitinib",
+                    "Taltz",
                     "ixekizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "patient medication list"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Proven Continuation",
                   "policy": null
                 }
               }
@@ -2045,12 +2540,10 @@
                 },
                 "chart_fact_key": "diagnosis_ps_moderate_severe",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "diagnosis note from prescriber"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2070,15 +2563,21 @@
                         "criterion_type": "screening_or_lab",
                         "description": "Greater than or equal to 3% body surface area involvement, palmoplantar, facial, genital involvement, or severe scalp psoriasis",
                         "criticality": "critical",
-                        "parameters": null,
+                        "parameters": {
+                          "min_bsa_percent": 3,
+                          "or_involvement_any_of": [
+                            "palmoplantar",
+                            "facial",
+                            "genital",
+                            "severe scalp psoriasis"
+                          ]
+                        },
                         "chart_fact_key": "bsa_ps_severity",
                         "fhir_resource_hint": "Observation",
-                        "documentation_examples": [
-                          "BSA calculation"
-                        ],
+                        "documentation_examples": [],
                         "source": {
-                          "page": null,
-                          "section": "Plaque Psoriasis",
+                          "page": 5,
+                          "section": "PS Medically Necessary Initial",
                           "policy": null
                         }
                       },
@@ -2091,21 +2590,21 @@
                             "node_type": "criterion",
                             "criterion_id": "plaque_ps.medical.init.topical_corticosteroids_failure",
                             "criterion_type": "step_therapy",
-                            "description": "Failure to corticosteroids (e.g., betamethasone, clobetasol, desonide), unless contraindicated or clinically significant adverse effects experienced",
+                            "description": "Failure to corticosteroids (e.g., betamethasone, clobetasol, desonide), unless contraindicated or clinically significant adverse effects are experienced",
                             "criticality": "critical",
                             "parameters": {
                               "min_trial_days": null,
                               "at_max_dose_required": false,
-                              "contraindication_excuses_trial": true
+                              "contraindication_excuses_trial": true,
+                              "adverse_effects_excuse_trial": true,
+                              "therapy_class": "topical"
                             },
                             "chart_fact_key": "topical_corticosteroids_failure",
                             "fhir_resource_hint": "MedicationStatement",
-                            "documentation_examples": [
-                              "medical history records"
-                            ],
+                            "documentation_examples": [],
                             "source": {
-                              "page": null,
-                              "section": "Plaque Psoriasis",
+                              "page": 5,
+                              "section": "PS Medically Necessary Initial",
                               "policy": null
                             }
                           },
@@ -2113,21 +2612,21 @@
                             "node_type": "criterion",
                             "criterion_id": "plaque_ps.medical.init.vitamin_d_analogs_failure",
                             "criterion_type": "step_therapy",
-                            "description": "Failure to vitamin D analogs (e.g., calcitriol, calcipotriene), unless contraindicated or clinically significant adverse effects experienced",
+                            "description": "Failure to vitamin D analogs (e.g., calcitriol, calcipotriene), unless contraindicated or clinically significant adverse effects are experienced",
                             "criticality": "critical",
                             "parameters": {
                               "min_trial_days": null,
                               "at_max_dose_required": false,
-                              "contraindication_excuses_trial": true
+                              "contraindication_excuses_trial": true,
+                              "adverse_effects_excuse_trial": true,
+                              "therapy_class": "topical"
                             },
                             "chart_fact_key": "vitamin_d_analogs_failure",
                             "fhir_resource_hint": "MedicationStatement",
-                            "documentation_examples": [
-                              "medical history records"
-                            ],
+                            "documentation_examples": [],
                             "source": {
-                              "page": null,
-                              "section": "Plaque Psoriasis",
+                              "page": 5,
+                              "section": "PS Medically Necessary Initial",
                               "policy": null
                             }
                           },
@@ -2135,21 +2634,21 @@
                             "node_type": "criterion",
                             "criterion_id": "plaque_ps.medical.init.tazarotene_failure",
                             "criterion_type": "step_therapy",
-                            "description": "Failure to tazarotene, unless contraindicated or clinically significant adverse effects experienced",
+                            "description": "Failure to tazarotene, unless contraindicated or clinically significant adverse effects are experienced",
                             "criticality": "critical",
                             "parameters": {
                               "min_trial_days": null,
                               "at_max_dose_required": false,
-                              "contraindication_excuses_trial": true
+                              "contraindication_excuses_trial": true,
+                              "adverse_effects_excuse_trial": true,
+                              "therapy_class": "topical"
                             },
                             "chart_fact_key": "tazarotene_failure",
                             "fhir_resource_hint": "MedicationStatement",
-                            "documentation_examples": [
-                              "medical history records"
-                            ],
+                            "documentation_examples": [],
                             "source": {
-                              "page": null,
-                              "section": "Plaque Psoriasis",
+                              "page": 5,
+                              "section": "PS Medically Necessary Initial",
                               "policy": null
                             }
                           },
@@ -2157,21 +2656,21 @@
                             "node_type": "criterion",
                             "criterion_id": "plaque_ps.medical.init.calcineurin_inhibitors_failure",
                             "criterion_type": "step_therapy",
-                            "description": "Failure to calcineurin inhibitors (e.g., tacrolimus, pimecrolimus), unless contraindicated or clinically significant adverse effects experienced",
+                            "description": "Failure to calcineurin inhibitors (e.g., tacrolimus, pimecrolimus), unless contraindicated or clinically significant adverse effects are experienced",
                             "criticality": "critical",
                             "parameters": {
                               "min_trial_days": null,
                               "at_max_dose_required": false,
-                              "contraindication_excuses_trial": true
+                              "contraindication_excuses_trial": true,
+                              "adverse_effects_excuse_trial": true,
+                              "therapy_class": "topical"
                             },
                             "chart_fact_key": "calcineurin_inhibitors_failure",
                             "fhir_resource_hint": "MedicationStatement",
-                            "documentation_examples": [
-                              "medical history records"
-                            ],
+                            "documentation_examples": [],
                             "source": {
-                              "page": null,
-                              "section": "Plaque Psoriasis",
+                              "page": 5,
+                              "section": "PS Medically Necessary Initial",
                               "policy": null
                             }
                           },
@@ -2179,21 +2678,21 @@
                             "node_type": "criterion",
                             "criterion_id": "plaque_ps.medical.init.anthralin_failure",
                             "criterion_type": "step_therapy",
-                            "description": "Failure to anthralin, unless contraindicated or clinically significant adverse effects experienced",
+                            "description": "Failure to anthralin, unless contraindicated or clinically significant adverse effects are experienced",
                             "criticality": "critical",
                             "parameters": {
                               "min_trial_days": null,
                               "at_max_dose_required": false,
-                              "contraindication_excuses_trial": true
+                              "contraindication_excuses_trial": true,
+                              "adverse_effects_excuse_trial": true,
+                              "therapy_class": "topical"
                             },
                             "chart_fact_key": "anthralin_failure",
                             "fhir_resource_hint": "MedicationStatement",
-                            "documentation_examples": [
-                              "medical history records"
-                            ],
+                            "documentation_examples": [],
                             "source": {
-                              "page": null,
-                              "section": "Plaque Psoriasis",
+                              "page": 5,
+                              "section": "PS Medically Necessary Initial",
                               "policy": null
                             }
                           },
@@ -2201,21 +2700,21 @@
                             "node_type": "criterion",
                             "criterion_id": "plaque_ps.medical.init.coal_tar_failure",
                             "criterion_type": "step_therapy",
-                            "description": "Failure to coal tar, unless contraindicated or clinically significant adverse effects experienced",
+                            "description": "Failure to coal tar, unless contraindicated or clinically significant adverse effects are experienced",
                             "criticality": "critical",
                             "parameters": {
                               "min_trial_days": null,
                               "at_max_dose_required": false,
-                              "contraindication_excuses_trial": true
+                              "contraindication_excuses_trial": true,
+                              "adverse_effects_excuse_trial": true,
+                              "therapy_class": "topical"
                             },
                             "chart_fact_key": "coal_tar_failure",
                             "fhir_resource_hint": "MedicationStatement",
-                            "documentation_examples": [
-                              "medical history records"
-                            ],
+                            "documentation_examples": [],
                             "source": {
-                              "page": null,
-                              "section": "Plaque Psoriasis",
+                              "page": 5,
+                              "section": "PS Medically Necessary Initial",
                               "policy": null
                             }
                           }
@@ -2225,21 +2724,24 @@
                         "node_type": "criterion",
                         "criterion_id": "plaque_ps.medical.init.methotrexate_step_therapy",
                         "criterion_type": "step_therapy",
-                        "description": "History of failure to a 3-month trial of methotrexate at the maximally indicated dose, unless contraindicated or clinically significant adverse effects experienced",
+                        "description": "History of failure to a 3-month trial of methotrexate at the maximally indicated dose, unless contraindicated or clinically significant adverse effects are experienced",
                         "criticality": "critical",
                         "parameters": {
                           "min_trial_days": 90,
+                          "min_trial_months": 3,
                           "at_max_dose_required": true,
-                          "contraindication_excuses_trial": true
+                          "contraindication_excuses_trial": true,
+                          "adverse_effects_excuse_trial": true,
+                          "required_agents": [
+                            "methotrexate"
+                          ]
                         },
                         "chart_fact_key": "methotrexate_step_therapy",
                         "fhir_resource_hint": "MedicationStatement",
-                        "documentation_examples": [
-                          "treatment records"
-                        ],
+                        "documentation_examples": [],
                         "source": {
-                          "page": null,
-                          "section": "Plaque Psoriasis",
+                          "page": 5,
+                          "section": "PS Medically Necessary Initial",
                           "policy": null
                         }
                       }
@@ -2251,15 +2753,40 @@
                     "criterion_type": "prior_biologic_exposure",
                     "description": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of plaque psoriasis",
                     "criticality": "critical",
-                    "parameters": null,
-                    "chart_fact_key": "prior_immunomodulator_treatment",
+                    "parameters": {
+                      "accepted_drugs": [
+                        "adalimumab",
+                        "Bimzelx",
+                        "bimekizumab-bkzx",
+                        "Cosentyx",
+                        "secukinumab",
+                        "Enbrel",
+                        "etanercept",
+                        "Ilumya",
+                        "tildrakizumab",
+                        "Otezla",
+                        "apremilast",
+                        "Skyrizi",
+                        "risankizumab",
+                        "Siliq",
+                        "brodalumab",
+                        "Sotyktu",
+                        "deucravacitinib",
+                        "Taltz",
+                        "ixekizumab",
+                        "Tremfya",
+                        "guselkumab",
+                        "ustekinumab"
+                      ],
+                      "accepted_drugs_are_examples": true,
+                      "must_be_fda_approved_for_indication": true
+                    },
+                    "chart_fact_key": "prior_systemic_immunomodulator",
                     "fhir_resource_hint": "MedicationStatement",
-                    "documentation_examples": [
-                      "previous treatment records"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Plaque Psoriasis",
+                      "page": 5,
+                      "section": "PS Medically Necessary Initial",
                       "policy": null
                     }
                   },
@@ -2269,15 +2796,15 @@
                     "criterion_type": "currently_on_drug",
                     "description": "Patient is currently on Cimzia",
                     "criticality": "critical",
-                    "parameters": null,
+                    "parameters": {
+                      "drug": "Cimzia"
+                    },
                     "chart_fact_key": "currently_on_cimzia",
-                    "fhir_resource_hint": "MedicationStatement",
-                    "documentation_examples": [
-                      "current prescription records"
-                    ],
+                    "fhir_resource_hint": "MedicationRequest",
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
-                      "section": "Plaque Psoriasis",
+                      "page": 5,
+                      "section": "PS Medically Necessary Initial",
                       "policy": null
                     }
                   }
@@ -2288,16 +2815,17 @@
                 "criterion_id": "plaque_ps.medical.init.prescriber_attestation",
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
-                "criticality": "supporting",
-                "parameters": null,
-                "chart_fact_key": "prescriber_attestation",
-                "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "attestation from prescriber"
-                ],
+                "criticality": "critical",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2307,15 +2835,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_per_fda_ps",
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PS"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "prescription records"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2328,28 +2857,37 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Bimzelx",
                     "bimekizumab-bkzx",
+                    "Cosentyx",
                     "secukinumab",
+                    "Enbrel",
                     "etanercept",
+                    "Ilumya",
                     "tildrakizumab",
+                    "Otezla",
                     "apremilast",
+                    "Skyrizi",
                     "risankizumab",
+                    "Siliq",
                     "brodalumab",
+                    "Sotyktu",
                     "deucravacitinib",
+                    "Taltz",
                     "ixekizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "patient medication list"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2366,12 +2904,10 @@
                 },
                 "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "prescriber records"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 5,
+                  "section": "PS Medically Necessary Initial",
                   "policy": null
                 }
               }
@@ -2394,15 +2930,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "clinical progress note"
-                ],
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 6,
+                  "section": "PS Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2411,16 +2947,17 @@
                 "criterion_id": "plaque_ps.medical.continuation.prescriber_attestation",
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
-                "criticality": "supporting",
-                "parameters": null,
-                "chart_fact_key": "prescriber_attestation",
-                "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "attestation from prescriber"
-                ],
+                "criticality": "critical",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 6,
+                  "section": "PS Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2430,15 +2967,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_per_fda_ps",
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "PS"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "prescription records"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 6,
+                  "section": "PS Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2451,28 +2989,37 @@
                 "parameters": {
                   "excluded_drugs": [
                     "adalimumab",
+                    "Bimzelx",
                     "bimekizumab-bkzx",
+                    "Cosentyx",
                     "secukinumab",
+                    "Enbrel",
                     "etanercept",
+                    "Ilumya",
                     "tildrakizumab",
+                    "Otezla",
                     "apremilast",
+                    "Skyrizi",
                     "risankizumab",
+                    "Siliq",
                     "brodalumab",
+                    "Sotyktu",
                     "deucravacitinib",
+                    "Taltz",
                     "ixekizumab",
+                    "Tremfya",
                     "guselkumab",
                     "ustekinumab"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "patient medication list"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Plaque Psoriasis",
+                  "page": 6,
+                  "section": "PS Medically Necessary Continuation",
                   "policy": null
                 }
               }
@@ -2485,7 +3032,38 @@
       "indication_id": "pjia",
       "indication_name": "Polyarticular Juvenile Idiopathic Arthritis",
       "coverage_status": "covered",
-      "icd10_codes": [],
+      "icd10_codes": [
+        {
+          "code": "M08.00-M08.3",
+          "match": "prefix",
+          "match_prefixes": [
+            "M08.0",
+            "M08.1",
+            "M08.2",
+            "M08.3"
+          ],
+          "description": "Juvenile rheumatoid arthritis (unspecified, systemic onset, seronegative polyarthritis) and juvenile ankylosing spondylitis",
+          "codes_listed_in_policy": 52,
+          "policy_pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "code": "M08.80-M08.9A",
+          "match": "prefix",
+          "match_prefixes": [
+            "M08.8",
+            "M08.9"
+          ],
+          "description": "Other juvenile arthritis; juvenile arthritis, unspecified",
+          "codes_listed_in_policy": 49,
+          "policy_pages": [
+            16,
+            17
+          ]
+        }
+      ],
       "prescriber_specialties_accepted": null,
       "criteria_sets": [
         {
@@ -2509,12 +3087,10 @@
                 },
                 "chart_fact_key": "diagnosis_pjia_active",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Clinical diagnosis of active PJIA"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Initial",
                   "policy": null
                 }
               },
@@ -2524,15 +3100,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to U.S. Food and Drug Administration (FDA) labeled dosing for polyarticular juvenile idiopathic arthritis",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label_pjia",
-                "fhir_resource_hint": null,
-                "documentation_examples": [
-                  "Dosing schedule as per FDA label"
-                ],
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "pJIA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Initial",
                   "policy": null
                 }
               },
@@ -2559,21 +3136,21 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "No concurrent systemic targeted immunomodulator use"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven initial therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Initial",
                   "policy": null
                 }
               }
             ]
-          }
+          },
+          "auth_duration_note": "policy wording: no more than 12 months"
         },
         {
           "tier": "proven",
@@ -2591,15 +3168,16 @@
                 "criterion_type": "currently_on_drug",
                 "description": "Patient has previously received Cimzia injection for intravenous infusion",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "drug": "Cimzia",
+                  "as_written": "Patient has previously received Cimzia injection for intravenous infusion"
+                },
                 "chart_fact_key": "currently_on_cimzia",
-                "fhir_resource_hint": "MedicationAdministration",
-                "documentation_examples": [
-                  "Record of prior Cimzia infusion"
-                ],
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Continuation",
                   "policy": null
                 }
               },
@@ -2609,15 +3187,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "Evidence of improvement in PJIA symptoms"
-                ],
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Continuation",
                   "policy": null
                 }
               },
@@ -2627,15 +3205,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is dosed according to FDA labeled dosing for polyarticular juvenile idiopathic arthritis",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label_pjia",
-                "fhir_resource_hint": null,
-                "documentation_examples": [
-                  "Ongoing dosing matches FDA label"
-                ],
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "pJIA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Continuation",
                   "policy": null
                 }
               },
@@ -2662,21 +3241,21 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "No concurrent systemic targeted immunomodulator use"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Proven continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Proven Continuation",
                   "policy": null
                 }
               }
             ]
-          }
+          },
+          "auth_duration_note": "policy wording: no more than 12 months"
         },
         {
           "tier": "medically_necessary",
@@ -2699,12 +3278,10 @@
                 },
                 "chart_fact_key": "diagnosis_pjia_active",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Clinical diagnosis of active PJIA"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2714,15 +3291,16 @@
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "attestation_inability_to_self_administer",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
-                "documentation_examples": [
-                  "Note explaining inability to self-administer"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2732,15 +3310,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is initiated and titrated according to U.S. Food and Drug Administration (FDA) labeled dosing for polyarticular juvenile idiopathic arthritis",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label_pjia",
-                "fhir_resource_hint": null,
-                "documentation_examples": [
-                  "Dosing schedule as per FDA label"
-                ],
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "pJIA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2767,16 +3346,15 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "No concurrent systemic targeted immunomodulator use"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Initial",
                   "policy": null
                 }
               },
@@ -2791,19 +3369,18 @@
                     "rheumatologist"
                   ]
                 },
-                "chart_fact_key": "prescriber_specialty_rheumatologist",
+                "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "Prescription by a rheumatologist"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary initial therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Initial",
                   "policy": null
                 }
               }
             ]
-          }
+          },
+          "auth_duration_note": "policy wording: no more than 12 months"
         },
         {
           "tier": "medically_necessary",
@@ -2821,15 +3398,16 @@
                 "criterion_type": "currently_on_drug",
                 "description": "Patient has previously received Cimzia injection for intravenous infusion",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "drug": "Cimzia",
+                  "as_written": "Patient has previously received Cimzia injection for intravenous infusion"
+                },
                 "chart_fact_key": "currently_on_cimzia",
-                "fhir_resource_hint": "MedicationAdministration",
-                "documentation_examples": [
-                  "Record of prior Cimzia infusion"
-                ],
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2839,15 +3417,15 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Documentation of positive clinical response",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "documentation_required": true
+                },
                 "chart_fact_key": "positive_clinical_response",
-                "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "Evidence of improvement in PJIA symptoms"
-                ],
+                "fhir_resource_hint": null,
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2857,15 +3435,16 @@
                 "criterion_type": "attestation",
                 "description": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "attestation_inability_to_self_administer",
+                "parameters": {
+                  "attests": "patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration",
+                  "prescriber_must_submit_explanation": true
+                },
+                "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
                 "fhir_resource_hint": null,
-                "documentation_examples": [
-                  "Note explaining inability to self-administer"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2875,15 +3454,16 @@
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Cimzia is dosed according to FDA labeled dosing for polyarticular juvenile idiopathic arthritis",
                 "criticality": "critical",
-                "parameters": null,
-                "chart_fact_key": "dosing_fda_label_pjia",
-                "fhir_resource_hint": null,
-                "documentation_examples": [
-                  "Ongoing dosing matches FDA label"
-                ],
+                "parameters": {
+                  "basis": "US FDA labeled dosing",
+                  "label_indication": "pJIA"
+                },
+                "chart_fact_key": "dosing_per_fda_label",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Continuation",
                   "policy": null
                 }
               },
@@ -2910,21 +3490,21 @@
                     "Xeljanz XR",
                     "tofacitinib"
                   ],
+                  "excluded_classes_are_examples": true,
                   "same_indication_scope": true
                 },
-                "chart_fact_key": "combination_exclusion_targeted_immunomodulators",
+                "chart_fact_key": "no_combination_immunomodulators",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "No concurrent systemic targeted immunomodulator use"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Medically necessary continuation therapy",
+                  "page": 6,
+                  "section": "pJIA Medically Necessary Continuation",
                   "policy": null
                 }
               }
             ]
-          }
+          },
+          "auth_duration_note": "policy wording: no more than 12 months"
         }
       ]
     }
@@ -2934,7 +3514,7 @@
     "reviewer": null,
     "review_date": null,
     "confidence": null,
-    "notes": "Auto-extracted by generic pipeline v1 from cimzia_uhc.pdf. Requires human review before activation.",
+    "notes": "Auto-extracted by generic pipeline v1 from cimzia_uhc.pdf. Requires human review before activation. | 2026-12-10 corrected against the UHC PDF (policy 2026D0083L): source.page and section filled for all 115 criteria (all were null); 6 prescriber-attestation criteria (PsA, AS/nr-axSpA, plaque psoriasis) changed from 'supporting' to 'critical' because the policy lists them under 'all of the following'; invented documentation_examples removed (plaque psoriasis and pJIA); benefit_type changed from 'pharmacy' to 'medical' (this is the Medical Benefit Drug Policy; the pharmacy-benefit exception is in routing_notes); ICD-10 added for every indication from the PDF's single diagnosis table as 16 code-range buckets covering all 515 printed codes (previously only a generic 'K50' entry for Crohn's and nothing for the other five); each bucket records how many codes the policy lists inside it; excluded/accepted drug lists re-read from the PDF brackets; RA DMARD step description restored to the full PDF wording; step-therapy and BSA parameters structured; chart_fact_keys made consistent. The fistula codes (K31.6, K60.3-K60.5, K63.2, N82.2-N82.4) and M46.8/M48.8 are assigned to Crohn's / AS by ICD family; the PDF has one combined code table and does not say which indication they belong to. Still requires human review before activation.",
     "golden_cases_added": 0,
     "auto_flags": []
   }

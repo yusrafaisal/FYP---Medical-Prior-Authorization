@@ -103,6 +103,29 @@ def _make_chunk(document: Document, label: str, heading_text: str | None, start:
     return Chunk(label=label, heading_text=heading_text, text=text, start=start, end=end, pages=pages)
 
 
+def build_criteria_span(document: Document, cfg: dict) -> Chunk | None:
+    """For layouts where each indication is its own small block (Humana): return ONE chunk that runs from the
+    name line of the first indication to the end of the last block, so the name, criteria, exclusions and approval
+    duration of every indication stay together.
+
+    cfg (from the payer profile, template key "criteria_span"):
+      block_start_marker: line that opens each block's criteria, e.g. "Does the member meet all of the following criteria?"
+      block_end_marker:   line that closes each block, e.g. "Back to top"
+    The indication's name is the last non-empty line before the first start marker. Returns None if the markers
+    are not found, so the caller can report it instead of guessing."""
+    text = document.full_text
+    start_marker, end_marker = cfg["block_start_marker"], cfg["block_end_marker"]
+    first = re.search(r"^[ \t]*" + re.escape(start_marker) + r"[ \t]*$", text, re.M)
+    if not first:
+        return None
+    ends = [m.end() for m in re.finditer(r"^[ \t]*" + re.escape(end_marker) + r"[ \t]*$", text, re.M) if m.end() > first.end()]
+    if not ends:
+        return None
+    before = text[:first.start()].rstrip()
+    start = before.rfind("\n") + 1  # beginning of the last non-empty line before the marker = the indication name
+    return _make_chunk(document, "coverage_criteria", cfg.get("name", "criteria_span"), start, ends[-1])
+
+
 def kept_chunks(chunks: list[Chunk]) -> list[Chunk]:
     """Chunks the engine should actually feed to extraction: not boilerplate
     skip sections, and not an empty preamble."""

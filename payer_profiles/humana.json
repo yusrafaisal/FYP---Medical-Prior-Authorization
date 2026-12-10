@@ -5,6 +5,10 @@
   "templates": [
     {
       "template_id": "humana_flat_v1",
+      "criteria_span": {
+        "block_start_marker": "Does the member meet all of the following criteria?",
+        "block_end_marker": "Back to top"
+      },
       "description": "Uniform flat template across all 9 drugs surveyed. One criteria block per indication, no tiers.",
       "detect": {
         "must_contain_any": ["Pharmacy Coverage Policy", "Does the member meet all of the following criteria?"]

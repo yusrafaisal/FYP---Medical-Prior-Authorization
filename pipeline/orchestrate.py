@@ -7,6 +7,7 @@ for now, never free-roaming).
 from __future__ import annotations
 
 import json
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -84,6 +85,7 @@ _DURATION_FIELDS = ("auth_duration_months", "auth_duration_unit", "auth_duration
 class IndicationSlice:
     start: int
     text: str
+    doc_sha: str | None = None  # sha256 of the PDF; lets example selection skip a sample built from this same PDF
     bounded: bool = True  # False if we couldn't locate this indication's own
     # boundaries and fell back to the whole shared chunk -- deterministic
     # field-fills that assume "this text belongs to this indication" must
@@ -190,7 +192,7 @@ def run_gap_check(indication_slice: IndicationSlice, raw: dict, model: str) -> t
 
 def run_repair(detected: DetectedTemplate, indication_name: str, indication_slice: IndicationSlice,
                missing: list[dict], model: str) -> tuple[dict, llm_client.LLMResult]:
-    system = extract.build_criteria_prompt(detected) + REPAIR_SYSTEM_SUFFIX.format(
+    system = extract.build_criteria_prompt(detected, indication_slice.text, indication_slice.doc_sha) + REPAIR_SYSTEM_SUFFIX.format(
         missed_list="\n".join(f"- {m['quote']} ({m.get('why_missing', '')})" for m in missing)
     )
     user = f"Indication: {indication_name}\n\nSource text:\n{indication_slice.text}"
@@ -200,7 +202,7 @@ def run_repair(detected: DetectedTemplate, indication_name: str, indication_slic
 
 def run_structure_repair(detected: DetectedTemplate, indication_name: str, indication_slice: IndicationSlice,
                           raw: dict, issues: list, model: str) -> tuple[dict, llm_client.LLMResult]:
-    system = extract.build_criteria_prompt(detected) + STRUCTURE_REPAIR_SUFFIX.format(
+    system = extract.build_criteria_prompt(detected, indication_slice.text, indication_slice.doc_sha) + STRUCTURE_REPAIR_SUFFIX.format(
         issues="\n".join(f"- {i.message}" for i in issues),
         previous=json.dumps(raw.get("criteria_sets", [])),
     )
@@ -307,7 +309,7 @@ def fill_deterministic_fields(indication_slice: IndicationSlice, raw: dict, temp
 
 def repair_schema_errors(detected: DetectedTemplate, indication_name: str, indication_slice: IndicationSlice,
                           raw: dict, errors: str, model: str) -> tuple[dict, llm_client.LLMResult]:
-    system = extract.build_criteria_prompt(detected) + SCHEMA_REPAIR_SUFFIX.format(errors=errors)
+    system = extract.build_criteria_prompt(detected, indication_slice.text, indication_slice.doc_sha) + SCHEMA_REPAIR_SUFFIX.format(errors=errors)
     user = (
         f"Indication: {indication_name}\n\nSource text:\n{indication_slice.text}\n\n"
         f"Your previous output:\n{raw}"
@@ -357,7 +359,7 @@ def refine_indication(doc, detected: DetectedTemplate, d: "extract.DiscoveredInd
     grounding_issues is None when nothing was changed (the caller's existing ones stay valid)."""
     notes: list[str] = []
     ptok = ctok = 0
-    system_base = extract.build_criteria_prompt(detected)
+    system_base = extract.build_criteria_prompt(detected, indication_slice.text, indication_slice.doc_sha)
     current, prev, prev_defects, prev_grounding = raw, None, None, None
     grounding_out = None
     defects: list = []
@@ -530,8 +532,14 @@ def process_indication(doc, detected: DetectedTemplate, d: "extract.DiscoveredIn
     return ind_result, total_prompt_tokens, total_completion_tokens
 
 
+# One worker per indication, up to this many. With the old fixed 4, a policy with 6 indications (UHC Cimzia) ran
+# them in two waves, so the document took about twice as long as its slowest indication. The number of requests
+# actually in flight is still capped inside llm_client (LLM_MAX_IN_FLIGHT).
+MAX_INDICATION_WORKERS = int(os.environ.get("INDICATION_WORKERS", "8"))
+
+
 def extract_document(pdf_path: str, payer_id: str, model: str, gap_check: bool = True,
-                      max_workers: int = 4, agent_rounds: int = 2,
+                      max_workers: int | None = None, agent_rounds: int = 2,
                       budget: "agent.Budget | None" = None) -> DocumentResult:
     doc = ingest.extract_pages(pdf_path)
     profile = payer_profile.load_profile(payer_id)
@@ -539,9 +547,25 @@ def extract_document(pdf_path: str, payer_id: str, model: str, gap_check: bool =
 
     chunks = chunker.chunk_by_headings(doc, detected.template["section_map"])
     kept = chunker.kept_chunks(chunks)
-    coverage_chunks = [c for c in kept if c.label == "coverage_criteria"]
+    # Where the criteria are is set per template in the payer profile:
+    #   "criteria_span":   one run of small per-indication blocks, joined into one chunk (Humana)
+    #   "criteria_labels": section label(s) that hold the criteria (Cigna: coverage_policy); default coverage_criteria
+    span_cfg = detected.template.get("criteria_span")
+    if span_cfg:
+        span = chunker.build_criteria_span(doc, span_cfg)
+        coverage_chunks = [span] if span else []
+        where = f"criteria_span markers {span_cfg['block_start_marker']!r} ... {span_cfg['block_end_marker']!r}"
+    else:
+        criteria_labels = detected.template.get("criteria_labels") or ["coverage_criteria"]
+        # Skip heading-only stubs (Cigna has a 19-character "Coverage Policy" chunk before the real one): nothing to
+        # extract from them, and each chunk costs a model call. The 50-character floor is my choice, not from a file.
+        coverage_chunks = [c for c in kept if c.label in criteria_labels
+                           and len(c.text.replace(c.heading_text or "", "", 1).strip()) >= 50]
+        where = f"criteria sections {criteria_labels}"
     if not coverage_chunks:
-        raise ValueError(f"No coverage_criteria chunk found in {pdf_path}")
+        raise ValueError(
+            f"Template {detected.template_id} matched {pdf_path}, but its {where} were not found. "
+            f"Sections found: {sorted({c.label for c in kept})}. Check the payer profile.")
 
     total_prompt_tokens = 0
     total_completion_tokens = 0
@@ -560,12 +584,15 @@ def extract_document(pdf_path: str, payer_id: str, model: str, gap_check: bool =
             document_issues += validators.check_indication_coverage([x.indication_name for x in discovered], listed)
 
         slices = slice_by_indications(coverage_chunk, discovered)
+        for sl in slices.values():
+            sl.doc_sha = doc.sha256
 
         # Each indication is processed independently (own LLM calls, own
         # slice of text, own result) -- these are I/O-bound API calls, so
         # running them concurrently cuts wall-clock time roughly in
         # proportion to max_workers without changing what gets extracted.
-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        workers = max_workers or max(1, min(len(discovered), MAX_INDICATION_WORKERS))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [
                 pool.submit(process_indication, doc, detected, d, slices[d.indication_id], model, gap_check,
                             agent_rounds, budget)

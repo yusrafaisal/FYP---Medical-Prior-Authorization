@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import time
 from dataclasses import dataclass
 
@@ -33,6 +34,60 @@ REQUEST_TIMEOUT = float(os.environ.get("LLM_TIMEOUT_SECONDS", "240"))
 # copy-and-structure work, not hard reasoning, so keep effort low.
 REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "medium")
 _REASONING_PREFIXES = ("gpt-5", "o3", "o4")
+
+# Stages that only list or copy things get a lower default effort: listing a policy's headings does not need the
+# same "thinking" as building a nested criteria tree. Override any stage with LLM_EFFORT_<STAGE>, for example
+# LLM_EFFORT_AGENT_VERIFY=low, or set LLM_FAST=1 (scripts: --fast) to run every stage at low effort.
+STAGE_EFFORT_DEFAULTS = {"discover_indications": "low"}
+
+
+def effort_for(context: str) -> str:
+    stage = (context or "").split("[")[0]
+    specific = os.environ.get(f"LLM_EFFORT_{stage.upper()}")
+    if specific:
+        return specific
+    if os.environ.get("LLM_FAST", "").strip().lower() in ("1", "true", "yes", "on"):
+        return "low"
+    if "LLM_REASONING_EFFORT" in os.environ:
+        return REASONING_EFFORT
+    return STAGE_EFFORT_DEFAULTS.get(stage, REASONING_EFFORT)
+
+
+# At most this many requests are in flight at once across ALL threads (documents x indications), so raising the
+# number of worker threads never turns into a burst of HTTP 429 "busy" errors.
+_MAX_IN_FLIGHT = int(os.environ.get("LLM_MAX_IN_FLIGHT", "12"))
+_IN_FLIGHT = threading.Semaphore(_MAX_IN_FLIGHT)
+
+# Where the time goes: seconds and token counts per stage, summed over the run.
+_STATS: dict[str, dict] = {}
+_STATS_LOCK = threading.Lock()
+
+
+def _record(stage: str, seconds: float, prompt_tokens: int, completion_tokens: int) -> None:
+    with _STATS_LOCK:
+        s = _STATS.setdefault(stage, {"calls": 0, "seconds": 0.0, "max_seconds": 0.0, "prompt": 0, "completion": 0})
+        s["calls"] += 1
+        s["seconds"] += seconds
+        s["max_seconds"] = max(s["max_seconds"], seconds)
+        s["prompt"] += prompt_tokens
+        s["completion"] += completion_tokens
+
+
+def stats_report() -> str:
+    """One line per stage. 'total' adds up every call (it can exceed the wall-clock time, because calls overlap);
+    'slowest' is the longest single call."""
+    with _STATS_LOCK:
+        rows = sorted(_STATS.items(), key=lambda kv: -kv[1]["seconds"])
+        lines = ["LLM time by stage (calls overlap, so totals can exceed the wall-clock time):"]
+        for stage, s in rows:
+            lines.append(f"  {stage:<28} calls={s['calls']:<3} total={s['seconds']:7.1f}s  slowest={s['max_seconds']:6.1f}s  "
+                         f"tokens in={s['prompt']} out={s['completion']}")
+        return "\n".join(lines)
+
+
+def reset_stats() -> None:
+    with _STATS_LOCK:
+        _STATS.clear()
 
 
 @dataclass
@@ -62,21 +117,25 @@ def call(system: str, user: str, model: str, max_tokens: int = 4096, context: st
     # hardcoding one.
     token_param = "max_completion_tokens" if model.startswith(("gpt-5", "o1", "o3", "o4")) else "max_tokens"
     kwargs[token_param] = max_tokens
-    if model.startswith(_REASONING_PREFIXES) and REASONING_EFFORT:
-        kwargs["reasoning_effort"] = REASONING_EFFORT
+    if model.startswith(_REASONING_PREFIXES):
+        effort = effort_for(context)
+        if effort:
+            kwargs["reasoning_effort"] = effort
 
     last_exc = None
+    started = time.monotonic()
     for attempt in range(RETRY_ATTEMPTS):
         try:
-            response = core.CLIENT.chat.completions.create(
-                model=model,
-                messages=[
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                timeout=REQUEST_TIMEOUT,
-                **kwargs,
-            )
+            with _IN_FLIGHT:
+                response = core.CLIENT.chat.completions.create(
+                    model=model,
+                    messages=[
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": user},
+                    ],
+                    timeout=REQUEST_TIMEOUT,
+                    **kwargs,
+                )
             break
         except (APITimeoutError, APIConnectionError) as e:
             last_exc = e
@@ -102,6 +161,8 @@ def call(system: str, user: str, model: str, max_tokens: int = 4096, context: st
     llm_guard.check_finish_reason(finish_reason, context=context)
 
     usage = response.usage
+    _record((context or "call").split("[")[0], time.monotonic() - started,
+            usage.prompt_tokens if usage else 0, usage.completion_tokens if usage else 0)
     return LLMResult(
         content=response.choices[0].message.content,
         model=model,

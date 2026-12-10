@@ -20,7 +20,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from pipeline import llm_client, normalize, token_guard
+from pipeline import examples, llm_client, normalize, token_guard
 from pipeline.ingest import Document
 from pipeline.payer_profile import DetectedTemplate
 
@@ -144,9 +144,10 @@ list of acceptable regimens, each regimen a list of the drugs or classes that mu
 [["high-dose ICS", "LABA"], ["high-dose ICS", "LTRA"]]. Never list the parts of one regimen as separate alternatives.
 - screening_or_lab criteria: parameters.lab_test (string), parameters.value_min / parameters.value_max (numbers), \
 parameters.unit (string).
-- dosing_per_fda_label criteria: parameters.dose_min_mg / parameters.dose_max_mg (numbers), parameters.frequency \
-(string exactly as the text says, e.g. "every 2 or 4 weeks"), parameters.route (one word such as "subcutaneous" or \
-"intravenous"). If the text allows several separate dose/frequency pairs, put them in parameters.options = a list of \
+- dosing_per_fda_label criteria: parameters.max_dose_mg (number), or parameters.max_dose_mg_per_kg / \
+parameters.max_dose_mg_per_m2 when the text gives a weight- or body-surface-based maximum; parameters.dose_min_mg only \
+when the text states a minimum; parameters.frequency (string exactly as the text says, e.g. "every 2 or 4 weeks"), \
+parameters.route (one word such as "subcutaneous" or "intravenous"). If the text allows several separate dose/frequency pairs, put them in parameters.options = a list of \
 objects with those same keys. When the dose depends on weight, IgE or age tables the text only refers to, say so in \
 parameters.dose_determination (a string).
 - When one criterion offers alternatives the text joins with "or" (for example "chronic steroids OR two or more \
@@ -201,7 +202,7 @@ Output (criterion bodies shortened to the key parts):
 "parameters": {"examples": ["Drugone", "Drugtwo"]}, "source_quote": "Not used in combination with another biologic"},
   {"node_type": "criterion", "criterion_id": "dose_limit", "criterion_type": "dosing_per_fda_label", \
 "description": "Dose does not exceed 200 mg every 4 weeks", "criticality": "critical", \
-"parameters": {"dose_max_mg": 200, "frequency": "every 4 weeks"}, "source_quote": "Dose does not exceed 200 mg"}]}},
+"parameters": {"max_dose_mg": 200, "frequency": "every 4 weeks"}, "source_quote": "Dose does not exceed 200 mg"}]}},
  {"tier": "<allowed tier>", "therapy_phase": "<continuation phase>", "auth_duration_months": null, \
 "auth_duration_unit": null, "auth_duration_doses": null, "root": {"node_type": "group", "operator": "ALL", \
 "label": "Reauthorization", "children": [ ...positive_clinical_response and combination_exclusion criteria, \
@@ -268,7 +269,13 @@ def _special_logic_rules(template: dict) -> str:
     return "\n".join(lines)
 
 
-def build_criteria_prompt(detected: DetectedTemplate) -> str:
+def build_criteria_prompt(detected: DetectedTemplate, source_text: str | None = None,
+                          exclude_sha256: str | None = None) -> str:
+    """The system prompt for criteria extraction (and for every repair/fix call, which reuse it).
+
+    source_text is the indication text about to be extracted; it is only used to pick the closest reference
+    examples from rule_records/sample_rule_records (see pipeline/examples.py). exclude_sha256 is the sha256 of the
+    PDF being processed, so a sample built from that very PDF is never shown back to the model."""
     from pipeline.schema import CRITERION_TYPES
 
     template = detected.template
@@ -283,7 +290,9 @@ def build_criteria_prompt(detected: DetectedTemplate) -> str:
     )
     # Parameter vocabulary goes right before the payer rules; the worked example goes last.
     prompt = prompt.replace("Payer rules for THIS document", PARAMETER_RULES + "\nPayer rules for THIS document", 1)
-    return prompt + WORKED_EXAMPLE
+    block = examples.build_examples_block(source_text, exclude_sha256) if source_text else ""
+    # Real verified examples replace the invented worked example; with no samples available, keep the invented one.
+    return prompt + (block or WORKED_EXAMPLE)
 
 
 _QUOTE_TRANSLATE = {
@@ -418,7 +427,7 @@ def extract_criteria_for_indication(
             "tokens -- split it before extraction instead of truncating."
         )
 
-    system = build_criteria_prompt(detected)
+    system = build_criteria_prompt(detected, chunk.text, getattr(document, "sha256", None))
     if not getattr(chunk, "bounded", True):
         # This slice's own boundaries couldn't be located, so it's the whole
         # shared chunk -- it may contain other indications' text too. Without

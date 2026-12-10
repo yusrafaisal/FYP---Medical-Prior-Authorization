@@ -22,6 +22,10 @@
           "notes": "Commercial docs add a 'CRITERIA FOR HOSPITAL OUTPATIENT FACILITY ADMINISTRATION' boilerplate block not present in Promise/Medicaid docs."
         }
       },
+      "conditions_list": {
+        "start_marker": "Condition(s) listed in policy",
+        "end_marker": "Any condition not listed"
+      },
       "section_map": {
         "keep": {
           "drug_details": ["Drug Details"],

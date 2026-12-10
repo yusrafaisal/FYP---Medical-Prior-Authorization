@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections import Counter
 from dataclasses import dataclass
 
 import pymupdf as fitz
@@ -25,10 +26,58 @@ _FOOTER_PATTERNS = [
 ]
 
 
+# "Effective: 02/01/2026 Page 3 of 7" -- a page number glued to the end of a
+# header line. The patterns above only catch a page number alone on its line.
+_INLINE_PAGE_NUMBER = re.compile(r"[ \t]*\bPage \d+ of \d+[ \t]*$", re.MULTILINE)
+
+
 def _strip_footers(text: str) -> str:
     for pattern in _FOOTER_PATTERNS:
         text = pattern.sub("", text)
-    return text
+    return _INLINE_PAGE_NUMBER.sub("", text)
+
+
+# Running headers/footers ("omalizumab (Xolair)", "Effective: 05/01/2026")
+# are repeated on every page. If left in, they land BETWEEN a label and its
+# value when a page break falls there ("Coverage Period:" at the bottom of
+# one page, "Yearly" on the next), so deterministic parsing and the model both
+# lose the value. Detected generically: a line that sits at the top or bottom
+# edge of at least half of the pages (min 3) is page furniture. Page 1 is never
+# touched, because it carries the real title and header facts.
+_EDGE_TOP_LINES = 6
+_EDGE_BOTTOM_LINES = 4
+
+
+def _normalize_repeat_key(line: str) -> str:
+    return re.sub(r"\d+", "#", line.strip().lower())
+
+
+def _edge_line_indexes(lines: list[str]) -> set[int]:
+    non_empty = [i for i, line in enumerate(lines) if line.strip()]
+    return set(non_empty[:_EDGE_TOP_LINES]) | set(non_empty[-_EDGE_BOTTOM_LINES:])
+
+
+def strip_running_lines(pages: list[str]) -> list[str]:
+    n = len(pages)
+    if n < 3:
+        return list(pages)
+    threshold = max(3, (n + 1) // 2)
+    split = [page.split("\n") for page in pages]
+
+    counts: Counter = Counter()
+    for lines in split[1:]:
+        keys = {_normalize_repeat_key(lines[i]) for i in _edge_line_indexes(lines)}
+        counts.update(k for k in keys if k)
+    repeated = {k for k, c in counts.items() if c >= threshold}
+    if not repeated:
+        return list(pages)
+
+    cleaned = [pages[0]]
+    for lines in split[1:]:
+        edges = _edge_line_indexes(lines)
+        kept = [line for i, line in enumerate(lines) if not (i in edges and _normalize_repeat_key(line) in repeated)]
+        cleaned.append("\n".join(kept))
+    return cleaned
 
 
 def sha256_text(text: str) -> str:
@@ -40,6 +89,7 @@ class Page:
     page_number: int  # 1-indexed, matches how a human reads the PDF
     text: str
     sha256: str
+    raw_text: str = ""  # before header/footer stripping; metadata (e.g. "Effective: 05/01/2026") reads this
 
 
 @dataclass(frozen=True)
@@ -75,10 +125,13 @@ def extract_pages(pdf_path: str) -> Document:
     full_text_parts: list[str] = []
     cursor = 0
 
+    footer_free = [_strip_footers(t) for t in raw_pages]
+    cleaned_pages = strip_running_lines(footer_free)
+
     for i, raw_text in enumerate(raw_pages):
         page_number = i + 1
-        cleaned = _strip_footers(raw_text)
-        pages.append(Page(page_number=page_number, text=cleaned, sha256=sha256_text(cleaned)))
+        cleaned = cleaned_pages[i]
+        pages.append(Page(page_number=page_number, text=cleaned, sha256=sha256_text(cleaned), raw_text=raw_text))
 
         full_text_parts.append(cleaned)
         start = cursor

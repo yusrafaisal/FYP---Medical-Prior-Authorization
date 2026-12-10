@@ -5,7 +5,7 @@
   "policy_source": {
     "policy_number": "UNKNOWN",
     "effective_date": "2026-03-01",
-    "retrieved_date": "2026-12-09",
+    "retrieved_date": "2026-12-10",
     "document_sha256": "010ed27036f0407743b5d327d9fd771c8874968a4baa600fa4b96fb0e9245d83",
     "pdf_path": "drug-payer_policies/Blue-Shield/tezspire_blueshield.pdf",
     "payer_name": "blue_shield",
@@ -33,9 +33,51 @@
   "benefit_routing": {
     "benefit_type": "medical",
     "applies_to_this_request": true,
-    "routing_notes": null,
+    "routing_notes": "Effective: 03/01/2026. Provider must submit documentation (such as office chart notes, lab results or other clinical information) to ensure the member has met all medical necessity requirements. Please include medical rationale why the patient cannot use the self-administered Tezspire prefilled pen in the home. The Tezspire prefilled pen can be obtained through the patient's pharmacy benefit. Please refer to the \u201cSelf-Administered Drugs\u201d medical benefit drug policy for more information. The member\u2019s specific benefit may impact drug coverage. Other utilization management processes, and/or legal restrictions may take precedence over the application of this clinical criteria. Mechanism of Action: a thymic stromal lymphopoietin (TSLP) blocker, human monoclonal antibody IgG2-lambda.",
     "site_of_care_policy_link": null,
-    "medicare_advantage_precedence": null
+    "medicare_advantage_precedence": null,
+    "self_administration_note": "The Tezspire prefilled pen can be obtained through the patient's pharmacy benefit.",
+    "preferred_site_of_service": {
+      "text": "Members with the following plans: PPO, Direct Contract HMO, and when applicable, ASO, Shared Advantage, HMO (non-direct) may be required to have their medication administered at a preferred site of service, including the home, a physician\u2019s office, or an independent infusion center not associated with a hospital.",
+      "settings": [
+        "home",
+        "a physician\u2019s office",
+        "an independent infusion center not associated with a hospital"
+      ]
+    },
+    "billing_requirements": [
+      "For billing purposes, drugs must be submitted with the drug\u2019s assigned HCPCS code (as listed in the drug policy) and the corresponding NDC (national drug code).",
+      "An unlisted, unspecified, or miscellaneous code should not be used if there is a specific code assigned to the drug.",
+      "HCPCS: J2356:Injection, tezepelumab-ekko, 1 mg",
+      "How supplied: 210 mg/1.91 mL (single-dose pre-filled syringe or single-dose glass vial)"
+    ],
+    "site_of_care_applies_when": "For members that cannot receive infusions in the preferred home or ambulatory setting AND meet one of the following criteria points, drug administration may be performed at a hospital outpatient facility infusion center. MCG Care Guidelines, 19th edition, 2015",
+    "site_of_care_criteria": [
+      {
+        "text": "Patient is starting new therapy with this drug (allowed for the first infusion). Subsequent doses will require medical necessity for continued use in the hospital outpatient facility site of care. (Supporting Documentation must be submitted)",
+        "one_of": []
+      },
+      {
+        "text": "Patient is being re-initiated on this drug after being off therapy for at least 6 months (allowed for the first infusion). Subsequent doses will require medical necessity for continued use in the hospital outpatient facility site of care. (Supporting Documentation must be submitted)",
+        "one_of": []
+      },
+      {
+        "text": "Additional clinical monitoring is required during administration as evidenced by one of the following: (Supporting Documentation must be submitted)",
+        "one_of": [
+          "Patient has experienced a previous severe adverse event on this drug based on documentation submitted.",
+          "Patient continues to experience moderate to severe adverse events on this drug based on documentation submitted, despite receiving premedication such as acetaminophen, steroids, diphenhydramine, fluids, etc.",
+          "Patient is clinically unstable based on documentation submitted.",
+          "Patient is physically or cognitively unstable based on documentation submitted"
+        ]
+      }
+    ],
+    "unlisted_conditions_rule": "Any condition not listed in this policy requires a review to confirm it is medically necessary. For conditions that have not been approved for intended use by the Food and Drug Administration (i.e., off-label use), the criteria outlined in the Health and Safety Code section 1367.21 must be met.",
+    "place_of_service": [
+      "Home Infusion",
+      "Infusion Center Administration",
+      "Office Administration",
+      "Outpatient Facility Infusion Administration"
+    ]
   },
   "indications": [
     {
@@ -60,17 +102,16 @@
           "root": {
             "node_type": "group",
             "operator": "ALL",
-            "label": "Initial medical necessity criteria",
+            "label": "Initial",
             "children": [
               {
                 "node_type": "criterion",
-                "criterion_id": "age_at_least_12_years",
+                "criterion_id": "age_requirement",
                 "criterion_type": "age_requirement",
-                "description": "Patient is 12 years of age or older",
+                "description": "Age is consistent with the FDA approved indication (12 years of age and older)",
                 "criticality": "critical",
                 "parameters": {
-                  "min_age": 12,
-                  "age_unit": "years"
+                  "age_years_min": 12
                 },
                 "source": {
                   "page": 2,
@@ -80,15 +121,20 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "prior_high_dose_ics_laba_or_ltra_3_months",
+                "criterion_id": "prior_high_dose_ics_with_laba_or_ltra",
                 "criterion_type": "step_therapy",
-                "description": "Asthma uncontrolled despite 3 months of high-dose ICS in combination with LABA or LTRA",
+                "description": "Asthma symptoms remain uncontrolled despite 3 months of treatment with a high-dose inhaled corticosteroid in combination with long-acting beta agonist [LABA] or leukotriene receptor antagonists [LTRA]",
                 "criticality": "critical",
                 "parameters": {
-                  "required_treatment_duration_months": 3,
-                  "required_therapies": [
-                    "high-dose inhaled corticosteroid + long-acting beta agonist (LABA)",
-                    "leukotriene receptor antagonists (LTRA)"
+                  "required_regimens": [
+                    [
+                      "high-dose inhaled corticosteroid",
+                      "long-acting beta agonist [LABA]"
+                    ],
+                    [
+                      "high-dose inhaled corticosteroid",
+                      "leukotriene receptor antagonists [LTRA]"
+                    ]
                   ]
                 },
                 "source": {
@@ -101,7 +147,7 @@
                 "node_type": "criterion",
                 "criterion_id": "no_concomitant_asthma_biologic",
                 "criterion_type": "combination_exclusion",
-                "description": "Not used in combination with another biologic medication indicated for asthma",
+                "description": "Not used in combination with another biologic medication indicated for asthma treatment",
                 "criticality": "critical",
                 "parameters": {},
                 "source": {
@@ -113,19 +159,15 @@
               {
                 "node_type": "group",
                 "operator": "ANY",
-                "label": "Exacerbation history within the past year",
+                "label": "ONE of the following",
                 "children": [
                   {
                     "node_type": "criterion",
-                    "criterion_id": "one_or_more_emergency_department_visits_past_year",
+                    "criterion_id": "emergency_dept_visit_for_asthma",
                     "criterion_type": "other",
-                    "description": "One or more acute asthma attacks requiring emergency care (hospital emergency department visit) in the past year",
+                    "description": "One or more acute asthma attacks requiring emergency care (hospital emergency dept visit)",
                     "criticality": "critical",
-                    "parameters": {
-                      "timeframe_months": 12,
-                      "required_count_min": 1,
-                      "event": "emergency_department_visit"
-                    },
+                    "parameters": {},
                     "source": {
                       "page": 2,
                       "section": "Severe Asthma",
@@ -134,16 +176,11 @@
                   },
                   {
                     "node_type": "criterion",
-                    "criterion_id": "one_or_more_inpatient_visits_asthma_principal_dx_past_year",
+                    "criterion_id": "inpatient_visit_principal_diagnosis_asthma",
                     "criterion_type": "other",
-                    "description": "One or more acute inpatient visits where asthma was the principal diagnosis in the past year",
+                    "description": "One or more acute inpatient visits where asthma was the principal diagnosis",
                     "criticality": "critical",
-                    "parameters": {
-                      "timeframe_months": 12,
-                      "required_count_min": 1,
-                      "event": "inpatient_visit",
-                      "principal_diagnosis_required": true
-                    },
+                    "parameters": {},
                     "source": {
                       "page": 2,
                       "section": "Severe Asthma",
@@ -151,58 +188,35 @@
                     }
                   },
                   {
-                    "node_type": "group",
-                    "operator": "ANY",
-                    "label": "Systemic steroid use or multiple exacerbations",
-                    "children": [
-                      {
-                        "node_type": "criterion",
-                        "criterion_id": "use_of_chronic_systemic_steroids_due_to_severe_asthma",
-                        "criterion_type": "other",
-                        "description": "Use of chronic systemic steroids due to severe asthma within the past year",
-                        "criticality": "critical",
-                        "parameters": {
-                          "timeframe_months": 12,
-                          "steroid_use_type": "chronic_systemic"
-                        },
-                        "source": {
-                          "page": 2,
-                          "section": "Severe Asthma",
-                          "policy": null
-                        }
-                      },
-                      {
-                        "node_type": "criterion",
-                        "criterion_id": "two_or_more_acute_exacerbations_requiring_oral_systemic_steroids_past_year",
-                        "criterion_type": "other",
-                        "description": "Two or more acute asthma exacerbations requiring oral systemic steroids in the past year",
-                        "criticality": "critical",
-                        "parameters": {
-                          "timeframe_months": 12,
-                          "required_count_min": 2,
-                          "treatment_required": "oral_systemic_steroids"
-                        },
-                        "source": {
-                          "page": null,
-                          "section": "Severe Asthma",
-                          "policy": null
-                        }
-                      }
-                    ]
+                    "node_type": "criterion",
+                    "criterion_id": "chronic_systemic_steroids_or_two_exacerbations",
+                    "criterion_type": "other",
+                    "description": "Use of chronic systemic steroids due to severe asthma OR two or more acute asthma exacerbations requiring oral systemic steroids",
+                    "criticality": "critical",
+                    "parameters": {
+                      "options": [
+                        "Use of chronic systemic steroids due to severe asthma",
+                        "two or more acute asthma exacerbations requiring oral systemic steroids"
+                      ]
+                    },
+                    "source": {
+                      "page": 2,
+                      "section": "Severe Asthma",
+                      "policy": null
+                    }
                   }
                 ]
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "dosing_up_to_210mg_q4weeks_sc",
+                "criterion_id": "dosing",
                 "criterion_type": "dosing_per_fda_label",
-                "description": "Dose up to 210 mg subcutaneously once every 4 weeks",
-                "criticality": "supporting",
+                "description": "Up to 210 mg given subcutaneously once every 4 weeks",
+                "criticality": "critical",
                 "parameters": {
-                  "max_dose_mg": 210,
-                  "route": "subcutaneous",
-                  "frequency": 4,
-                  "frequency_unit": "weeks"
+                  "dose_max_mg": 210,
+                  "frequency": "once every 4 weeks",
+                  "route": "subcutaneous"
                 },
                 "source": {
                   "page": 3,
@@ -211,19 +225,18 @@
                 }
               }
             ]
-          },
-          "auth_duration_weeks": null
+          }
         },
         {
           "tier": "medically_necessary",
           "therapy_phase": "continuation",
-          "auth_duration_months": 1,
-          "auth_duration_unit": "plan_year",
+          "auth_duration_months": 12,
+          "auth_duration_unit": "months",
           "auth_duration_doses": null,
           "root": {
             "node_type": "group",
             "operator": "ALL",
-            "label": "Reauthorization medical necessity criteria",
+            "label": "Reauthorization",
             "children": [
               {
                 "node_type": "criterion",
@@ -240,13 +253,11 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "documented_improvement_or_control_on_tezspire",
+                "criterion_id": "positive_response_on_tezspire",
                 "criterion_type": "positive_clinical_response",
-                "description": "Asthma symptoms have improved and/or are controlled while on Tezspire",
+                "description": "Asthma symptoms have improved and/or controlled while on Tezspire",
                 "criticality": "critical",
-                "parameters": {
-                  "response_required": "improved_or_controlled_symptoms"
-                },
+                "parameters": {},
                 "source": {
                   "page": 3,
                   "section": "Severe Asthma",
@@ -255,15 +266,14 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "dosing_up_to_210mg_q4weeks_sc_reauth",
+                "criterion_id": "dosing_reauth",
                 "criterion_type": "dosing_per_fda_label",
-                "description": "Dose up to 210 mg subcutaneously once every 4 weeks",
-                "criticality": "supporting",
+                "description": "Up to 210 mg given subcutaneously once every 4 weeks",
+                "criticality": "critical",
                 "parameters": {
-                  "max_dose_mg": 210,
-                  "route": "subcutaneous",
-                  "frequency": 4,
-                  "frequency_unit": "weeks"
+                  "dose_max_mg": 210,
+                  "frequency": "once every 4 weeks",
+                  "route": "subcutaneous"
                 },
                 "source": {
                   "page": 3,
@@ -296,17 +306,16 @@
           "root": {
             "node_type": "group",
             "operator": "ALL",
-            "label": "Meets medical necessity if all the following are met:",
+            "label": "Initial",
             "children": [
               {
                 "node_type": "criterion",
-                "criterion_id": "age_at_least_12_years",
+                "criterion_id": "age",
                 "criterion_type": "age_requirement",
-                "description": "Patient is at least 12 years of age",
+                "description": "Age is consistent with the FDA-approved indication (12 years of age)",
                 "criticality": "critical",
                 "parameters": {
-                  "min_age": 12,
-                  "min_age_units": "years"
+                  "age_years_min": 12
                 },
                 "source": {
                   "page": 3,
@@ -316,51 +325,15 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "prescribed_by_specialist_or_in_consultation",
+                "criterion_id": "prescriber",
                 "criterion_type": "prescriber_specialty",
                 "description": "Prescribed by or in consultation with an allergist, immunologist, or otolaryngologist",
                 "criticality": "critical",
                 "parameters": {
-                  "specialties": [
+                  "accepted_specialties": [
                     "allergist",
                     "immunologist",
                     "otolaryngologist"
-                  ],
-                  "consultation_allowed": true
-                },
-                "source": {
-                  "page": 3,
-                  "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
-                  "policy": null
-                }
-              },
-              {
-                "node_type": "criterion",
-                "criterion_id": "diagnosis_nasal_polyps",
-                "criterion_type": "diagnosis",
-                "description": "Patient has nasal polyps",
-                "criticality": "critical",
-                "parameters": {
-                  "diagnosis": "nasal polyps"
-                },
-                "source": {
-                  "page": 3,
-                  "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
-                  "policy": null
-                }
-              },
-              {
-                "node_type": "criterion",
-                "criterion_id": "failed_intranasal_glucocorticoid",
-                "criterion_type": "step_therapy",
-                "description": "Inadequate response, intolerable side effect, or contraindication to an intranasal glucocorticoid",
-                "criticality": "critical",
-                "parameters": {
-                  "required_failure_of": "intranasal glucocorticoid",
-                  "failure_types": [
-                    "inadequate_response",
-                    "intolerable_side_effect",
-                    "contraindication"
                   ]
                 },
                 "source": {
@@ -371,13 +344,34 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "used_as_add_on_maintenance_therapy",
-                "criterion_type": "attestation",
-                "description": "Being used as add-on maintenance therapy",
+                "criterion_id": "nasal_polyps",
+                "criterion_type": "diagnosis",
+                "description": "Patient has nasal polyps",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "intranasal_glucocorticoid_trial",
+                "criterion_type": "step_therapy",
+                "description": "Inadequate response, intolerable side effect, or contraindication to an intranasal glucocorticoid",
                 "criticality": "critical",
                 "parameters": {
-                  "attestation_required": true,
-                  "usage": "add-on maintenance therapy"
+                  "required_regimens": [
+                    [
+                      "intranasal glucocorticoid"
+                    ]
+                  ],
+                  "options": [
+                    "Inadequate response",
+                    "intolerable side effect",
+                    "contraindication to an intranasal glucocorticoid"
+                  ]
                 },
                 "source": {
                   "page": 3,
@@ -387,13 +381,25 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "no_concomitant_targeted_immunomodulators",
+                "criterion_id": "add_on_maintenance",
+                "criterion_type": "required_concomitant_therapy",
+                "description": "Being used as add-on maintenance therapy",
+                "criticality": "critical",
+                "parameters": {},
+                "source": {
+                  "page": 3,
+                  "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "no_combination_with_other_targeted_immunomodulators",
                 "criterion_type": "combination_exclusion",
-                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g., Nucala, Xolair, Dupixent)",
+                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g. Nucala, Xolair, Dupixent)",
                 "criticality": "critical",
                 "parameters": {
-                  "excluded_for_indication": "CRSwNP",
-                  "excluded_drugs": [
+                  "examples": [
                     "Nucala",
                     "Xolair",
                     "Dupixent"
@@ -407,27 +413,13 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "dose_at_or_below_fda_maximum",
+                "criterion_id": "dose_limit",
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Dose does not exceed the FDA-approved maximum",
                 "criticality": "critical",
                 "parameters": {
-                  "requirement": "does_not_exceed_fda_maximum"
-                },
-                "source": {
-                  "page": 3,
-                  "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
-                  "policy": null
-                }
-              },
-              {
-                "node_type": "criterion",
-                "criterion_id": "covered_dosing_regimen",
-                "criterion_type": "dosing_per_fda_label",
-                "description": "Covered dosing: 210 mg once every 4 weeks",
-                "criticality": "supporting",
-                "parameters": {
-                  "dose": "210 mg",
+                  "dose_min_mg": 210,
+                  "dose_max_mg": 210,
                   "frequency": "once every 4 weeks"
                 },
                 "source": {
@@ -448,17 +440,15 @@
           "root": {
             "node_type": "group",
             "operator": "ALL",
-            "label": "Meets medical necessity if all the following are met:",
+            "label": "Reauthorization",
             "children": [
               {
                 "node_type": "criterion",
-                "criterion_id": "patient_responding_to_therapy",
+                "criterion_id": "positive_response",
                 "criterion_type": "positive_clinical_response",
                 "description": "Patient is responding to therapy",
                 "criticality": "critical",
-                "parameters": {
-                  "response_required": true
-                },
+                "parameters": {},
                 "source": {
                   "page": 3,
                   "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
@@ -467,13 +457,12 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "no_concomitant_targeted_immunomodulators_continuation",
+                "criterion_id": "no_combination_with_other_targeted_immunomodulators_renewal",
                 "criterion_type": "combination_exclusion",
-                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g., Nucala, Xolair, Dupixent)",
+                "description": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g. Nucala, Xolair, Dupixent)",
                 "criticality": "critical",
                 "parameters": {
-                  "excluded_for_indication": "CRSwNP",
-                  "excluded_drugs": [
+                  "examples": [
                     "Nucala",
                     "Xolair",
                     "Dupixent"
@@ -487,27 +476,13 @@
               },
               {
                 "node_type": "criterion",
-                "criterion_id": "dose_at_or_below_fda_maximum_continuation",
+                "criterion_id": "dose_limit_renewal",
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Dose does not exceed the FDA-approved maximum",
                 "criticality": "critical",
                 "parameters": {
-                  "requirement": "does_not_exceed_fda_maximum"
-                },
-                "source": {
-                  "page": 3,
-                  "section": "Chronic Rhinosinusitis with Nasal Polyposis (CRSwNP)",
-                  "policy": null
-                }
-              },
-              {
-                "node_type": "criterion",
-                "criterion_id": "covered_dosing_regimen_continuation",
-                "criterion_type": "dosing_per_fda_label",
-                "description": "Covered dosing: 210 mg once every 4 weeks",
-                "criticality": "supporting",
-                "parameters": {
-                  "dose": "210 mg",
+                  "dose_min_mg": 210,
+                  "dose_max_mg": 210,
                   "frequency": "once every 4 weeks"
                 },
                 "source": {
@@ -526,10 +501,12 @@
   "exclusions": [],
   "review": {
     "notes": [
-      "Generated by pipeline-v2 (gpt-5-mini) on 2026-12-09. NOT human-reviewed yet."
+      "Generated by pipeline-v2 (gpt-5-mini) on 2026-12-10. NOT human-reviewed yet.",
+      "routing fixed: one sentence; one sentence; one sentence; one sentence; one sentence; one sentence; one sentence; place_of_service contains unrelated items 'Drug Details' and 'USP Category: RESPIRATORY TRACT/PULMONARY AGENTS' which are not place-of-service entries"
     ],
     "auto_flags": [
-      "severe_asthma.two_or_more_acute_exacerbations_requiring_oral_systemic_steroids_past_year: source_quote not found verbatim in the source chunk"
+      "severe_asthma: UNRESOLVED after review: missing [prior_high_dose_ics_with_laba_or_ltra]: '3 months of treatment with a high-dose inhaled corticosteroid' -- The tree is missing the requirement that the prior high-dose ICS + LABA or high-dose ICS + LTRA treatment be for 3 months.",
+      "severe_asthma: UNRESOLVED after review: missing [emergency_dept_visit_for_asthma]: 'Meets ONE of the following within the past year:' -- The tree's 'ONE of the following' alternatives lack the requirement that one of those events occurred within the past year."
     ]
   }
 }

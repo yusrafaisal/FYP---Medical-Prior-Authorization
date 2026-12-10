@@ -18,8 +18,31 @@
     "generic_name": "omalizumab",
     "manufacturer": "Genentech/Novartis",
     "route": "subcutaneous_injection",
-    "hcpcs_codes": [],
-    "admin_cpt_codes": []
+    "hcpcs_codes": [
+      {
+        "code": "J2357",
+        "description": "Injection, omalizumab, 5 mg",
+        "source": {
+          "page": 9,
+          "section": "Coding Information",
+          "policy": null
+        }
+      }
+    ],
+    "admin_cpt_codes": [],
+    "covered_products": [
+      {
+        "brand": "Xolair",
+        "generic": "omalizumab",
+        "manufacturer": "Genentech/Novartis"
+      },
+      {
+        "brand": "Omlyclo",
+        "generic": "omalizumab-igec",
+        "manufacturer": "Celltrion USA",
+        "note": "biosimilar to Xolair; added to this policy with the 10/22/2026 revision (effective 11/10/2026)"
+      }
+    ]
   },
   "payer": {
     "payer_id": "cigna",
@@ -30,7 +53,7 @@
   "benefit_routing": {
     "benefit_type": "medical",
     "applies_to_this_request": true,
-    "routing_notes": null,
+    "routing_notes": "Prior authorization is required for omalizumab products. Approval is recommended for those who meet the Criteria and Dosing for the listed indications; extended approvals are allowed if the patient continues to meet the Criteria and Dosing. Requests for doses outside the established dosing are considered case-by-case by a clinician (Medical Director or Pharmacist). All approvals are for the durations noted; where the duration is in months, 1 month = 30 days. Initial approval requires the product to be prescribed by or in consultation with a physician who specializes in the condition being treated.",
     "site_of_care_policy_link": null,
     "medicare_advantage_precedence": null
   },
@@ -66,7 +89,7 @@
                 "fhir_resource_hint": "Coverage",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 4,
                   "section": "1A",
                   "policy": null
                 }
@@ -74,7 +97,7 @@
               {
                 "node_type": "group",
                 "operator": "ANY",
-                "label": "Patient has a history of ONE of the following",
+                "label": "Patient has a history of ONE of the following (the lung function criteria may be met at any time prior to or during asthma treatment)",
                 "children": [
                   {
                     "node_type": "group",
@@ -88,13 +111,14 @@
                         "description": "Patient has a forced expiratory volume in 1 second (FEV1) < 80% predicted",
                         "criticality": "critical",
                         "parameters": {
-                          "severity_qualifier": null
+                          "fev1_percent_predicted_max_exclusive": 80,
+                          "note": "The reduced FEV1 should not be due to smoking-related chronic obstructive pulmonary disease"
                         },
                         "chart_fact_key": "fev1_below_80_percent",
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,a1",
                           "policy": null
                         }
@@ -106,13 +130,13 @@
                         "description": "Patient has an FEV1/forced vital capacity (FVC) < 0.80",
                         "criticality": "critical",
                         "parameters": {
-                          "severity_qualifier": null
+                          "fev1_fvc_ratio_max_exclusive": 0.8
                         },
                         "chart_fact_key": "fev1_fvc_below_0.80",
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,a2",
                           "policy": null
                         }
@@ -130,12 +154,17 @@
                         "criterion_type": "screening_or_lab",
                         "description": "Increase of ≥12% and ≥200ml in FEV1 following administration of a standard dose of a short-acting bronchodilator",
                         "criticality": "critical",
-                        "parameters": null,
+                        "parameters": {
+                          "fev1_increase_percent_min": 12,
+                          "fev1_increase_ml_min": 200,
+                          "age_6_to_11_ml_requirement_waived": true,
+                          "age_6_to_11_note": "Patients 6 to 11 years of age would only be required to have an increase of >=12% in FEV1 (not required to have an increase >=200 mL)"
+                        },
                         "chart_fact_key": "fev1_response_bronchodilator",
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,b1",
                           "policy": null
                         }
@@ -146,12 +175,17 @@
                         "criterion_type": "screening_or_lab",
                         "description": "Increase of ≥12% and ≥200ml in FEV1 between prescriber visits",
                         "criticality": "critical",
-                        "parameters": null,
+                        "parameters": {
+                          "fev1_increase_percent_min": 12,
+                          "fev1_increase_ml_min": 200,
+                          "age_6_to_11_ml_requirement_waived": true,
+                          "age_6_to_11_note": "Patients 6 to 11 years of age would only be required to have an increase of >=12% in FEV1 (not required to have an increase >=200 mL)"
+                        },
                         "chart_fact_key": "fev1_response_between_visits",
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,b2",
                           "policy": null
                         }
@@ -162,12 +196,18 @@
                         "criterion_type": "screening_or_lab",
                         "description": "Increase of ≥12% and ≥200ml in FEV1 from baseline to after at least 4 weeks of asthma treatment",
                         "criticality": "critical",
-                        "parameters": null,
+                        "parameters": {
+                          "fev1_increase_percent_min": 12,
+                          "fev1_increase_ml_min": 200,
+                          "age_6_to_11_ml_requirement_waived": true,
+                          "age_6_to_11_note": "Patients 6 to 11 years of age would only be required to have an increase of >=12% in FEV1 (not required to have an increase >=200 mL)",
+                          "min_treatment_weeks": 4
+                        },
                         "chart_fact_key": "fev1_response_treatment",
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,b3",
                           "policy": null
                         }
@@ -183,7 +223,7 @@
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,b4",
                           "policy": null
                         }
@@ -199,7 +239,7 @@
                         "fhir_resource_hint": "Observation",
                         "documentation_examples": [],
                         "source": {
-                          "page": null,
+                          "page": 4,
                           "section": "1Aii,b5",
                           "policy": null
                         }
@@ -214,12 +254,16 @@
                 "criterion_type": "screening_or_lab",
                 "description": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "min_IgE_level": 30,
+                  "unit": "IU/mL",
+                  "baseline_definition": "prior to receiving any treatment with an omalizumab product or another monoclonal antibody therapy that may lower IgE levels (e.g., Dupixent, Tezspire)"
+                },
                 "chart_fact_key": "ige_level_baseline",
                 "fhir_resource_hint": "Observation",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 4,
                   "section": "1Aiii",
                   "policy": null
                 }
@@ -228,14 +272,37 @@
                 "node_type": "criterion",
                 "criterion_id": "asthma.med.ne.initial.allergen_test",
                 "criterion_type": "screening_or_lab",
-                "description": "Patient has a baseline positive skin test or in vitro test for allergen-specific immunoglobulin E (IgE) for aeroallergens",
+                "description": "Patient has a baseline positive skin test or in vitro test (i.e., a blood test) for allergen-specific immunoglobulin E (IgE) for one or more perennial aeroallergens and/or for one or more seasonal aeroallergens",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "allergen_types_any_of": [
+                    "perennial aeroallergens",
+                    "seasonal aeroallergens"
+                  ],
+                  "min_positive_allergens": 1,
+                  "test_types_any_of": [
+                    "skin test",
+                    "in vitro test (blood test)"
+                  ],
+                  "perennial_examples": [
+                    "house dust mite",
+                    "animal dander",
+                    "cockroach",
+                    "feathers",
+                    "mold spores"
+                  ],
+                  "seasonal_examples": [
+                    "grass",
+                    "pollen",
+                    "weeds"
+                  ],
+                  "baseline_definition": "prior to receiving any omalizumab products or another monoclonal antibody therapy that may interfere with allergen testing (e.g., Dupixent and Tezspire)"
+                },
                 "chart_fact_key": "allergen_specific_ige_test",
                 "fhir_resource_hint": "Observation",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 5,
                   "section": "1Aiv",
                   "policy": null
                 }
@@ -243,7 +310,7 @@
               {
                 "node_type": "group",
                 "operator": "ALL",
-                "label": "Patient has received combo therapy",
+                "label": "Patient has received at least 3 consecutive months of combination therapy with BOTH of the following (a combination inhaler containing both a medium- or high-dose inhaled corticosteroid and additional controller medication(s) fulfils both)",
                 "children": [
                   {
                     "node_type": "criterion",
@@ -253,14 +320,19 @@
                     "criticality": "critical",
                     "parameters": {
                       "min_trial_days": 90,
+                      "min_consecutive_months": 3,
                       "at_max_dose_required": false,
-                      "contraindication_excuses_trial": false
+                      "contraindication_excuses_trial": false,
+                      "required_dose_levels_any_of": [
+                        "medium",
+                        "high"
+                      ]
                     },
                     "chart_fact_key": "corticosteroid_combo_therapy",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 5,
                       "section": "1Av,a",
                       "policy": null
                     }
@@ -269,18 +341,24 @@
                     "node_type": "criterion",
                     "criterion_id": "asthma.med.ne.initial.additional_medication",
                     "criterion_type": "step_therapy",
-                    "description": "At least one additional asthma controller or asthma maintenance medication",
+                    "description": "At least one additional asthma controller or asthma maintenance medication, as part of at least 3 consecutive months of combination therapy with the inhaled corticosteroid",
                     "criticality": "critical",
                     "parameters": {
-                      "min_trial_days": null,
+                      "min_trial_days": 90,
+                      "min_consecutive_months": 3,
                       "at_max_dose_required": false,
-                      "contraindication_excuses_trial": false
+                      "contraindication_excuses_trial": false,
+                      "examples": [
+                        "inhaled long-acting beta2-agonists",
+                        "inhaled long-acting muscarinic antagonists",
+                        "monoclonal antibody therapies for asthma (e.g., omalizumab products, Cinqair, Dupixent, Exdensur, Fasenra, Nucala, Tezspire)"
+                      ]
                     },
                     "chart_fact_key": "additional_medication_asthma",
                     "fhir_resource_hint": "MedicationStatement",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 5,
                       "section": "1Av,b",
                       "policy": null
                     }
@@ -290,22 +368,24 @@
               {
                 "node_type": "group",
                 "operator": "ANY",
-                "label": "Patient has uncontrolled asthma",
+                "label": "Patient has asthma that is uncontrolled or was uncontrolled at baseline (baseline = prior to receiving any omalizumab product or another monoclonal antibody therapy for asthma) as defined by ONE of the following",
                 "children": [
                   {
                     "node_type": "criterion",
                     "criterion_id": "asthma.med.ne.initial.asthma_exacerbations",
                     "criterion_type": "diagnosis",
-                    "description": "Patient experienced two or more asthma exacerbations requiring systemic corticosteroids in the previous year",
+                    "description": "Patient experienced two or more asthma exacerbations requiring treatment with systemic corticosteroids in the previous year",
                     "criticality": "critical",
                     "parameters": {
-                      "severity_qualifier": null
+                      "min_exacerbations": 2,
+                      "lookback_months": 12,
+                      "treatment": "systemic corticosteroids"
                     },
                     "chart_fact_key": "asthma_exacerbations_systemic_steroids",
                     "fhir_resource_hint": "Condition",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 5,
                       "section": "1Avi,a",
                       "policy": null
                     }
@@ -314,16 +394,22 @@
                     "node_type": "criterion",
                     "criterion_id": "asthma.med.ne.initial.hospitalization_exacerbation",
                     "criterion_type": "diagnosis",
-                    "description": "Patient experienced one or more asthma exacerbation(s) requiring hospitalization, ED visit, or urgent care visit in the previous year",
+                    "description": "Patient experienced one or more asthma exacerbation(s) requiring a hospitalization, an emergency department visit, or an urgent care visit in the previous year",
                     "criticality": "critical",
                     "parameters": {
-                      "severity_qualifier": null
+                      "min_exacerbations": 1,
+                      "lookback_months": 12,
+                      "events_any_of": [
+                        "hospitalization",
+                        "emergency department visit",
+                        "urgent care visit"
+                      ]
                     },
                     "chart_fact_key": "hospitalization_due_to_asthma",
                     "fhir_resource_hint": "Condition",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 5,
                       "section": "1Avi,b",
                       "policy": null
                     }
@@ -334,14 +420,12 @@
                     "criterion_type": "diagnosis",
                     "description": "Patient has asthma that worsens upon tapering of oral corticosteroid therapy",
                     "criticality": "critical",
-                    "parameters": {
-                      "severity_qualifier": null
-                    },
+                    "parameters": {},
                     "chart_fact_key": "worsening_asthma_steroid_taper",
                     "fhir_resource_hint": "Condition",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 5,
                       "section": "1Avi,c",
                       "policy": null
                     }
@@ -365,7 +449,7 @@
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 5,
                   "section": "1Avii",
                   "policy": null
                 }
@@ -375,17 +459,18 @@
                 "criterion_id": "asthma.med.ne.initial.dosing",
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
-                "criticality": "supporting",
+                "criticality": "critical",
                 "parameters": {
                   "max_dose_mg": 375,
-                  "frequency": "once every 2 weeks"
+                  "frequency": "once every 2 weeks",
+                  "route": "subcutaneous"
                 },
                 "chart_fact_key": "dosing_375mg_2wks",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Asthma - Dosing",
+                  "page": 5,
+                  "section": "1",
                   "policy": null
                 }
               }
@@ -408,12 +493,15 @@
                 "criterion_type": "currently_on_drug",
                 "description": "Patient has already received at least 4 months of therapy with an omalizumab product",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "min_therapy_duration_months": 4,
+                  "if_less_than_minimum_or_restarting": "evaluate under Asthma Initial Therapy criteria (1A)"
+                },
                 "chart_fact_key": "current_omalizumab_therapy",
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 5,
                   "section": "1B,i",
                   "policy": null
                 }
@@ -433,7 +521,7 @@
                 "fhir_resource_hint": "MedicationStatement",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 5,
                   "section": "1B,ii",
                   "policy": null
                 }
@@ -444,12 +532,20 @@
                 "criterion_type": "positive_clinical_response",
                 "description": "Patient has responded to therapy as determined by the prescriber",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "response_examples": [
+                    "decreased asthma exacerbations",
+                    "decreased asthma symptoms",
+                    "decreased hospitalizations, emergency department/urgent care, or medical clinic visits due to asthma",
+                    "decreased reliever/rescue medication use",
+                    "improved lung function parameters"
+                  ]
+                },
                 "chart_fact_key": "positive_response_to_omalizumab",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 5,
                   "section": "1B,iii",
                   "policy": null
                 }
@@ -459,17 +555,18 @@
                 "criterion_id": "asthma.med.ne.continuation.dosing",
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
-                "criticality": "supporting",
+                "criticality": "critical",
                 "parameters": {
                   "max_dose_mg": 375,
-                  "frequency": "once every 2 weeks"
+                  "frequency": "once every 2 weeks",
+                  "route": "subcutaneous"
                 },
                 "chart_fact_key": "dosing_375mg_2wks",
                 "fhir_resource_hint": "MedicationRequest",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
-                  "section": "Asthma - Dosing",
+                  "page": 5,
+                  "section": "1",
                   "policy": null
                 }
               }
@@ -506,11 +603,9 @@
                 },
                 "chart_fact_key": "age_requirement_met",
                 "fhir_resource_hint": "Patient",
-                "documentation_examples": [
-                  "Patient age 19"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2A",
                   "policy": null
                 }
@@ -530,11 +625,9 @@
                 },
                 "chart_fact_key": "diagnosis_confirmation",
                 "fhir_resource_hint": "Observation",
-                "documentation_examples": [
-                  "CT scan evidencing nasal polyps"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2A",
                   "policy": null
                 }
@@ -546,15 +639,13 @@
                 "description": "Patient has had the diagnosis of chronic rhinosinusitis with nasal polyps for at least 6 months",
                 "criticality": "critical",
                 "parameters": {
-                  "severity_qualifier": "6 months duration"
+                  "min_duration_months": 6
                 },
                 "chart_fact_key": "chronic_rhinosinusitis_duration",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Diagnosis documented for 6+ months"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2A",
                   "policy": null
                 }
@@ -566,21 +657,20 @@
                 "description": "Patient has experienced two or more of the following symptoms for at least 8 weeks: nasal congestion, nasal obstruction, nasal discharge, and/or reduction/loss of smell",
                 "criticality": "critical",
                 "parameters": {
-                  "symptoms": [
+                  "symptoms_any_of": [
                     "nasal congestion",
                     "nasal obstruction",
                     "nasal discharge",
                     "reduction/loss of smell"
                   ],
-                  "duration": "8 weeks"
+                  "min_symptom_count": 2,
+                  "min_duration_weeks": 8
                 },
                 "chart_fact_key": "chronic_rhinosinusitis_symptoms",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Symptoms including nasal congestion and discharge present for 8+ weeks"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2A",
                   "policy": null
                 }
@@ -592,15 +682,15 @@
                 "description": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
                 "criticality": "critical",
                 "parameters": {
-                  "min_IgE_level": 30
+                  "min_IgE_level": 30,
+                  "unit": "IU/mL",
+                  "baseline_definition": "prior to receiving any treatment with an omalizumab product or another monoclonal antibody therapy that may lower IgE levels (e.g., Dupixent, Tezspire)"
                 },
                 "chart_fact_key": "baseline_ige_level",
                 "fhir_resource_hint": "Observation",
-                "documentation_examples": [
-                  "Baseline IgE level of 35 IU/mL"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2A",
                   "policy": null
                 }
@@ -623,11 +713,9 @@
                     },
                     "chart_fact_key": "intranasal_corticosteroid_use",
                     "fhir_resource_hint": "MedicationStatement",
-                    "documentation_examples": [
-                      "4 weeks of intranasal corticosteroid treatment"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 6,
                       "section": "2A",
                       "policy": null
                     }
@@ -643,11 +731,9 @@
                     },
                     "chart_fact_key": "intranasal_corticosteroid_concomitant_use",
                     "fhir_resource_hint": "MedicationStatement",
-                    "documentation_examples": [
-                      "Continued therapy with intranasal corticosteroid and omalizumab"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 6,
                       "section": "2A",
                       "policy": null
                     }
@@ -667,16 +753,16 @@
                     "criticality": "critical",
                     "parameters": {
                       "min_trial_days": 3,
+                      "lookback_months": 12,
                       "at_max_dose_required": false,
-                      "contraindication_excuses_trial": false
+                      "contraindication_excuses_trial": false,
+                      "course_definition": ">=3 consecutive days of treatment or one long-acting injectable dose"
                     },
                     "chart_fact_key": "prior_systemic_corticosteroid_use",
                     "fhir_resource_hint": "MedicationStatement",
-                    "documentation_examples": [
-                      "Systemic corticosteroid course within last year"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 6,
                       "section": "2A",
                       "policy": null
                     }
@@ -694,11 +780,9 @@
                     },
                     "chart_fact_key": "systemic_corticosteroid_contraindication",
                     "fhir_resource_hint": "Condition",
-                    "documentation_examples": [
-                      "Contraindication to systemic corticosteroids"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 6,
                       "section": "2A",
                       "policy": null
                     }
@@ -712,11 +796,9 @@
                     "parameters": null,
                     "chart_fact_key": "prior_surgery_for_nasal_polyps",
                     "fhir_resource_hint": "Procedure",
-                    "documentation_examples": [
-                      "Past nasal polyp removal surgery"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 6,
                       "section": "2A",
                       "policy": null
                     }
@@ -738,12 +820,30 @@
                 },
                 "chart_fact_key": "prescriber_specialty_verified",
                 "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "Prescription by ENT specialist"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2A",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.init.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 600 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "critical",
+                "parameters": {
+                  "max_dose_mg": 600,
+                  "frequency": "once every 2 weeks",
+                  "route": "subcutaneous"
+                },
+                "chart_fact_key": "dosing_600mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": 6,
+                  "section": "2",
                   "policy": null
                 }
               }
@@ -767,15 +867,14 @@
                 "description": "Patient has already received at least 6 months of therapy with an omalizumab product",
                 "criticality": "critical",
                 "parameters": {
-                  "min_therapy_duration_months": 6
+                  "min_therapy_duration_months": 6,
+                  "if_less_than_minimum_or_restarting": "evaluate under CRSwNP Initial Therapy criteria (2A)"
                 },
                 "chart_fact_key": "six_months_of_omalizumab_therapy",
                 "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "6 months on omalizumab"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2B",
                   "policy": null
                 }
@@ -791,11 +890,9 @@
                 },
                 "chart_fact_key": "intranasal_corticosteroid_concomitant_use",
                 "fhir_resource_hint": "MedicationStatement",
-                "documentation_examples": [
-                  "Ongoing therapy with intranasal corticosteroid"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2B",
                   "policy": null
                 }
@@ -817,12 +914,30 @@
                 },
                 "chart_fact_key": "positive_clinical_response_omalizumab",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Reduced nasal polyp size"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "2B",
+                  "policy": null
+                }
+              },
+              {
+                "node_type": "criterion",
+                "criterion_id": "crswnp.mn.continuation.dosing",
+                "criterion_type": "dosing_per_fda_label",
+                "description": "Approve up to a maximum dose of 600 mg administered subcutaneously not more frequently than once every 2 weeks",
+                "criticality": "critical",
+                "parameters": {
+                  "max_dose_mg": 600,
+                  "frequency": "once every 2 weeks",
+                  "route": "subcutaneous"
+                },
+                "chart_fact_key": "dosing_600mg_2wks",
+                "fhir_resource_hint": "MedicationRequest",
+                "documentation_examples": [],
+                "source": {
+                  "page": 6,
+                  "section": "2",
                   "policy": null
                 }
               }
@@ -860,11 +975,9 @@
                 },
                 "chart_fact_key": "patient_age",
                 "fhir_resource_hint": "Patient",
-                "documentation_examples": [
-                  "Patient birth date in record indicating age ≥ 12"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 6,
                   "section": "Chronic Spontaneous Urticaria",
                   "policy": null
                 }
@@ -873,18 +986,17 @@
                 "node_type": "criterion",
                 "criterion_id": "csu.medically_necessary.initial.diagnosis",
                 "criterion_type": "diagnosis",
-                "description": "Patient has/had urticaria for ≥ 6 weeks",
+                "description": "Patient has/had urticaria for ≥ 6 weeks (prior to treatment with an omalizumab product)",
                 "criticality": "critical",
                 "parameters": {
-                  "severity_qualifier": "≥ 6 weeks"
+                  "min_duration_weeks": 6,
+                  "timing": "prior to treatment with an omalizumab product"
                 },
                 "chart_fact_key": "diagnosis_urticaria_duration",
                 "fhir_resource_hint": "Condition",
-                "documentation_examples": [
-                  "Diagnosis code indicating urticaria duration ≥ 6 weeks"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Chronic Spontaneous Urticaria",
                   "policy": null
                 }
@@ -893,20 +1005,27 @@
                 "node_type": "criterion",
                 "criterion_id": "csu.medically_necessary.initial.step_therapy",
                 "criterion_type": "step_therapy",
-                "description": "Patient has tried high-dose oral second-generation H1 antihistamine therapy",
+                "description": "According to the prescriber, the patient has tried high-dose oral second-generation H1 antihistamine therapy",
                 "criticality": "critical",
                 "parameters": {
                   "min_trial_days": null,
                   "at_max_dose_required": true,
-                  "contraindication_excuses_trial": false
+                  "contraindication_excuses_trial": false,
+                  "determined_by": "prescriber",
+                  "dose_definition": "highest dose tolerated by the patient; can be up to four times the FDA-approved dose",
+                  "examples": [
+                    "cetirizine",
+                    "desloratadine",
+                    "fexofenadine",
+                    "levocetirizine",
+                    "loratadine"
+                  ]
                 },
                 "chart_fact_key": "prior_antihistamine_therapy_high_dose",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "Medication list showing high-dose antihistamines like cetirizine, desloratadine"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Chronic Spontaneous Urticaria",
                   "policy": null
                 }
@@ -926,11 +1045,9 @@
                 },
                 "chart_fact_key": "prescriber_specialty",
                 "fhir_resource_hint": "Practitioner",
-                "documentation_examples": [
-                  "Consultation note from dermatology"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Chronic Spontaneous Urticaria",
                   "policy": null
                 }
@@ -953,11 +1070,9 @@
                     },
                     "chart_fact_key": "dosing_150mg_4wks",
                     "fhir_resource_hint": "MedicationRequest",
-                    "documentation_examples": [
-                      "Order for omalizumab 150 mg subcutaneous every 4 weeks"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -975,11 +1090,9 @@
                     },
                     "chart_fact_key": "dosing_300mg_4wks",
                     "fhir_resource_hint": "MedicationRequest",
-                    "documentation_examples": [
-                      "Order for omalizumab 300 mg subcutaneous every 4 weeks"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -1005,14 +1118,15 @@
                 "criterion_type": "currently_on_drug",
                 "description": "Patient has already received at least 6 months of therapy with an omalizumab product",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "min_therapy_duration_months": 6,
+                  "if_less_than_minimum_or_restarting": "evaluate under CSU Initial Therapy criteria (3A)"
+                },
                 "chart_fact_key": "omalizumab_therapy_6_months",
                 "fhir_resource_hint": "MedicationRequest",
-                "documentation_examples": [
-                  "Medication records showing continuous use for 6 months"
-                ],
+                "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Chronic Spontaneous Urticaria",
                   "policy": null
                 }
@@ -1031,11 +1145,9 @@
                     "parameters": null,
                     "chart_fact_key": "itch_severity_decreased",
                     "fhir_resource_hint": "Observation",
-                    "documentation_examples": [
-                      "Clinical notes indicating decreased itch severity"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -1049,11 +1161,9 @@
                     "parameters": null,
                     "chart_fact_key": "hives_number_decreased",
                     "fhir_resource_hint": "Observation",
-                    "documentation_examples": [
-                      "Clinical notes indicating decreased number of hives"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -1067,11 +1177,9 @@
                     "parameters": null,
                     "chart_fact_key": "hives_size_decreased",
                     "fhir_resource_hint": "Observation",
-                    "documentation_examples": [
-                      "Clinical notes indicating decreased size of hives"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -1096,11 +1204,9 @@
                     },
                     "chart_fact_key": "dosing_150mg_4wks",
                     "fhir_resource_hint": "MedicationRequest",
-                    "documentation_examples": [
-                      "Order for omalizumab 150 mg subcutaneous every 4 weeks"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -1118,11 +1224,9 @@
                     },
                     "chart_fact_key": "dosing_300mg_4wks",
                     "fhir_resource_hint": "MedicationRequest",
-                    "documentation_examples": [
-                      "Order for omalizumab 300 mg subcutaneous every 4 weeks"
-                    ],
+                    "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Chronic Spontaneous Urticaria",
                       "policy": null
                     }
@@ -1165,7 +1269,7 @@
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                   "policy": null
                 }
@@ -1177,15 +1281,17 @@
                 "description": "Patient has a baseline immunoglobulin (Ig)E level ≥ 30 IU/mL",
                 "criticality": "critical",
                 "parameters": {
+                  "min_IgE_level": 30,
+                  "unit": "IU/mL",
                   "biomarker": "IgE",
                   "threshold": "≥ 30 IU/mL",
-                  "baseline_criteria": "prior to treatment with omalizumab or other monoclonal antibody therapy"
+                  "baseline_definition": "prior to receiving any treatment with an omalizumab product or another monoclonal antibody therapy that may lower IgE levels (e.g., Dupixent, Tezspire)"
                 },
                 "chart_fact_key": "baseline_ige_level",
                 "fhir_resource_hint": "Observation",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                   "policy": null
                 }
@@ -1206,7 +1312,7 @@
                     "fhir_resource_hint": "Observation",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                       "policy": null
                     }
@@ -1215,14 +1321,14 @@
                     "node_type": "criterion",
                     "criterion_id": "ige_food_allergy.medical_y_initial.screening_or_lab_in_vitro_test",
                     "criterion_type": "screening_or_lab",
-                    "description": "Patient has a positive in vitro test for IgE to one or more foods",
+                    "description": "Patient has a positive in vitro test (i.e., a blood test) for IgE to one or more foods",
                     "criticality": "critical",
                     "parameters": null,
                     "chart_fact_key": "positive_invitro_test_food_allergy",
                     "fhir_resource_hint": "Observation",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                       "policy": null
                     }
@@ -1232,22 +1338,29 @@
               {
                 "node_type": "group",
                 "operator": "ALL",
-                "label": "Patient has had a significant systemic allergic reaction history",
+                "label": "According to the prescriber, the patient has a history of an allergic reaction to a food that met EACH of the following",
                 "children": [
                   {
                     "node_type": "criterion",
                     "criterion_id": "ige_food_allergy.medical_y_initial.diagnosis_systemic_reaction",
                     "criterion_type": "diagnosis",
                     "description": "Patient demonstrated signs and symptoms of a significant systemic allergic reaction",
-                    "criticality": "supporting",
+                    "criticality": "critical",
                     "parameters": {
-                      "severity_qualifier": "significant"
+                      "severity_qualifier": "significant",
+                      "signs_and_symptoms_include": [
+                        "hives",
+                        "swelling",
+                        "wheezing",
+                        "hypotension",
+                        "gastrointestinal symptoms"
+                      ]
                     },
                     "chart_fact_key": "systemic_allergic_reaction_history",
                     "fhir_resource_hint": "Condition",
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                       "policy": null
                     }
@@ -1257,13 +1370,13 @@
                     "criterion_id": "ige_food_allergy.medical_y_initial.attestation_reaction_timing",
                     "criterion_type": "attestation",
                     "description": "This reaction occurred within a short period of time following a known ingestion of the food",
-                    "criticality": "supporting",
+                    "criticality": "critical",
                     "parameters": null,
                     "chart_fact_key": "reaction_timing_post_ingestion",
                     "fhir_resource_hint": null,
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                       "policy": null
                     }
@@ -1273,13 +1386,21 @@
                     "criterion_id": "ige_food_allergy.medical_y_initial.attestation_epinephrine_necessity",
                     "criterion_type": "attestation",
                     "description": "The prescriber deemed this reaction significant enough to require a prescription for an epinephrine self-administered injectable or nasal product",
-                    "criticality": "supporting",
-                    "parameters": null,
+                    "criticality": "critical",
+                    "parameters": {
+                      "epinephrine_product_examples": [
+                        "EpiPen",
+                        "EpiPen Jr.",
+                        "Auvi-Q",
+                        "generic epinephrine auto-injectors",
+                        "Neffy"
+                      ]
+                    },
                     "chart_fact_key": "epinephrine_necessity_for_reaction",
                     "fhir_resource_hint": null,
                     "documentation_examples": [],
                     "source": {
-                      "page": null,
+                      "page": 7,
                       "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                       "policy": null
                     }
@@ -1292,12 +1413,20 @@
                 "criterion_type": "procedure_requirement",
                 "description": "Patient has been prescribed an epinephrine self-administered injectable or nasal product",
                 "criticality": "critical",
-                "parameters": null,
+                "parameters": {
+                  "epinephrine_product_examples": [
+                    "EpiPen",
+                    "EpiPen Jr.",
+                    "Auvi-Q",
+                    "generic epinephrine auto-injectors",
+                    "Neffy"
+                  ]
+                },
                 "chart_fact_key": "prescribed_epinephrine",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 7,
                   "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                   "policy": null
                 }
@@ -1306,14 +1435,14 @@
                 "node_type": "criterion",
                 "criterion_id": "ige_food_allergy.medical_y_initial.attestation_diet",
                 "criterion_type": "attestation",
-                "description": "An omalizumab product will be used in conjunction with a food allergen-avoidant diet",
-                "criticality": "supporting",
+                "description": "According to the prescriber, an omalizumab product will be used in conjunction with a food allergen-avoidant diet",
+                "criticality": "critical",
                 "parameters": null,
                 "chart_fact_key": "omalizumab_with_allergen_avoidant_diet",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 8,
                   "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                   "policy": null
                 }
@@ -1334,7 +1463,7 @@
                 "fhir_resource_hint": "Practitioner",
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 8,
                   "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                   "policy": null
                 }
@@ -1344,16 +1473,17 @@
                 "criterion_id": "ige_food_allergy.medical_y_initial.dosing_per_fda_label",
                 "criterion_type": "dosing_per_fda_label",
                 "description": "Approve up to a maximum dose of 600 mg administered subcutaneously not more frequently than once every 2 weeks",
-                "criticality": "supporting",
+                "criticality": "critical",
                 "parameters": {
                   "max_dose_mg": 600,
-                  "frequency": "once every 2 weeks"
+                  "frequency": "once every 2 weeks",
+                  "route": "subcutaneous"
                 },
                 "chart_fact_key": "dosing_criteria",
                 "fhir_resource_hint": null,
                 "documentation_examples": [],
                 "source": {
-                  "page": null,
+                  "page": 8,
                   "section": "Immunoglobulin (Ig)E-Mediated Food Allergy",
                   "policy": null
                 }
@@ -1368,29 +1498,61 @@
     {
       "indication_name": "Atopic Dermatitis",
       "reason": "unproven",
-      "source": null
+      "source": {
+        "page": 8,
+        "section": "Conditions Not Covered",
+        "policy": null
+      },
+      "notes": "Policy: considered not medically necessary."
     },
     {
       "indication_name": "Concurrent use of an Omalizumab Product with another Monoclonal Antibody Therapy",
       "reason": "unproven",
-      "source": null
+      "source": {
+        "page": 8,
+        "section": "Conditions Not Covered",
+        "policy": null
+      },
+      "notes": "Policy: considered not medically necessary; efficacy and safety of omalizumab products combined with other monoclonal antibody therapies have not been established.",
+      "excluded_drugs": [
+        "Adbry (tralokinumab-ldrm)",
+        "Cinqair (reslizumab)",
+        "Dupixent (dupilumab)",
+        "Ebglyss (lebrikizumab-lbkz)",
+        "Exdensur (depemokimab-ulaa)",
+        "Fasenra (benralizumab)",
+        "Nemluvio (nemolizumab-ilto)",
+        "Nucala (mepolizumab)",
+        "Tezspire (tezepelumab-ekko)"
+      ]
     },
     {
       "indication_name": "Eosinophilic Gastroenteritis, Eosinophilic Esophagitis, or Eosinophilic Colitis",
       "reason": "unproven",
-      "source": null
+      "source": {
+        "page": 8,
+        "section": "Conditions Not Covered",
+        "policy": null
+      },
+      "notes": "Policy: considered not medically necessary."
     },
     {
       "indication_name": "Latex Allergy in Health Care Workers with Occupational Latex Allergy",
       "reason": "unproven",
-      "source": null
+      "source": {
+        "page": 8,
+        "section": "Conditions Not Covered",
+        "policy": null
+      },
+      "notes": "Policy: considered not medically necessary."
     }
   ],
   "review": {
     "reviewer": null,
     "review_date": null,
     "confidence": null,
-    "notes": "Auto-extracted by generic pipeline v1 from xolair_cigna.pdf. Requires human review before activation.",
-    "golden_cases_added": 0
+    "notes": "Auto-extracted by generic pipeline v1 from xolair_cigna.pdf. Manually corrected 2026-11-28: added missing service.hcpcs_codes (J2357, present verbatim in the PDF's Coding Information section but omitted by the original run), and added missing dosing_per_fda_label criterion nodes for Asthma (375 mg q2wks) and CRSwNP (600 mg q2wks), which were present in the source text but omitted while CSU and food-allergy dosing were correctly captured. icd10_codes are empty for every indication because this policy's Coding Information section publishes only the HCPCS drug code, with no ICD-10 table -- this is a true absence in the source, not an extraction gap. Still requires human review before activation. | 2026-12-10 corrected against policy IP0487 (PDF): all mandatory criteria set to critical (9 were 'supporting'); pediatric (6-11 y) FEV1 rule, 3-consecutive-month duration for the second controller, perennial/seasonal aeroallergen wording, CSU/CRSwNP/food-allergy details and numeric thresholds added to parameters; Omlyclo added to service.covered_products; exclusions given page, notes and the monoclonal antibody list; policy-level approval rules added to routing_notes; source.page filled for every criterion; documentation_examples that were not in the PDF removed. Still requires human review before activation.",
+    "golden_cases_added": 0,
+    "auto_flags": []
   }
 }

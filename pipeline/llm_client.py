@@ -10,17 +10,29 @@ without touching the legacy functions extract_generic.py still depends on.
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from dataclasses import dataclass
 
-from openai import APIStatusError
+from openai import APIConnectionError, APIStatusError, APITimeoutError
 
 import core
 from pipeline import llm_guard
 
 RETRY_ATTEMPTS = 4
 RETRY_BASE_DELAY = 5
+
+# A hung request used to block a worker for the SDK default of 10 minutes
+# (the Orencia run sat for 6+ minutes with no output). Fail and retry sooner.
+REQUEST_TIMEOUT = float(os.environ.get("LLM_TIMEOUT_SECONDS", "240"))
+
+# gpt-5 / o-series are reasoning models: hidden "thinking" tokens count against
+# max_completion_tokens. At the default effort this is slow and can eat the whole
+# budget, ending in finish_reason="length" with empty output. Extraction is
+# copy-and-structure work, not hard reasoning, so keep effort low.
+REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "medium")
+_REASONING_PREFIXES = ("gpt-5", "o3", "o4")
 
 
 @dataclass
@@ -50,6 +62,8 @@ def call(system: str, user: str, model: str, max_tokens: int = 4096, context: st
     # hardcoding one.
     token_param = "max_completion_tokens" if model.startswith(("gpt-5", "o1", "o3", "o4")) else "max_tokens"
     kwargs[token_param] = max_tokens
+    if model.startswith(_REASONING_PREFIXES) and REASONING_EFFORT:
+        kwargs["reasoning_effort"] = REASONING_EFFORT
 
     last_exc = None
     for attempt in range(RETRY_ATTEMPTS):
@@ -60,9 +74,18 @@ def call(system: str, user: str, model: str, max_tokens: int = 4096, context: st
                     {"role": "system", "content": system},
                     {"role": "user", "content": user},
                 ],
+                timeout=REQUEST_TIMEOUT,
                 **kwargs,
             )
             break
+        except (APITimeoutError, APIConnectionError) as e:
+            last_exc = e
+            if attempt < RETRY_ATTEMPTS - 1:
+                delay = RETRY_BASE_DELAY * (2 ** attempt)
+                print(f"        LLM request timed out / dropped ({type(e).__name__}), retrying in {delay}s...")
+                time.sleep(delay)
+                continue
+            raise
         except APIStatusError as e:
             last_exc = e
             transient = e.status_code in (429, 503)

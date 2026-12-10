@@ -134,7 +134,7 @@ def extract_metadata(first_pages_text: str, full_text: str, sections: dict, paye
 
     # Effective date: e.g. "Effective Date: June 1, 2026" or "Effective Date: 06/01/2026"
     effective_date_match = re.search(
-        r"Effective Date[:\s]+((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{2}/\d{2}/\d{4})",
+        r"Effective(?: Date)?[:\s]+((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{2}/\d{2}/\d{4})",
         search_text,
         re.IGNORECASE
     )

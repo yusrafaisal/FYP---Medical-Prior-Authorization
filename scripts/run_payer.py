@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline import orchestrate
+from pipeline import agent, orchestrate
 
 MODEL = "gpt-5-mini"
 PRICE_PER_1M_INPUT = 0.25
@@ -25,13 +25,25 @@ PAYER_DIRS = {
 }
 
 
+def _flag(name: str, default):
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
 def cost(prompt_tokens: int, completion_tokens: int) -> float:
     return (prompt_tokens / 1_000_000) * PRICE_PER_1M_INPUT + (completion_tokens / 1_000_000) * PRICE_PER_1M_OUTPUT
 
 
 def main():
-    payer_id = sys.argv[1]
-    pdf_glob = sys.argv[2] if len(sys.argv) > 2 else PAYER_DIRS[payer_id]
+    argv = [a for a in sys.argv[1:] if not a.startswith("--")]
+    payer_id = argv[0]
+    pdf_glob = argv[1] if len(argv) > 1 else PAYER_DIRS[payer_id]
+    rounds = int(_flag("--rounds", 2))
+    budget_limit = _flag("--budget", None)
+    budget = agent.Budget(float(budget_limit) if budget_limit is not None else None)
     pdfs = sorted(glob.glob(pdf_glob))
     print(f"Running payer={payer_id} on {len(pdfs)} PDF(s): {[Path(p).name for p in pdfs]}\n")
 
@@ -44,7 +56,7 @@ def main():
     # concurrency. Results are still printed in pdfs order, not completion
     # order, so output stays deterministic to read.
     with ThreadPoolExecutor(max_workers=min(4, len(pdfs) or 1)) as pool:
-        futures = {pdf_path: pool.submit(orchestrate.extract_document, pdf_path, payer_id, MODEL)
+        futures = {pdf_path: pool.submit(orchestrate.extract_document, pdf_path, payer_id, MODEL, True, 4, rounds, budget)
                    for pdf_path in pdfs}
 
         for pdf_path in pdfs:
@@ -59,6 +71,8 @@ def main():
             grand_completion += doc_result.total_completion_tokens
 
             print(f"  template={doc_result.template_id} lob={doc_result.line_of_business}")
+            for msg in doc_result.document_issues:
+                print(f"  DOCUMENT ISSUE: {msg}")
             for ind in doc_result.indications:
                 n_criteria_sets = len(ind.raw.get("criteria_sets", []))
                 flags = []
@@ -79,6 +93,8 @@ def main():
                 for pi in ind.profile_issues:
                     msg = pi.message if hasattr(pi, "message") else str(pi)
                     print(f"      profile: {msg}")
+                for u in ind.agent_unresolved:
+                    print(f"      UNRESOLVED after review: {u}")
                 for gf in ind.gap_check_findings:
                     print(f"      gap found: {gf['quote']!r} ({gf.get('why_missing', '')})")
 
